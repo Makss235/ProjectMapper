@@ -1,0 +1,306 @@
+{
+  "language": "python",
+  "sourceRoots": [
+    "."
+  ],
+  "elements": [
+    {
+      "id": "calc",
+      "kind": "module",
+      "name": "calc",
+      "location": {
+        "file": "calc.py",
+        "range": {
+          "startLine": 0,
+          "startCol": 0,
+          "endLine": 35,
+          "endCol": 0
+        },
+        "nameRange": {
+          "startLine": 0,
+          "startCol": 0,
+          "endLine": 0,
+          "endCol": 0
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "status": "implemented",
+      "description": "Calculator.",
+      "descriptionSource": "docstring",
+      "progress": {
+        "implemented": 5,
+        "total": 5
+      }
+    },
+    {
+      "id": "calc.f",
+      "kind": "function",
+      "name": "f",
+      "parent": "calc",
+      "location": {
+        "file": "calc.py",
+        "range": {
+          "startLine": 6,
+          "startCol": 0,
+          "endLine": 7,
+          "endCol": 12
+        },
+        "nameRange": {
+          "startLine": 6,
+          "startCol": 4,
+          "endLine": 6,
+          "endCol": 5
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "params": [],
+      "status": "implemented",
+      "signatureHash": "a17c35632a0fcc17",
+      "bodyHash": "06d3d9b2060dd513",
+      "description": "Считает сумму\nпо модулю",
+      "descriptionSource": "comment"
+    },
+    {
+      "id": "calc.g",
+      "kind": "function",
+      "name": "g",
+      "parent": "calc",
+      "location": {
+        "file": "calc.py",
+        "range": {
+          "startLine": 12,
+          "startCol": 0,
+          "endLine": 13,
+          "endCol": 12
+        },
+        "nameRange": {
+          "startLine": 12,
+          "startCol": 4,
+          "endLine": 12,
+          "endCol": 5
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "params": [],
+      "status": "implemented",
+      "signatureHash": "4d31dd6ba5c4fd8f",
+      "bodyHash": "e0e1f9fabfc9d480"
+    },
+    {
+      "id": "calc.h",
+      "kind": "function",
+      "name": "h",
+      "parent": "calc",
+      "location": {
+        "file": "calc.py",
+        "range": {
+          "startLine": 18,
+          "startCol": 0,
+          "endLine": 20,
+          "endCol": 12
+        },
+        "nameRange": {
+          "startLine": 19,
+          "startCol": 4,
+          "endLine": 19,
+          "endCol": 5
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [
+        "staticmethod"
+      ],
+      "params": [
+        {
+          "name": "x",
+          "kind": "positional"
+        }
+      ],
+      "status": "implemented",
+      "signatureHash": "bfeee3d3d6ace98b",
+      "bodyHash": "03c387736bb5cc00",
+      "description": "Decorated function.",
+      "descriptionSource": "comment"
+    },
+    {
+      "id": "calc.K",
+      "kind": "class",
+      "name": "K",
+      "parent": "calc",
+      "location": {
+        "file": "calc.py",
+        "range": {
+          "startLine": 23,
+          "startCol": 0,
+          "endLine": 34,
+          "endCol": 16
+        },
+        "nameRange": {
+          "startLine": 23,
+          "startCol": 6,
+          "endLine": 23,
+          "endCol": 7
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "status": "implemented",
+      "signatureHash": "b48d3ad274f282a2",
+      "progress": {
+        "implemented": 2,
+        "total": 2
+      }
+    },
+    {
+      "id": "calc.K.a",
+      "kind": "field",
+      "name": "a",
+      "parent": "calc.K",
+      "location": {
+        "file": "calc.py",
+        "range": {
+          "startLine": 25,
+          "startCol": 4,
+          "endLine": 25,
+          "endCol": 9
+        },
+        "nameRange": {
+          "startLine": 25,
+          "startCol": 4,
+          "endLine": 25,
+          "endCol": 5
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "fieldScope": "class",
+      "status": "none",
+      "description": "Field comment above.",
+      "descriptionSource": "comment",
+      "type": "int",
+      "typeInferred": true,
+      "defaultValue": "1",
+      "signatureHash": "921dd0b18d3153aa"
+    },
+    {
+      "id": "calc.K.b",
+      "kind": "field",
+      "name": "b",
+      "parent": "calc.K",
+      "location": {
+        "file": "calc.py",
+        "range": {
+          "startLine": 26,
+          "startCol": 4,
+          "endLine": 26,
+          "endCol": 9
+        },
+        "nameRange": {
+          "startLine": 26,
+          "startCol": 4,
+          "endLine": 26,
+          "endCol": 5
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "fieldScope": "class",
+      "status": "none",
+      "description": "Trailing comment.",
+      "descriptionSource": "comment",
+      "type": "int",
+      "typeInferred": true,
+      "defaultValue": "2",
+      "signatureHash": "c6f8c3c5bf8672f0"
+    },
+    {
+      "id": "calc.K.m",
+      "kind": "method",
+      "name": "m",
+      "parent": "calc.K",
+      "location": {
+        "file": "calc.py",
+        "range": {
+          "startLine": 29,
+          "startCol": 4,
+          "endLine": 30,
+          "endCol": 16
+        },
+        "nameRange": {
+          "startLine": 29,
+          "startCol": 8,
+          "endLine": 29,
+          "endCol": 9
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "params": [],
+      "status": "implemented",
+      "signatureHash": "c0fc65ceca403062",
+      "bodyHash": "e0e1f9fabfc9d480",
+      "description": "Method comment.",
+      "descriptionSource": "comment"
+    },
+    {
+      "id": "calc.K.doc_wins",
+      "kind": "method",
+      "name": "doc_wins",
+      "parent": "calc.K",
+      "location": {
+        "file": "calc.py",
+        "range": {
+          "startLine": 32,
+          "startCol": 4,
+          "endLine": 34,
+          "endCol": 16
+        },
+        "nameRange": {
+          "startLine": 32,
+          "startCol": 8,
+          "endLine": 32,
+          "endCol": 16
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "params": [],
+      "status": "implemented",
+      "signatureHash": "3a05f38a09a0ce90",
+      "bodyHash": "7f923f79fe76194c",
+      "description": "Docstring wins.",
+      "descriptionSource": "docstring"
+    }
+  ],
+  "children": {
+    "": [
+      "calc"
+    ],
+    "calc": [
+      "calc.f",
+      "calc.g",
+      "calc.h",
+      "calc.K"
+    ],
+    "calc.K": [
+      "calc.K.a",
+      "calc.K.b",
+      "calc.K.m",
+      "calc.K.doc_wins"
+    ]
+  },
+  "relations": [],
+  "diagnostics": []
+}

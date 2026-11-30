@@ -1,0 +1,449 @@
+{
+  "language": "python",
+  "sourceRoots": [
+    "."
+  ],
+  "elements": [
+    {
+      "id": "storage",
+      "kind": "module",
+      "name": "storage",
+      "location": {
+        "file": "storage.py",
+        "range": {
+          "startLine": 0,
+          "startCol": 0,
+          "endLine": 38,
+          "endCol": 0
+        },
+        "nameRange": {
+          "startLine": 0,
+          "startCol": 0,
+          "endLine": 0,
+          "endCol": 0
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "status": "partial",
+      "progress": {
+        "implemented": 2,
+        "total": 3
+      }
+    },
+    {
+      "id": "storage.Storage",
+      "kind": "interface",
+      "name": "Storage",
+      "parent": "storage",
+      "location": {
+        "file": "storage.py",
+        "range": {
+          "startLine": 4,
+          "startCol": 0,
+          "endLine": 12,
+          "endCol": 33
+        },
+        "nameRange": {
+          "startLine": 4,
+          "startCol": 6,
+          "endLine": 4,
+          "endCol": 13
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "status": "abstract",
+      "signatureHash": "2cf36c2803dcebc3",
+      "description": "Interface: all methods are abstract.",
+      "descriptionSource": "docstring",
+      "progress": {
+        "implemented": 0,
+        "total": 0
+      }
+    },
+    {
+      "id": "storage.Storage.load",
+      "kind": "method",
+      "name": "load",
+      "parent": "storage.Storage",
+      "location": {
+        "file": "storage.py",
+        "range": {
+          "startLine": 7,
+          "startCol": 4,
+          "endLine": 8,
+          "endCol": 42
+        },
+        "nameRange": {
+          "startLine": 8,
+          "startCol": 8,
+          "endLine": 8,
+          "endCol": 12
+        }
+      },
+      "visibility": "public",
+      "modifiers": {
+        "abstract": true
+      },
+      "decorators": [
+        "abstractmethod"
+      ],
+      "params": [
+        {
+          "name": "key",
+          "kind": "positional",
+          "type": "str"
+        }
+      ],
+      "status": "abstract",
+      "signatureHash": "47b9044861f664fd",
+      "bodyHash": "6eae3a5b062c6d0d",
+      "returnType": "bytes"
+    },
+    {
+      "id": "storage.Storage.save",
+      "kind": "method",
+      "name": "save",
+      "parent": "storage.Storage",
+      "location": {
+        "file": "storage.py",
+        "range": {
+          "startLine": 10,
+          "startCol": 4,
+          "endLine": 12,
+          "endCol": 33
+        },
+        "nameRange": {
+          "startLine": 11,
+          "startCol": 8,
+          "endLine": 11,
+          "endCol": 12
+        }
+      },
+      "visibility": "public",
+      "modifiers": {
+        "abstract": true
+      },
+      "decorators": [
+        "abc.abstractmethod"
+      ],
+      "params": [
+        {
+          "name": "key",
+          "kind": "positional",
+          "type": "str"
+        },
+        {
+          "name": "data",
+          "kind": "positional",
+          "type": "bytes"
+        }
+      ],
+      "status": "abstract",
+      "signatureHash": "682314e5b02130b9",
+      "bodyHash": "beac35afe198af94",
+      "returnType": "None"
+    },
+    {
+      "id": "storage.BaseStorage",
+      "kind": "class",
+      "name": "BaseStorage",
+      "parent": "storage",
+      "location": {
+        "file": "storage.py",
+        "range": {
+          "startLine": 15,
+          "startCol": 0,
+          "endLine": 25,
+          "endCol": 41
+        },
+        "nameRange": {
+          "startLine": 15,
+          "startCol": 6,
+          "endLine": 15,
+          "endCol": 17
+        }
+      },
+      "visibility": "public",
+      "modifiers": {
+        "abstract": true
+      },
+      "decorators": [],
+      "status": "implemented",
+      "signatureHash": "3b80803454877d17",
+      "description": "Abstract class: one concrete method.",
+      "descriptionSource": "docstring",
+      "progress": {
+        "implemented": 1,
+        "total": 1
+      }
+    },
+    {
+      "id": "storage.BaseStorage.load",
+      "kind": "method",
+      "name": "load",
+      "parent": "storage.BaseStorage",
+      "location": {
+        "file": "storage.py",
+        "range": {
+          "startLine": 18,
+          "startCol": 4,
+          "endLine": 19,
+          "endCol": 42
+        },
+        "nameRange": {
+          "startLine": 19,
+          "startCol": 8,
+          "endLine": 19,
+          "endCol": 12
+        }
+      },
+      "visibility": "public",
+      "modifiers": {
+        "abstract": true
+      },
+      "decorators": [
+        "abstractmethod"
+      ],
+      "params": [
+        {
+          "name": "key",
+          "kind": "positional",
+          "type": "str"
+        }
+      ],
+      "status": "abstract",
+      "signatureHash": "47b9044861f664fd",
+      "bodyHash": "6eae3a5b062c6d0d",
+      "returnType": "bytes"
+    },
+    {
+      "id": "storage.BaseStorage.close",
+      "kind": "method",
+      "name": "close",
+      "parent": "storage.BaseStorage",
+      "location": {
+        "file": "storage.py",
+        "range": {
+          "startLine": 21,
+          "startCol": 4,
+          "endLine": 22,
+          "endCol": 32
+        },
+        "nameRange": {
+          "startLine": 22,
+          "startCol": 8,
+          "endLine": 22,
+          "endCol": 13
+        }
+      },
+      "visibility": "public",
+      "modifiers": {
+        "abstract": true
+      },
+      "decorators": [
+        "abstractmethod"
+      ],
+      "params": [],
+      "status": "abstract",
+      "signatureHash": "f993664d625a40d6",
+      "bodyHash": "6eae3a5b062c6d0d",
+      "returnType": "None"
+    },
+    {
+      "id": "storage.BaseStorage.exists",
+      "kind": "method",
+      "name": "exists",
+      "parent": "storage.BaseStorage",
+      "location": {
+        "file": "storage.py",
+        "range": {
+          "startLine": 24,
+          "startCol": 4,
+          "endLine": 25,
+          "endCol": 41
+        },
+        "nameRange": {
+          "startLine": 24,
+          "startCol": 8,
+          "endLine": 24,
+          "endCol": 14
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "params": [
+        {
+          "name": "key",
+          "kind": "positional",
+          "type": "str"
+        }
+      ],
+      "status": "implemented",
+      "signatureHash": "cbd12c1e4bdd4125",
+      "bodyHash": "182b6bbb7b4a656e",
+      "returnType": "bool"
+    },
+    {
+      "id": "storage.Empty",
+      "kind": "class",
+      "name": "Empty",
+      "parent": "storage",
+      "location": {
+        "file": "storage.py",
+        "range": {
+          "startLine": 28,
+          "startCol": 0,
+          "endLine": 29,
+          "endCol": 8
+        },
+        "nameRange": {
+          "startLine": 28,
+          "startCol": 6,
+          "endLine": 28,
+          "endCol": 11
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "status": "none",
+      "signatureHash": "128a339b83ac4796",
+      "progress": {
+        "implemented": 0,
+        "total": 0
+      }
+    },
+    {
+      "id": "storage.MemoryStorage",
+      "kind": "class",
+      "name": "MemoryStorage",
+      "parent": "storage",
+      "location": {
+        "file": "storage.py",
+        "range": {
+          "startLine": 32,
+          "startCol": 0,
+          "endLine": 37,
+          "endCol": 12
+        },
+        "nameRange": {
+          "startLine": 32,
+          "startCol": 6,
+          "endLine": 32,
+          "endCol": 19
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "status": "partial",
+      "signatureHash": "f8ed07494d01343b",
+      "progress": {
+        "implemented": 1,
+        "total": 2
+      }
+    },
+    {
+      "id": "storage.MemoryStorage.load",
+      "kind": "method",
+      "name": "load",
+      "parent": "storage.MemoryStorage",
+      "location": {
+        "file": "storage.py",
+        "range": {
+          "startLine": 33,
+          "startCol": 4,
+          "endLine": 34,
+          "endCol": 18
+        },
+        "nameRange": {
+          "startLine": 33,
+          "startCol": 8,
+          "endLine": 33,
+          "endCol": 12
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "params": [
+        {
+          "name": "key",
+          "kind": "positional",
+          "type": "str"
+        }
+      ],
+      "status": "implemented",
+      "signatureHash": "db3d03d09fe63fc6",
+      "bodyHash": "76484bcf9b3af843",
+      "returnType": "bytes"
+    },
+    {
+      "id": "storage.MemoryStorage.close",
+      "kind": "method",
+      "name": "close",
+      "parent": "storage.MemoryStorage",
+      "location": {
+        "file": "storage.py",
+        "range": {
+          "startLine": 36,
+          "startCol": 4,
+          "endLine": 37,
+          "endCol": 12
+        },
+        "nameRange": {
+          "startLine": 36,
+          "startCol": 8,
+          "endLine": 36,
+          "endCol": 13
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "params": [],
+      "status": "stub",
+      "signatureHash": "56cf4496bdb0b71d",
+      "bodyHash": "9d4e1e23bd5b7270",
+      "returnType": "None"
+    }
+  ],
+  "children": {
+    "": [
+      "storage"
+    ],
+    "storage": [
+      "storage.Storage",
+      "storage.BaseStorage",
+      "storage.Empty",
+      "storage.MemoryStorage"
+    ],
+    "storage.BaseStorage": [
+      "storage.BaseStorage.load",
+      "storage.BaseStorage.close",
+      "storage.BaseStorage.exists"
+    ],
+    "storage.MemoryStorage": [
+      "storage.MemoryStorage.load",
+      "storage.MemoryStorage.close"
+    ],
+    "storage.Storage": [
+      "storage.Storage.load",
+      "storage.Storage.save"
+    ]
+  },
+  "relations": [
+    {
+      "id": "inheritance:storage.MemoryStorage->storage.BaseStorage",
+      "kind": "inheritance",
+      "from": "storage.MemoryStorage",
+      "to": "storage.BaseStorage"
+    }
+  ],
+  "diagnostics": []
+}

@@ -1,0 +1,307 @@
+{
+  "language": "python",
+  "sourceRoots": [
+    "."
+  ],
+  "elements": [
+    {
+      "id": "meta",
+      "kind": "module",
+      "name": "meta",
+      "location": {
+        "file": "meta.py",
+        "range": {
+          "startLine": 0,
+          "startCol": 0,
+          "endLine": 26,
+          "endCol": 0
+        },
+        "nameRange": {
+          "startLine": 0,
+          "startCol": 0,
+          "endLine": 0,
+          "endCol": 0
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "status": "implemented",
+      "progress": {
+        "implemented": 2,
+        "total": 2
+      }
+    },
+    {
+      "id": "meta.Plugin",
+      "kind": "interface",
+      "name": "Plugin",
+      "parent": "meta",
+      "location": {
+        "file": "meta.py",
+        "range": {
+          "startLine": 4,
+          "startCol": 0,
+          "endLine": 7,
+          "endCol": 12
+        },
+        "nameRange": {
+          "startLine": 4,
+          "startCol": 6,
+          "endLine": 4,
+          "endCol": 12
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "status": "abstract",
+      "signatureHash": "832f19a3d7f60f97",
+      "progress": {
+        "implemented": 0,
+        "total": 0
+      }
+    },
+    {
+      "id": "meta.Plugin.run",
+      "kind": "method",
+      "name": "run",
+      "parent": "meta.Plugin",
+      "location": {
+        "file": "meta.py",
+        "range": {
+          "startLine": 5,
+          "startCol": 4,
+          "endLine": 7,
+          "endCol": 12
+        },
+        "nameRange": {
+          "startLine": 6,
+          "startCol": 8,
+          "endLine": 6,
+          "endCol": 11
+        }
+      },
+      "visibility": "public",
+      "modifiers": {
+        "abstract": true
+      },
+      "decorators": [
+        "abstractmethod"
+      ],
+      "params": [],
+      "status": "abstract",
+      "signatureHash": "f36225c66df4c283",
+      "bodyHash": "9d4e1e23bd5b7270",
+      "returnType": "None"
+    },
+    {
+      "id": "meta.Hook",
+      "kind": "class",
+      "name": "Hook",
+      "parent": "meta",
+      "location": {
+        "file": "meta.py",
+        "range": {
+          "startLine": 10,
+          "startCol": 0,
+          "endLine": 16,
+          "endCol": 21
+        },
+        "nameRange": {
+          "startLine": 10,
+          "startCol": 6,
+          "endLine": 10,
+          "endCol": 10
+        }
+      },
+      "visibility": "public",
+      "modifiers": {
+        "abstract": true
+      },
+      "decorators": [],
+      "status": "implemented",
+      "signatureHash": "74510cf6c349ad1b",
+      "progress": {
+        "implemented": 1,
+        "total": 1
+      }
+    },
+    {
+      "id": "meta.Hook.fire",
+      "kind": "method",
+      "name": "fire",
+      "parent": "meta.Hook",
+      "location": {
+        "file": "meta.py",
+        "range": {
+          "startLine": 11,
+          "startCol": 4,
+          "endLine": 13,
+          "endCol": 12
+        },
+        "nameRange": {
+          "startLine": 12,
+          "startCol": 8,
+          "endLine": 12,
+          "endCol": 12
+        }
+      },
+      "visibility": "public",
+      "modifiers": {
+        "abstract": true
+      },
+      "decorators": [
+        "abstractmethod"
+      ],
+      "params": [],
+      "status": "abstract",
+      "signatureHash": "b1df9e4a787ab487",
+      "bodyHash": "9d4e1e23bd5b7270",
+      "returnType": "None"
+    },
+    {
+      "id": "meta.Hook.name",
+      "kind": "method",
+      "name": "name",
+      "parent": "meta.Hook",
+      "location": {
+        "file": "meta.py",
+        "range": {
+          "startLine": 15,
+          "startCol": 4,
+          "endLine": 16,
+          "endCol": 21
+        },
+        "nameRange": {
+          "startLine": 15,
+          "startCol": 8,
+          "endLine": 15,
+          "endCol": 12
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "params": [],
+      "status": "implemented",
+      "signatureHash": "591d4808164991e9",
+      "bodyHash": "f92b83b4507692a0",
+      "returnType": "str"
+    },
+    {
+      "id": "meta.Registry",
+      "kind": "class",
+      "name": "Registry",
+      "parent": "meta",
+      "location": {
+        "file": "meta.py",
+        "range": {
+          "startLine": 19,
+          "startCol": 0,
+          "endLine": 20,
+          "endCol": 8
+        },
+        "nameRange": {
+          "startLine": 19,
+          "startCol": 6,
+          "endLine": 19,
+          "endCol": 14
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "status": "none",
+      "signatureHash": "34883972cdd8f26f",
+      "progress": {
+        "implemented": 0,
+        "total": 0
+      },
+      "externalBases": [
+        "type"
+      ]
+    },
+    {
+      "id": "meta.Registered",
+      "kind": "class",
+      "name": "Registered",
+      "parent": "meta",
+      "location": {
+        "file": "meta.py",
+        "range": {
+          "startLine": 23,
+          "startCol": 0,
+          "endLine": 25,
+          "endCol": 19
+        },
+        "nameRange": {
+          "startLine": 23,
+          "startCol": 6,
+          "endLine": 23,
+          "endCol": 16
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "status": "implemented",
+      "signatureHash": "e204858d3448937f",
+      "progress": {
+        "implemented": 1,
+        "total": 1
+      }
+    },
+    {
+      "id": "meta.Registered.ok",
+      "kind": "method",
+      "name": "ok",
+      "parent": "meta.Registered",
+      "location": {
+        "file": "meta.py",
+        "range": {
+          "startLine": 24,
+          "startCol": 4,
+          "endLine": 25,
+          "endCol": 19
+        },
+        "nameRange": {
+          "startLine": 24,
+          "startCol": 8,
+          "endLine": 24,
+          "endCol": 10
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "params": [],
+      "status": "implemented",
+      "signatureHash": "61c7e07af2571b0b",
+      "bodyHash": "55da12b64735e389"
+    }
+  ],
+  "children": {
+    "": [
+      "meta"
+    ],
+    "meta": [
+      "meta.Plugin",
+      "meta.Hook",
+      "meta.Registry",
+      "meta.Registered"
+    ],
+    "meta.Hook": [
+      "meta.Hook.fire",
+      "meta.Hook.name"
+    ],
+    "meta.Plugin": [
+      "meta.Plugin.run"
+    ],
+    "meta.Registered": [
+      "meta.Registered.ok"
+    ]
+  },
+  "relations": [],
+  "diagnostics": []
+}

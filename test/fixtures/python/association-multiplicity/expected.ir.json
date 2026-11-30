@@ -1,0 +1,664 @@
+{
+  "language": "python",
+  "sourceRoots": [
+    "."
+  ],
+  "elements": [
+    {
+      "id": "graph",
+      "kind": "module",
+      "name": "graph",
+      "location": {
+        "file": "graph.py",
+        "range": {
+          "startLine": 0,
+          "startCol": 0,
+          "endLine": 25,
+          "endCol": 0
+        },
+        "nameRange": {
+          "startLine": 0,
+          "startCol": 0,
+          "endLine": 0,
+          "endCol": 0
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "status": "implemented",
+      "progress": {
+        "implemented": 1,
+        "total": 1
+      }
+    },
+    {
+      "id": "graph.Node",
+      "kind": "class",
+      "name": "Node",
+      "parent": "graph",
+      "location": {
+        "file": "graph.py",
+        "range": {
+          "startLine": 3,
+          "startCol": 0,
+          "endLine": 4,
+          "endCol": 8
+        },
+        "nameRange": {
+          "startLine": 3,
+          "startCol": 6,
+          "endLine": 3,
+          "endCol": 10
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "status": "none",
+      "signatureHash": "a242aa7f3682ea22",
+      "progress": {
+        "implemented": 0,
+        "total": 0
+      }
+    },
+    {
+      "id": "graph.Graph",
+      "kind": "class",
+      "name": "Graph",
+      "parent": "graph",
+      "location": {
+        "file": "graph.py",
+        "range": {
+          "startLine": 7,
+          "startCol": 0,
+          "endLine": 24,
+          "endCol": 19
+        },
+        "nameRange": {
+          "startLine": 7,
+          "startCol": 6,
+          "endLine": 7,
+          "endCol": 11
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "status": "implemented",
+      "signatureHash": "1211e1292c62d356",
+      "progress": {
+        "implemented": 1,
+        "total": 1
+      }
+    },
+    {
+      "id": "graph.Graph.root",
+      "kind": "field",
+      "name": "root",
+      "parent": "graph.Graph",
+      "location": {
+        "file": "graph.py",
+        "range": {
+          "startLine": 8,
+          "startCol": 4,
+          "endLine": 8,
+          "endCol": 14
+        },
+        "nameRange": {
+          "startLine": 8,
+          "startCol": 4,
+          "endLine": 8,
+          "endCol": 8
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "fieldScope": "class",
+      "status": "none",
+      "type": "Node",
+      "signatureHash": "c164a767aa7bcd57"
+    },
+    {
+      "id": "graph.Graph.maybe",
+      "kind": "field",
+      "name": "maybe",
+      "parent": "graph.Graph",
+      "location": {
+        "file": "graph.py",
+        "range": {
+          "startLine": 9,
+          "startCol": 4,
+          "endLine": 9,
+          "endCol": 25
+        },
+        "nameRange": {
+          "startLine": 9,
+          "startCol": 4,
+          "endLine": 9,
+          "endCol": 9
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "fieldScope": "class",
+      "status": "none",
+      "type": "Optional[Node]",
+      "signatureHash": "eeb4f3ed6f585d61"
+    },
+    {
+      "id": "graph.Graph.maybe2",
+      "kind": "field",
+      "name": "maybe2",
+      "parent": "graph.Graph",
+      "location": {
+        "file": "graph.py",
+        "range": {
+          "startLine": 10,
+          "startCol": 4,
+          "endLine": 10,
+          "endCol": 23
+        },
+        "nameRange": {
+          "startLine": 10,
+          "startCol": 4,
+          "endLine": 10,
+          "endCol": 10
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "fieldScope": "class",
+      "status": "none",
+      "type": "Node | None",
+      "signatureHash": "8a9b59bb903734c6"
+    },
+    {
+      "id": "graph.Graph.maybe3",
+      "kind": "field",
+      "name": "maybe3",
+      "parent": "graph.Graph",
+      "location": {
+        "file": "graph.py",
+        "range": {
+          "startLine": 11,
+          "startCol": 4,
+          "endLine": 11,
+          "endCol": 29
+        },
+        "nameRange": {
+          "startLine": 11,
+          "startCol": 4,
+          "endLine": 11,
+          "endCol": 10
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "fieldScope": "class",
+      "status": "none",
+      "type": "Union[Node, None]",
+      "signatureHash": "d1fd6b769a6caf9d"
+    },
+    {
+      "id": "graph.Graph.many",
+      "kind": "field",
+      "name": "many",
+      "parent": "graph.Graph",
+      "location": {
+        "file": "graph.py",
+        "range": {
+          "startLine": 12,
+          "startCol": 4,
+          "endLine": 12,
+          "endCol": 20
+        },
+        "nameRange": {
+          "startLine": 12,
+          "startCol": 4,
+          "endLine": 12,
+          "endCol": 8
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "fieldScope": "class",
+      "status": "none",
+      "type": "list[Node]",
+      "signatureHash": "304ede5cd201dd6e"
+    },
+    {
+      "id": "graph.Graph.many2",
+      "kind": "field",
+      "name": "many2",
+      "parent": "graph.Graph",
+      "location": {
+        "file": "graph.py",
+        "range": {
+          "startLine": 13,
+          "startCol": 4,
+          "endLine": 13,
+          "endCol": 21
+        },
+        "nameRange": {
+          "startLine": 13,
+          "startCol": 4,
+          "endLine": 13,
+          "endCol": 9
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "fieldScope": "class",
+      "status": "none",
+      "type": "List[Node]",
+      "signatureHash": "3d12ff261a36f29a"
+    },
+    {
+      "id": "graph.Graph.by_name",
+      "kind": "field",
+      "name": "by_name",
+      "parent": "graph.Graph",
+      "location": {
+        "file": "graph.py",
+        "range": {
+          "startLine": 14,
+          "startCol": 4,
+          "endLine": 14,
+          "endCol": 28
+        },
+        "nameRange": {
+          "startLine": 14,
+          "startCol": 4,
+          "endLine": 14,
+          "endCol": 11
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "fieldScope": "class",
+      "status": "none",
+      "type": "dict[str, Node]",
+      "signatureHash": "a7f033410de3da49"
+    },
+    {
+      "id": "graph.Graph.by_name2",
+      "kind": "field",
+      "name": "by_name2",
+      "parent": "graph.Graph",
+      "location": {
+        "file": "graph.py",
+        "range": {
+          "startLine": 15,
+          "startCol": 4,
+          "endLine": 15,
+          "endCol": 29
+        },
+        "nameRange": {
+          "startLine": 15,
+          "startCol": 4,
+          "endLine": 15,
+          "endCol": 12
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "fieldScope": "class",
+      "status": "none",
+      "type": "Dict[str, Node]",
+      "signatureHash": "2289a95bd61c251c"
+    },
+    {
+      "id": "graph.Graph.mapping",
+      "kind": "field",
+      "name": "mapping",
+      "parent": "graph.Graph",
+      "location": {
+        "file": "graph.py",
+        "range": {
+          "startLine": 16,
+          "startCol": 4,
+          "endLine": 16,
+          "endCol": 31
+        },
+        "nameRange": {
+          "startLine": 16,
+          "startCol": 4,
+          "endLine": 16,
+          "endCol": 11
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "fieldScope": "class",
+      "status": "none",
+      "type": "Mapping[str, Node]",
+      "signatureHash": "f072f8742021fc98"
+    },
+    {
+      "id": "graph.Graph.seq",
+      "kind": "field",
+      "name": "seq",
+      "parent": "graph.Graph",
+      "location": {
+        "file": "graph.py",
+        "range": {
+          "startLine": 17,
+          "startCol": 4,
+          "endLine": 17,
+          "endCol": 23
+        },
+        "nameRange": {
+          "startLine": 17,
+          "startCol": 4,
+          "endLine": 17,
+          "endCol": 7
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "fieldScope": "class",
+      "status": "none",
+      "type": "Sequence[Node]",
+      "signatureHash": "839d2ac2b15f404e"
+    },
+    {
+      "id": "graph.Graph.unique",
+      "kind": "field",
+      "name": "unique",
+      "parent": "graph.Graph",
+      "location": {
+        "file": "graph.py",
+        "range": {
+          "startLine": 18,
+          "startCol": 4,
+          "endLine": 18,
+          "endCol": 21
+        },
+        "nameRange": {
+          "startLine": 18,
+          "startCol": 4,
+          "endLine": 18,
+          "endCol": 10
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "fieldScope": "class",
+      "status": "none",
+      "type": "Set[Node]",
+      "signatureHash": "019acd603f6be120"
+    },
+    {
+      "id": "graph.Graph.pair",
+      "kind": "field",
+      "name": "pair",
+      "parent": "graph.Graph",
+      "location": {
+        "file": "graph.py",
+        "range": {
+          "startLine": 19,
+          "startCol": 4,
+          "endLine": 19,
+          "endCol": 26
+        },
+        "nameRange": {
+          "startLine": 19,
+          "startCol": 4,
+          "endLine": 19,
+          "endCol": 8
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "fieldScope": "class",
+      "status": "none",
+      "type": "Tuple[Node, ...]",
+      "signatureHash": "09200169d6b66436"
+    },
+    {
+      "id": "graph.Graph.quoted",
+      "kind": "field",
+      "name": "quoted",
+      "parent": "graph.Graph",
+      "location": {
+        "file": "graph.py",
+        "range": {
+          "startLine": 20,
+          "startCol": 4,
+          "endLine": 20,
+          "endCol": 28
+        },
+        "nameRange": {
+          "startLine": 20,
+          "startCol": 4,
+          "endLine": 20,
+          "endCol": 10
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "fieldScope": "class",
+      "status": "none",
+      "type": "\"Optional[Node]\"",
+      "signatureHash": "32ec163dea136d5c"
+    },
+    {
+      "id": "graph.Graph.parent",
+      "kind": "field",
+      "name": "parent",
+      "parent": "graph.Graph",
+      "location": {
+        "file": "graph.py",
+        "range": {
+          "startLine": 21,
+          "startCol": 4,
+          "endLine": 21,
+          "endCol": 29
+        },
+        "nameRange": {
+          "startLine": 21,
+          "startCol": 4,
+          "endLine": 21,
+          "endCol": 10
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "fieldScope": "class",
+      "status": "none",
+      "type": "Optional[\"Graph\"]",
+      "signatureHash": "91820031f1ec9dc7"
+    },
+    {
+      "id": "graph.Graph.add",
+      "kind": "method",
+      "name": "add",
+      "parent": "graph.Graph",
+      "location": {
+        "file": "graph.py",
+        "range": {
+          "startLine": 23,
+          "startCol": 4,
+          "endLine": 24,
+          "endCol": 19
+        },
+        "nameRange": {
+          "startLine": 23,
+          "startCol": 8,
+          "endLine": 23,
+          "endCol": 11
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "params": [
+        {
+          "name": "node",
+          "kind": "positional",
+          "type": "Node"
+        }
+      ],
+      "status": "implemented",
+      "signatureHash": "59a2b2004864c6f4",
+      "bodyHash": "1911fc2715c803ef",
+      "returnType": "\"Graph\""
+    }
+  ],
+  "children": {
+    "": [
+      "graph"
+    ],
+    "graph": [
+      "graph.Node",
+      "graph.Graph"
+    ],
+    "graph.Graph": [
+      "graph.Graph.root",
+      "graph.Graph.maybe",
+      "graph.Graph.maybe2",
+      "graph.Graph.maybe3",
+      "graph.Graph.many",
+      "graph.Graph.many2",
+      "graph.Graph.by_name",
+      "graph.Graph.by_name2",
+      "graph.Graph.mapping",
+      "graph.Graph.seq",
+      "graph.Graph.unique",
+      "graph.Graph.pair",
+      "graph.Graph.quoted",
+      "graph.Graph.parent",
+      "graph.Graph.add"
+    ]
+  },
+  "relations": [
+    {
+      "id": "association:graph.Graph->graph.Graph#parent",
+      "kind": "association",
+      "from": "graph.Graph",
+      "to": "graph.Graph",
+      "multiplicity": "0..1",
+      "via": "parent"
+    },
+    {
+      "id": "association:graph.Graph->graph.Node#by_name",
+      "kind": "association",
+      "from": "graph.Graph",
+      "to": "graph.Node",
+      "multiplicity": "*",
+      "via": "by_name"
+    },
+    {
+      "id": "association:graph.Graph->graph.Node#by_name2",
+      "kind": "association",
+      "from": "graph.Graph",
+      "to": "graph.Node",
+      "multiplicity": "*",
+      "via": "by_name2"
+    },
+    {
+      "id": "association:graph.Graph->graph.Node#many",
+      "kind": "association",
+      "from": "graph.Graph",
+      "to": "graph.Node",
+      "multiplicity": "*",
+      "via": "many"
+    },
+    {
+      "id": "association:graph.Graph->graph.Node#many2",
+      "kind": "association",
+      "from": "graph.Graph",
+      "to": "graph.Node",
+      "multiplicity": "*",
+      "via": "many2"
+    },
+    {
+      "id": "association:graph.Graph->graph.Node#mapping",
+      "kind": "association",
+      "from": "graph.Graph",
+      "to": "graph.Node",
+      "multiplicity": "*",
+      "via": "mapping"
+    },
+    {
+      "id": "association:graph.Graph->graph.Node#maybe",
+      "kind": "association",
+      "from": "graph.Graph",
+      "to": "graph.Node",
+      "multiplicity": "0..1",
+      "via": "maybe"
+    },
+    {
+      "id": "association:graph.Graph->graph.Node#maybe2",
+      "kind": "association",
+      "from": "graph.Graph",
+      "to": "graph.Node",
+      "multiplicity": "0..1",
+      "via": "maybe2"
+    },
+    {
+      "id": "association:graph.Graph->graph.Node#maybe3",
+      "kind": "association",
+      "from": "graph.Graph",
+      "to": "graph.Node",
+      "multiplicity": "0..1",
+      "via": "maybe3"
+    },
+    {
+      "id": "association:graph.Graph->graph.Node#pair",
+      "kind": "association",
+      "from": "graph.Graph",
+      "to": "graph.Node",
+      "multiplicity": "*",
+      "via": "pair"
+    },
+    {
+      "id": "association:graph.Graph->graph.Node#quoted",
+      "kind": "association",
+      "from": "graph.Graph",
+      "to": "graph.Node",
+      "multiplicity": "0..1",
+      "via": "quoted"
+    },
+    {
+      "id": "association:graph.Graph->graph.Node#root",
+      "kind": "association",
+      "from": "graph.Graph",
+      "to": "graph.Node",
+      "multiplicity": "1",
+      "via": "root"
+    },
+    {
+      "id": "association:graph.Graph->graph.Node#seq",
+      "kind": "association",
+      "from": "graph.Graph",
+      "to": "graph.Node",
+      "multiplicity": "*",
+      "via": "seq"
+    },
+    {
+      "id": "association:graph.Graph->graph.Node#unique",
+      "kind": "association",
+      "from": "graph.Graph",
+      "to": "graph.Node",
+      "multiplicity": "*",
+      "via": "unique"
+    }
+  ],
+  "diagnostics": []
+}

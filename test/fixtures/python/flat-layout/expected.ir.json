@@ -1,0 +1,276 @@
+{
+  "language": "python",
+  "sourceRoots": [
+    "."
+  ],
+  "elements": [
+    {
+      "id": "main",
+      "kind": "module",
+      "name": "main",
+      "location": {
+        "file": "main.py",
+        "range": {
+          "startLine": 0,
+          "startCol": 0,
+          "endLine": 5,
+          "endCol": 0
+        },
+        "nameRange": {
+          "startLine": 0,
+          "startCol": 0,
+          "endLine": 0,
+          "endCol": 0
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "status": "none",
+      "progress": {
+        "implemented": 0,
+        "total": 0
+      }
+    },
+    {
+      "id": "main.App",
+      "kind": "class",
+      "name": "App",
+      "parent": "main",
+      "location": {
+        "file": "main.py",
+        "range": {
+          "startLine": 3,
+          "startCol": 0,
+          "endLine": 4,
+          "endCol": 8
+        },
+        "nameRange": {
+          "startLine": 3,
+          "startCol": 6,
+          "endLine": 3,
+          "endCol": 9
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "status": "none",
+      "signatureHash": "ce68127090e6d254",
+      "progress": {
+        "implemented": 0,
+        "total": 0
+      }
+    },
+    {
+      "id": "mylib",
+      "kind": "package",
+      "name": "mylib",
+      "location": {
+        "file": "mylib/__init__.py",
+        "range": {
+          "startLine": 0,
+          "startCol": 0,
+          "endLine": 0,
+          "endCol": 0
+        },
+        "nameRange": {
+          "startLine": 0,
+          "startCol": 0,
+          "endLine": 0,
+          "endCol": 0
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "status": "none",
+      "progress": {
+        "implemented": 0,
+        "total": 0
+      }
+    },
+    {
+      "id": "mylib.core",
+      "kind": "module",
+      "name": "core",
+      "parent": "mylib",
+      "location": {
+        "file": "mylib/core.py",
+        "range": {
+          "startLine": 0,
+          "startCol": 0,
+          "endLine": 2,
+          "endCol": 0
+        },
+        "nameRange": {
+          "startLine": 0,
+          "startCol": 0,
+          "endLine": 0,
+          "endCol": 0
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "status": "none",
+      "progress": {
+        "implemented": 0,
+        "total": 0
+      }
+    },
+    {
+      "id": "mylib.core.Core",
+      "kind": "class",
+      "name": "Core",
+      "parent": "mylib.core",
+      "location": {
+        "file": "mylib/core.py",
+        "range": {
+          "startLine": 0,
+          "startCol": 0,
+          "endLine": 1,
+          "endCol": 8
+        },
+        "nameRange": {
+          "startLine": 0,
+          "startCol": 6,
+          "endLine": 0,
+          "endCol": 10
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "status": "none",
+      "signatureHash": "1c5e8bffbcc0b0c7",
+      "progress": {
+        "implemented": 0,
+        "total": 0
+      }
+    },
+    {
+      "id": "src",
+      "kind": "package",
+      "name": "src",
+      "location": {
+        "file": "src",
+        "range": {
+          "startLine": 0,
+          "startCol": 0,
+          "endLine": 0,
+          "endCol": 0
+        },
+        "nameRange": {
+          "startLine": 0,
+          "startCol": 0,
+          "endLine": 0,
+          "endCol": 0
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "status": "stub",
+      "progress": {
+        "implemented": 0,
+        "total": 1
+      }
+    },
+    {
+      "id": "src.notes",
+      "kind": "module",
+      "name": "notes",
+      "parent": "src",
+      "location": {
+        "file": "src/notes.py",
+        "range": {
+          "startLine": 0,
+          "startCol": 0,
+          "endLine": 2,
+          "endCol": 0
+        },
+        "nameRange": {
+          "startLine": 0,
+          "startCol": 0,
+          "endLine": 0,
+          "endCol": 0
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "status": "stub",
+      "progress": {
+        "implemented": 0,
+        "total": 1
+      }
+    },
+    {
+      "id": "src.notes.note",
+      "kind": "function",
+      "name": "note",
+      "parent": "src.notes",
+      "location": {
+        "file": "src/notes.py",
+        "range": {
+          "startLine": 0,
+          "startCol": 0,
+          "endLine": 1,
+          "endCol": 8
+        },
+        "nameRange": {
+          "startLine": 0,
+          "startCol": 4,
+          "endLine": 0,
+          "endCol": 8
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "params": [],
+      "status": "stub",
+      "signatureHash": "699775277d6ccdad",
+      "bodyHash": "9d4e1e23bd5b7270"
+    }
+  ],
+  "children": {
+    "": [
+      "main",
+      "mylib",
+      "src"
+    ],
+    "main": [
+      "main.App"
+    ],
+    "mylib": [
+      "mylib.core"
+    ],
+    "mylib.core": [
+      "mylib.core.Core"
+    ],
+    "src": [
+      "src.notes"
+    ],
+    "src.notes": [
+      "src.notes.note"
+    ]
+  },
+  "relations": [
+    {
+      "id": "import:main->mylib.core",
+      "kind": "import",
+      "from": "main",
+      "to": "mylib.core",
+      "count": 1
+    },
+    {
+      "id": "inheritance:main.App->mylib.core.Core",
+      "kind": "inheritance",
+      "from": "main.App",
+      "to": "mylib.core.Core"
+    }
+  ],
+  "diagnostics": []
+}

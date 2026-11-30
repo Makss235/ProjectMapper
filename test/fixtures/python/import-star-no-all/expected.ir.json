@@ -1,0 +1,250 @@
+{
+  "language": "python",
+  "sourceRoots": [
+    "."
+  ],
+  "elements": [
+    {
+      "id": "kit",
+      "kind": "package",
+      "name": "kit",
+      "location": {
+        "file": "kit/__init__.py",
+        "range": {
+          "startLine": 0,
+          "startCol": 0,
+          "endLine": 0,
+          "endCol": 0
+        },
+        "nameRange": {
+          "startLine": 0,
+          "startCol": 0,
+          "endLine": 0,
+          "endCol": 0
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "status": "none",
+      "progress": {
+        "implemented": 0,
+        "total": 0
+      }
+    },
+    {
+      "id": "kit.car",
+      "kind": "module",
+      "name": "car",
+      "parent": "kit",
+      "location": {
+        "file": "kit/car.py",
+        "range": {
+          "startLine": 0,
+          "startCol": 0,
+          "endLine": 9,
+          "endCol": 0
+        },
+        "nameRange": {
+          "startLine": 0,
+          "startCol": 0,
+          "endLine": 0,
+          "endCol": 0
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "status": "none",
+      "progress": {
+        "implemented": 0,
+        "total": 0
+      }
+    },
+    {
+      "id": "kit.car.BigWheel",
+      "kind": "class",
+      "name": "BigWheel",
+      "parent": "kit.car",
+      "location": {
+        "file": "kit/car.py",
+        "range": {
+          "startLine": 3,
+          "startCol": 0,
+          "endLine": 4,
+          "endCol": 8
+        },
+        "nameRange": {
+          "startLine": 3,
+          "startCol": 6,
+          "endLine": 3,
+          "endCol": 14
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "status": "none",
+      "signatureHash": "375451f94d37de9d",
+      "progress": {
+        "implemented": 0,
+        "total": 0
+      }
+    },
+    {
+      "id": "kit.car.Other",
+      "kind": "class",
+      "name": "Other",
+      "parent": "kit.car",
+      "location": {
+        "file": "kit/car.py",
+        "range": {
+          "startLine": 7,
+          "startCol": 0,
+          "endLine": 8,
+          "endCol": 8
+        },
+        "nameRange": {
+          "startLine": 7,
+          "startCol": 6,
+          "endLine": 7,
+          "endCol": 11
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "status": "none",
+      "signatureHash": "3ae9b6fc51e0f6a4",
+      "progress": {
+        "implemented": 0,
+        "total": 0
+      },
+      "externalBases": [
+        "_Private"
+      ]
+    },
+    {
+      "id": "kit.parts",
+      "kind": "module",
+      "name": "parts",
+      "parent": "kit",
+      "location": {
+        "file": "kit/parts.py",
+        "range": {
+          "startLine": 0,
+          "startCol": 0,
+          "endLine": 6,
+          "endCol": 0
+        },
+        "nameRange": {
+          "startLine": 0,
+          "startCol": 0,
+          "endLine": 0,
+          "endCol": 0
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "status": "none",
+      "progress": {
+        "implemented": 0,
+        "total": 0
+      }
+    },
+    {
+      "id": "kit.parts.Wheel",
+      "kind": "class",
+      "name": "Wheel",
+      "parent": "kit.parts",
+      "location": {
+        "file": "kit/parts.py",
+        "range": {
+          "startLine": 0,
+          "startCol": 0,
+          "endLine": 1,
+          "endCol": 8
+        },
+        "nameRange": {
+          "startLine": 0,
+          "startCol": 6,
+          "endLine": 0,
+          "endCol": 11
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "status": "none",
+      "signatureHash": "e02717775cdd71c8",
+      "progress": {
+        "implemented": 0,
+        "total": 0
+      }
+    },
+    {
+      "id": "kit.parts._Private",
+      "kind": "class",
+      "name": "_Private",
+      "parent": "kit.parts",
+      "location": {
+        "file": "kit/parts.py",
+        "range": {
+          "startLine": 4,
+          "startCol": 0,
+          "endLine": 5,
+          "endCol": 8
+        },
+        "nameRange": {
+          "startLine": 4,
+          "startCol": 6,
+          "endLine": 4,
+          "endCol": 14
+        }
+      },
+      "visibility": "protected",
+      "modifiers": {},
+      "decorators": [],
+      "status": "none",
+      "signatureHash": "572977e7d47e0fa5",
+      "progress": {
+        "implemented": 0,
+        "total": 0
+      }
+    }
+  ],
+  "children": {
+    "": [
+      "kit"
+    ],
+    "kit": [
+      "kit.car",
+      "kit.parts"
+    ],
+    "kit.car": [
+      "kit.car.BigWheel",
+      "kit.car.Other"
+    ],
+    "kit.parts": [
+      "kit.parts.Wheel",
+      "kit.parts._Private"
+    ]
+  },
+  "relations": [
+    {
+      "id": "import:kit.car->kit.parts",
+      "kind": "import",
+      "from": "kit.car",
+      "to": "kit.parts",
+      "count": 1
+    },
+    {
+      "id": "inheritance:kit.car.BigWheel->kit.parts.Wheel",
+      "kind": "inheritance",
+      "from": "kit.car.BigWheel",
+      "to": "kit.parts.Wheel"
+    }
+  ],
+  "diagnostics": []
+}

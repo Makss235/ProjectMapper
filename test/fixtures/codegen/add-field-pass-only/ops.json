@@ -1,0 +1,11 @@
+{
+  "ops": [
+    {
+      "op": "addField",
+      "id": "op-f-x",
+      "owner": "m.A",
+      "name": "x",
+      "type": "int"
+    }
+  ]
+}

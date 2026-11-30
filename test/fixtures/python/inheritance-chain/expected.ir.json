@@ -1,0 +1,215 @@
+{
+  "language": "python",
+  "sourceRoots": [
+    "."
+  ],
+  "elements": [
+    {
+      "id": "animals",
+      "kind": "module",
+      "name": "animals",
+      "location": {
+        "file": "animals.py",
+        "range": {
+          "startLine": 0,
+          "startCol": 0,
+          "endLine": 12,
+          "endCol": 0
+        },
+        "nameRange": {
+          "startLine": 0,
+          "startCol": 0,
+          "endLine": 0,
+          "endCol": 0
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "status": "implemented",
+      "progress": {
+        "implemented": 2,
+        "total": 2
+      }
+    },
+    {
+      "id": "animals.Animal",
+      "kind": "class",
+      "name": "Animal",
+      "parent": "animals",
+      "location": {
+        "file": "animals.py",
+        "range": {
+          "startLine": 0,
+          "startCol": 0,
+          "endLine": 2,
+          "endCol": 20
+        },
+        "nameRange": {
+          "startLine": 0,
+          "startCol": 6,
+          "endLine": 0,
+          "endCol": 12
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "status": "implemented",
+      "signatureHash": "104166e4f6c7ac3d",
+      "progress": {
+        "implemented": 1,
+        "total": 1
+      }
+    },
+    {
+      "id": "animals.Animal.speak",
+      "kind": "method",
+      "name": "speak",
+      "parent": "animals.Animal",
+      "location": {
+        "file": "animals.py",
+        "range": {
+          "startLine": 1,
+          "startCol": 4,
+          "endLine": 2,
+          "endCol": 20
+        },
+        "nameRange": {
+          "startLine": 1,
+          "startCol": 8,
+          "endLine": 1,
+          "endCol": 13
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "params": [],
+      "status": "implemented",
+      "signatureHash": "aee693715e11e459",
+      "bodyHash": "ebb4188fb0cd02e1",
+      "returnType": "str"
+    },
+    {
+      "id": "animals.Mammal",
+      "kind": "class",
+      "name": "Mammal",
+      "parent": "animals",
+      "location": {
+        "file": "animals.py",
+        "range": {
+          "startLine": 5,
+          "startCol": 0,
+          "endLine": 6,
+          "endCol": 8
+        },
+        "nameRange": {
+          "startLine": 5,
+          "startCol": 6,
+          "endLine": 5,
+          "endCol": 12
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "status": "none",
+      "signatureHash": "ca80e27aef70e09a",
+      "progress": {
+        "implemented": 0,
+        "total": 0
+      }
+    },
+    {
+      "id": "animals.Dog",
+      "kind": "class",
+      "name": "Dog",
+      "parent": "animals",
+      "location": {
+        "file": "animals.py",
+        "range": {
+          "startLine": 9,
+          "startCol": 0,
+          "endLine": 11,
+          "endCol": 21
+        },
+        "nameRange": {
+          "startLine": 9,
+          "startCol": 6,
+          "endLine": 9,
+          "endCol": 9
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "status": "implemented",
+      "signatureHash": "f3b4c0db75e1bfe6",
+      "progress": {
+        "implemented": 1,
+        "total": 1
+      }
+    },
+    {
+      "id": "animals.Dog.speak",
+      "kind": "method",
+      "name": "speak",
+      "parent": "animals.Dog",
+      "location": {
+        "file": "animals.py",
+        "range": {
+          "startLine": 10,
+          "startCol": 4,
+          "endLine": 11,
+          "endCol": 21
+        },
+        "nameRange": {
+          "startLine": 10,
+          "startCol": 8,
+          "endLine": 10,
+          "endCol": 13
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "params": [],
+      "status": "implemented",
+      "signatureHash": "aee693715e11e459",
+      "bodyHash": "928ad040343aa467",
+      "returnType": "str"
+    }
+  ],
+  "children": {
+    "": [
+      "animals"
+    ],
+    "animals": [
+      "animals.Animal",
+      "animals.Mammal",
+      "animals.Dog"
+    ],
+    "animals.Animal": [
+      "animals.Animal.speak"
+    ],
+    "animals.Dog": [
+      "animals.Dog.speak"
+    ]
+  },
+  "relations": [
+    {
+      "id": "inheritance:animals.Dog->animals.Mammal",
+      "kind": "inheritance",
+      "from": "animals.Dog",
+      "to": "animals.Mammal"
+    },
+    {
+      "id": "inheritance:animals.Mammal->animals.Animal",
+      "kind": "inheritance",
+      "from": "animals.Mammal",
+      "to": "animals.Animal"
+    }
+  ],
+  "diagnostics": []
+}

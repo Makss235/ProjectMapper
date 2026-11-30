@@ -1,0 +1,216 @@
+{
+  "language": "python",
+  "sourceRoots": [
+    "."
+  ],
+  "elements": [
+    {
+      "id": "compat",
+      "kind": "package",
+      "name": "compat",
+      "location": {
+        "file": "compat/__init__.py",
+        "range": {
+          "startLine": 0,
+          "startCol": 0,
+          "endLine": 0,
+          "endCol": 0
+        },
+        "nameRange": {
+          "startLine": 0,
+          "startCol": 0,
+          "endLine": 0,
+          "endCol": 0
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "status": "none",
+      "progress": {
+        "implemented": 0,
+        "total": 0
+      }
+    },
+    {
+      "id": "compat.fast",
+      "kind": "module",
+      "name": "fast",
+      "parent": "compat",
+      "location": {
+        "file": "compat/fast.py",
+        "range": {
+          "startLine": 0,
+          "startCol": 0,
+          "endLine": 2,
+          "endCol": 0
+        },
+        "nameRange": {
+          "startLine": 0,
+          "startCol": 0,
+          "endLine": 0,
+          "endCol": 0
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "status": "none",
+      "progress": {
+        "implemented": 0,
+        "total": 0
+      }
+    },
+    {
+      "id": "compat.fast.Parser",
+      "kind": "class",
+      "name": "Parser",
+      "parent": "compat.fast",
+      "location": {
+        "file": "compat/fast.py",
+        "range": {
+          "startLine": 0,
+          "startCol": 0,
+          "endLine": 1,
+          "endCol": 8
+        },
+        "nameRange": {
+          "startLine": 0,
+          "startCol": 6,
+          "endLine": 0,
+          "endCol": 12
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "status": "none",
+      "signatureHash": "974716b90c9d517a",
+      "progress": {
+        "implemented": 0,
+        "total": 0
+      }
+    },
+    {
+      "id": "compat.main",
+      "kind": "module",
+      "name": "main",
+      "parent": "compat",
+      "location": {
+        "file": "compat/main.py",
+        "range": {
+          "startLine": 0,
+          "startCol": 0,
+          "endLine": 17,
+          "endCol": 0
+        },
+        "nameRange": {
+          "startLine": 0,
+          "startCol": 0,
+          "endLine": 0,
+          "endCol": 0
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "status": "none",
+      "progress": {
+        "implemented": 0,
+        "total": 0
+      }
+    },
+    {
+      "id": "compat.main.InWith",
+      "kind": "class",
+      "name": "InWith",
+      "parent": "compat.main",
+      "location": {
+        "file": "compat/main.py",
+        "range": {
+          "startLine": 11,
+          "startCol": 4,
+          "endLine": 12,
+          "endCol": 12
+        },
+        "nameRange": {
+          "startLine": 11,
+          "startCol": 10,
+          "endLine": 11,
+          "endCol": 16
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "status": "none",
+      "signatureHash": "a8c6c4ff448657d6",
+      "progress": {
+        "implemented": 0,
+        "total": 0
+      }
+    },
+    {
+      "id": "compat.main.MyParser",
+      "kind": "class",
+      "name": "MyParser",
+      "parent": "compat.main",
+      "location": {
+        "file": "compat/main.py",
+        "range": {
+          "startLine": 15,
+          "startCol": 0,
+          "endLine": 16,
+          "endCol": 8
+        },
+        "nameRange": {
+          "startLine": 15,
+          "startCol": 6,
+          "endLine": 15,
+          "endCol": 14
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "status": "none",
+      "signatureHash": "ffb114fc50eb4fad",
+      "progress": {
+        "implemented": 0,
+        "total": 0
+      }
+    }
+  ],
+  "children": {
+    "": [
+      "compat"
+    ],
+    "compat": [
+      "compat.fast",
+      "compat.main"
+    ],
+    "compat.fast": [
+      "compat.fast.Parser"
+    ],
+    "compat.main": [
+      "compat.main.InWith",
+      "compat.main.MyParser"
+    ]
+  },
+  "relations": [
+    {
+      "id": "import:compat.main->compat.fast",
+      "kind": "import",
+      "from": "compat.main",
+      "to": "compat.fast",
+      "count": 1
+    },
+    {
+      "id": "inheritance:compat.main.MyParser->compat.fast.Parser",
+      "kind": "inheritance",
+      "from": "compat.main.MyParser",
+      "to": "compat.fast.Parser"
+    }
+  ],
+  "diagnostics": []
+}

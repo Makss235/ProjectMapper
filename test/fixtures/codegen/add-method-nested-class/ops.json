@@ -1,0 +1,12 @@
+{
+  "ops": [
+    {
+      "op": "addMethod",
+      "id": "op-c",
+      "owner": "m.Outer.Inner",
+      "name": "c",
+      "params": [],
+      "kind": "instance"
+    }
+  ]
+}

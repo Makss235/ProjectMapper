@@ -1,0 +1,10 @@
+{
+  "ops": [
+    {
+      "op": "removeBase",
+      "id": "op-r",
+      "cls": "m.A",
+      "base": "m.B2"
+    }
+  ]
+}

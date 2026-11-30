@@ -1,0 +1,8 @@
+* text=auto eol=lf
+# Fixtures must stay byte-exact (CRLF / tabs / missing trailing newline cases).
+test/fixtures/** -text
+*.wasm binary
+*.png binary
+*.jpg binary
+*.docx binary
+*.excalidraw -text

@@ -1,0 +1,19 @@
+{
+  "ops": [
+    {
+      "op": "addMethod",
+      "id": "op-b",
+      "owner": "m.A",
+      "name": "b",
+      "params": [
+        {
+          "name": "x",
+          "kind": "positional",
+          "type": "int"
+        }
+      ],
+      "returns": "int",
+      "kind": "instance"
+    }
+  ]
+}

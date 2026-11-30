@@ -1,0 +1,259 @@
+{
+  "language": "python",
+  "sourceRoots": [
+    "."
+  ],
+  "elements": [
+    {
+      "id": "app",
+      "kind": "package",
+      "name": "app",
+      "location": {
+        "file": "app/__init__.py",
+        "range": {
+          "startLine": 0,
+          "startCol": 0,
+          "endLine": 0,
+          "endCol": 0
+        },
+        "nameRange": {
+          "startLine": 0,
+          "startCol": 0,
+          "endLine": 0,
+          "endCol": 0
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "status": "none",
+      "progress": {
+        "implemented": 0,
+        "total": 0
+      }
+    },
+    {
+      "id": "app.models",
+      "kind": "module",
+      "name": "models",
+      "parent": "app",
+      "location": {
+        "file": "app/models.py",
+        "range": {
+          "startLine": 0,
+          "startCol": 0,
+          "endLine": 2,
+          "endCol": 0
+        },
+        "nameRange": {
+          "startLine": 0,
+          "startCol": 0,
+          "endLine": 0,
+          "endCol": 0
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "status": "none",
+      "progress": {
+        "implemented": 0,
+        "total": 0
+      }
+    },
+    {
+      "id": "app.models.Model",
+      "kind": "class",
+      "name": "Model",
+      "parent": "app.models",
+      "location": {
+        "file": "app/models.py",
+        "range": {
+          "startLine": 0,
+          "startCol": 0,
+          "endLine": 1,
+          "endCol": 8
+        },
+        "nameRange": {
+          "startLine": 0,
+          "startCol": 6,
+          "endLine": 0,
+          "endCol": 11
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "status": "none",
+      "signatureHash": "90d9976c81abf182",
+      "progress": {
+        "implemented": 0,
+        "total": 0
+      }
+    },
+    {
+      "id": "app.views",
+      "kind": "module",
+      "name": "views",
+      "parent": "app",
+      "location": {
+        "file": "app/views.py",
+        "range": {
+          "startLine": 0,
+          "startCol": 0,
+          "endLine": 16,
+          "endCol": 0
+        },
+        "nameRange": {
+          "startLine": 0,
+          "startCol": 0,
+          "endLine": 0,
+          "endCol": 0
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "status": "none",
+      "progress": {
+        "implemented": 0,
+        "total": 0
+      }
+    },
+    {
+      "id": "app.views.View",
+      "kind": "class",
+      "name": "View",
+      "parent": "app.views",
+      "location": {
+        "file": "app/views.py",
+        "range": {
+          "startLine": 6,
+          "startCol": 0,
+          "endLine": 7,
+          "endCol": 8
+        },
+        "nameRange": {
+          "startLine": 6,
+          "startCol": 6,
+          "endLine": 6,
+          "endCol": 10
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "status": "none",
+      "signatureHash": "bd985457f094fe1f",
+      "progress": {
+        "implemented": 0,
+        "total": 0
+      }
+    },
+    {
+      "id": "app.views.View2",
+      "kind": "class",
+      "name": "View2",
+      "parent": "app.views",
+      "location": {
+        "file": "app/views.py",
+        "range": {
+          "startLine": 10,
+          "startCol": 0,
+          "endLine": 11,
+          "endCol": 8
+        },
+        "nameRange": {
+          "startLine": 10,
+          "startCol": 6,
+          "endLine": 10,
+          "endCol": 11
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "status": "none",
+      "signatureHash": "9bc01fa24138d7d6",
+      "progress": {
+        "implemented": 0,
+        "total": 0
+      }
+    },
+    {
+      "id": "app.views.View3",
+      "kind": "class",
+      "name": "View3",
+      "parent": "app.views",
+      "location": {
+        "file": "app/views.py",
+        "range": {
+          "startLine": 14,
+          "startCol": 0,
+          "endLine": 15,
+          "endCol": 8
+        },
+        "nameRange": {
+          "startLine": 14,
+          "startCol": 6,
+          "endLine": 14,
+          "endCol": 11
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "status": "none",
+      "signatureHash": "df12c9be786ab618",
+      "progress": {
+        "implemented": 0,
+        "total": 0
+      }
+    }
+  ],
+  "children": {
+    "": [
+      "app"
+    ],
+    "app": [
+      "app.models",
+      "app.views"
+    ],
+    "app.models": [
+      "app.models.Model"
+    ],
+    "app.views": [
+      "app.views.View",
+      "app.views.View2",
+      "app.views.View3"
+    ]
+  },
+  "relations": [
+    {
+      "id": "import:app.views->app.models",
+      "kind": "import",
+      "from": "app.views",
+      "to": "app.models",
+      "count": 3
+    },
+    {
+      "id": "inheritance:app.views.View->app.models.Model",
+      "kind": "inheritance",
+      "from": "app.views.View",
+      "to": "app.models.Model"
+    },
+    {
+      "id": "inheritance:app.views.View2->app.models.Model",
+      "kind": "inheritance",
+      "from": "app.views.View2",
+      "to": "app.models.Model"
+    },
+    {
+      "id": "inheritance:app.views.View3->app.models.Model",
+      "kind": "inheritance",
+      "from": "app.views.View3",
+      "to": "app.models.Model"
+    }
+  ],
+  "diagnostics": []
+}

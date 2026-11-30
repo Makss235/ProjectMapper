@@ -1,0 +1,15 @@
+/* A subset of VS Code Dark+ variables for the harness (the webview only uses --vscode-*). */
+:root {
+  --vscode-font-family: -apple-system, "Segoe UI", sans-serif; --vscode-font-size: 13px; --vscode-editor-font-family: Menlo, Consolas, monospace;
+  --vscode-editor-background: #1e1e1e; --vscode-foreground: #cccccc; --vscode-descriptionForeground: #9d9d9d;
+  --vscode-panel-border: #3c3c3c; --vscode-widget-border: #454545; --vscode-editorWidget-background: #252526; --vscode-editorWidget-foreground: #cccccc;
+  --vscode-focusBorder: #007fd4; --vscode-charts-green: #89d185; --vscode-charts-yellow: #cca700; --vscode-charts-orange: #d18616; --vscode-charts-red: #f14c4c;
+  --vscode-button-background: #0e639c; --vscode-button-foreground: #ffffff; --vscode-button-hoverBackground: #1177bb;
+  --vscode-badge-background: #4d4d4d; --vscode-badge-foreground: #ffffff; --vscode-textLink-foreground: #3794ff;
+  --vscode-toolbar-hoverBackground: #5a5d5e50; --vscode-input-background: #3c3c3c; --vscode-input-foreground: #cccccc;
+  --vscode-dropdown-background: #3c3c3c; --vscode-dropdown-foreground: #f0f0f0; --vscode-list-hoverBackground: #2a2d2e;
+  --vscode-list-activeSelectionBackground: #04395e; --vscode-list-activeSelectionForeground: #ffffff; --vscode-list-inactiveSelectionBackground: #37373d;
+  --vscode-menu-background: #252526; --vscode-menu-foreground: #cccccc; --vscode-menu-selectionBackground: #04395e; --vscode-menu-selectionForeground: #ffffff;
+  --vscode-sideBar-background: #252526; --vscode-widget-shadow: #0000005c; --vscode-progressBar-background: #0e70c0; --vscode-editorWarning-foreground: #cca700;
+  --vscode-errorForeground: #f48771; --vscode-gitDecoration-addedResourceForeground: #81b88b; --vscode-gitDecoration-modifiedResourceForeground: #e2c08d; --vscode-gitDecoration-deletedResourceForeground: #c74e39;
+}

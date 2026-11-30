@@ -1,0 +1,477 @@
+{
+  "language": "python",
+  "sourceRoots": [
+    "."
+  ],
+  "elements": [
+    {
+      "id": "literals",
+      "kind": "module",
+      "name": "literals",
+      "location": {
+        "file": "literals.py",
+        "range": {
+          "startLine": 0,
+          "startCol": 0,
+          "endLine": 14,
+          "endCol": 0
+        },
+        "nameRange": {
+          "startLine": 0,
+          "startCol": 0,
+          "endLine": 0,
+          "endCol": 0
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "status": "none",
+      "progress": {
+        "implemented": 0,
+        "total": 0
+      }
+    },
+    {
+      "id": "literals.Literals",
+      "kind": "class",
+      "name": "Literals",
+      "parent": "literals",
+      "location": {
+        "file": "literals.py",
+        "range": {
+          "startLine": 0,
+          "startCol": 0,
+          "endLine": 13,
+          "endCol": 32
+        },
+        "nameRange": {
+          "startLine": 0,
+          "startCol": 6,
+          "endLine": 0,
+          "endCol": 14
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "status": "none",
+      "signatureHash": "3bad1ca35aae9cab",
+      "progress": {
+        "implemented": 0,
+        "total": 0
+      }
+    },
+    {
+      "id": "literals.Literals.i",
+      "kind": "field",
+      "name": "i",
+      "parent": "literals.Literals",
+      "location": {
+        "file": "literals.py",
+        "range": {
+          "startLine": 1,
+          "startCol": 4,
+          "endLine": 1,
+          "endCol": 9
+        },
+        "nameRange": {
+          "startLine": 1,
+          "startCol": 4,
+          "endLine": 1,
+          "endCol": 5
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "fieldScope": "class",
+      "status": "none",
+      "type": "int",
+      "typeInferred": true,
+      "defaultValue": "1",
+      "signatureHash": "0b5f4014bb0b349f"
+    },
+    {
+      "id": "literals.Literals.neg",
+      "kind": "field",
+      "name": "neg",
+      "parent": "literals.Literals",
+      "location": {
+        "file": "literals.py",
+        "range": {
+          "startLine": 2,
+          "startCol": 4,
+          "endLine": 2,
+          "endCol": 12
+        },
+        "nameRange": {
+          "startLine": 2,
+          "startCol": 4,
+          "endLine": 2,
+          "endCol": 7
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "fieldScope": "class",
+      "status": "none",
+      "type": "int",
+      "typeInferred": true,
+      "defaultValue": "-2",
+      "signatureHash": "f3c879485e7c8bfb"
+    },
+    {
+      "id": "literals.Literals.f",
+      "kind": "field",
+      "name": "f",
+      "parent": "literals.Literals",
+      "location": {
+        "file": "literals.py",
+        "range": {
+          "startLine": 3,
+          "startCol": 4,
+          "endLine": 3,
+          "endCol": 11
+        },
+        "nameRange": {
+          "startLine": 3,
+          "startCol": 4,
+          "endLine": 3,
+          "endCol": 5
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "fieldScope": "class",
+      "status": "none",
+      "type": "float",
+      "typeInferred": true,
+      "defaultValue": "1.5",
+      "signatureHash": "448bc5eaec97cba5"
+    },
+    {
+      "id": "literals.Literals.s",
+      "kind": "field",
+      "name": "s",
+      "parent": "literals.Literals",
+      "location": {
+        "file": "literals.py",
+        "range": {
+          "startLine": 4,
+          "startCol": 4,
+          "endLine": 4,
+          "endCol": 14
+        },
+        "nameRange": {
+          "startLine": 4,
+          "startCol": 4,
+          "endLine": 4,
+          "endCol": 5
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "fieldScope": "class",
+      "status": "none",
+      "type": "str",
+      "typeInferred": true,
+      "defaultValue": "\"text\"",
+      "signatureHash": "5ee00f2d615b7b2a"
+    },
+    {
+      "id": "literals.Literals.b",
+      "kind": "field",
+      "name": "b",
+      "parent": "literals.Literals",
+      "location": {
+        "file": "literals.py",
+        "range": {
+          "startLine": 5,
+          "startCol": 4,
+          "endLine": 5,
+          "endCol": 16
+        },
+        "nameRange": {
+          "startLine": 5,
+          "startCol": 4,
+          "endLine": 5,
+          "endCol": 5
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "fieldScope": "class",
+      "status": "none",
+      "type": "bytes",
+      "typeInferred": true,
+      "defaultValue": "b\"bytes\"",
+      "signatureHash": "175680d4cde1b1bc"
+    },
+    {
+      "id": "literals.Literals.t",
+      "kind": "field",
+      "name": "t",
+      "parent": "literals.Literals",
+      "location": {
+        "file": "literals.py",
+        "range": {
+          "startLine": 6,
+          "startCol": 4,
+          "endLine": 6,
+          "endCol": 12
+        },
+        "nameRange": {
+          "startLine": 6,
+          "startCol": 4,
+          "endLine": 6,
+          "endCol": 5
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "fieldScope": "class",
+      "status": "none",
+      "type": "bool",
+      "typeInferred": true,
+      "defaultValue": "True",
+      "signatureHash": "9a51dbc785499212"
+    },
+    {
+      "id": "literals.Literals.l",
+      "kind": "field",
+      "name": "l",
+      "parent": "literals.Literals",
+      "location": {
+        "file": "literals.py",
+        "range": {
+          "startLine": 7,
+          "startCol": 4,
+          "endLine": 7,
+          "endCol": 14
+        },
+        "nameRange": {
+          "startLine": 7,
+          "startCol": 4,
+          "endLine": 7,
+          "endCol": 5
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "fieldScope": "class",
+      "status": "none",
+      "type": "list",
+      "typeInferred": true,
+      "defaultValue": "[1, 2]",
+      "signatureHash": "98ebaa6b9f1cfaec"
+    },
+    {
+      "id": "literals.Literals.d",
+      "kind": "field",
+      "name": "d",
+      "parent": "literals.Literals",
+      "location": {
+        "file": "literals.py",
+        "range": {
+          "startLine": 8,
+          "startCol": 4,
+          "endLine": 8,
+          "endCol": 10
+        },
+        "nameRange": {
+          "startLine": 8,
+          "startCol": 4,
+          "endLine": 8,
+          "endCol": 5
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "fieldScope": "class",
+      "status": "none",
+      "type": "dict",
+      "typeInferred": true,
+      "defaultValue": "{}",
+      "signatureHash": "6af844e3c7731199"
+    },
+    {
+      "id": "literals.Literals.st",
+      "kind": "field",
+      "name": "st",
+      "parent": "literals.Literals",
+      "location": {
+        "file": "literals.py",
+        "range": {
+          "startLine": 9,
+          "startCol": 4,
+          "endLine": 9,
+          "endCol": 12
+        },
+        "nameRange": {
+          "startLine": 9,
+          "startCol": 4,
+          "endLine": 9,
+          "endCol": 6
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "fieldScope": "class",
+      "status": "none",
+      "type": "set",
+      "typeInferred": true,
+      "defaultValue": "{1}",
+      "signatureHash": "b6694864a8e1afac"
+    },
+    {
+      "id": "literals.Literals.tp",
+      "kind": "field",
+      "name": "tp",
+      "parent": "literals.Literals",
+      "location": {
+        "file": "literals.py",
+        "range": {
+          "startLine": 10,
+          "startCol": 4,
+          "endLine": 10,
+          "endCol": 15
+        },
+        "nameRange": {
+          "startLine": 10,
+          "startCol": 4,
+          "endLine": 10,
+          "endCol": 6
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "fieldScope": "class",
+      "status": "none",
+      "type": "tuple",
+      "typeInferred": true,
+      "defaultValue": "(1, 2)",
+      "signatureHash": "858a9a9f65ba3c52"
+    },
+    {
+      "id": "literals.Literals.n",
+      "kind": "field",
+      "name": "n",
+      "parent": "literals.Literals",
+      "location": {
+        "file": "literals.py",
+        "range": {
+          "startLine": 11,
+          "startCol": 4,
+          "endLine": 11,
+          "endCol": 12
+        },
+        "nameRange": {
+          "startLine": 11,
+          "startCol": 4,
+          "endLine": 11,
+          "endCol": 5
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "fieldScope": "class",
+      "status": "none",
+      "defaultValue": "None",
+      "signatureHash": "667f61259e614b8b"
+    },
+    {
+      "id": "literals.Literals.call",
+      "kind": "field",
+      "name": "call",
+      "parent": "literals.Literals",
+      "location": {
+        "file": "literals.py",
+        "range": {
+          "startLine": 12,
+          "startCol": 4,
+          "endLine": 12,
+          "endCol": 19
+        },
+        "nameRange": {
+          "startLine": 12,
+          "startCol": 4,
+          "endLine": 12,
+          "endCol": 8
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "fieldScope": "class",
+      "status": "none",
+      "defaultValue": "object()",
+      "signatureHash": "8331e4791f11f97d"
+    },
+    {
+      "id": "literals.Literals.comp",
+      "kind": "field",
+      "name": "comp",
+      "parent": "literals.Literals",
+      "location": {
+        "file": "literals.py",
+        "range": {
+          "startLine": 13,
+          "startCol": 4,
+          "endLine": 13,
+          "endCol": 32
+        },
+        "nameRange": {
+          "startLine": 13,
+          "startCol": 4,
+          "endLine": 13,
+          "endCol": 8
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "fieldScope": "class",
+      "status": "none",
+      "type": "list",
+      "typeInferred": true,
+      "defaultValue": "[x for x in range(3)]",
+      "signatureHash": "9649a9bcc80f6f3b"
+    }
+  ],
+  "children": {
+    "": [
+      "literals"
+    ],
+    "literals": [
+      "literals.Literals"
+    ],
+    "literals.Literals": [
+      "literals.Literals.i",
+      "literals.Literals.neg",
+      "literals.Literals.f",
+      "literals.Literals.s",
+      "literals.Literals.b",
+      "literals.Literals.t",
+      "literals.Literals.l",
+      "literals.Literals.d",
+      "literals.Literals.st",
+      "literals.Literals.tp",
+      "literals.Literals.n",
+      "literals.Literals.call",
+      "literals.Literals.comp"
+    ]
+  },
+  "relations": [],
+  "diagnostics": []
+}

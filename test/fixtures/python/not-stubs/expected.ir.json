@@ -1,0 +1,233 @@
+{
+  "language": "python",
+  "sourceRoots": [
+    "."
+  ],
+  "elements": [
+    {
+      "id": "impl",
+      "kind": "module",
+      "name": "impl",
+      "location": {
+        "file": "impl.py",
+        "range": {
+          "startLine": 0,
+          "startCol": 0,
+          "endLine": 17,
+          "endCol": 0
+        },
+        "nameRange": {
+          "startLine": 0,
+          "startCol": 0,
+          "endLine": 0,
+          "endCol": 0
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "status": "implemented",
+      "progress": {
+        "implemented": 5,
+        "total": 5
+      }
+    },
+    {
+      "id": "impl.Impl",
+      "kind": "class",
+      "name": "Impl",
+      "parent": "impl",
+      "location": {
+        "file": "impl.py",
+        "range": {
+          "startLine": 0,
+          "startCol": 0,
+          "endLine": 16,
+          "endCol": 19
+        },
+        "nameRange": {
+          "startLine": 0,
+          "startCol": 6,
+          "endLine": 0,
+          "endCol": 10
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "status": "implemented",
+      "signatureHash": "84ebacb2676dedba",
+      "progress": {
+        "implemented": 5,
+        "total": 5
+      }
+    },
+    {
+      "id": "impl.Impl.not_implemented_value",
+      "kind": "method",
+      "name": "not_implemented_value",
+      "parent": "impl.Impl",
+      "location": {
+        "file": "impl.py",
+        "range": {
+          "startLine": 1,
+          "startCol": 4,
+          "endLine": 2,
+          "endCol": 29
+        },
+        "nameRange": {
+          "startLine": 1,
+          "startCol": 8,
+          "endLine": 1,
+          "endCol": 29
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "params": [
+        {
+          "name": "other",
+          "kind": "positional"
+        }
+      ],
+      "status": "implemented",
+      "signatureHash": "46ce2517a2ebe93c",
+      "bodyHash": "d1b8ca823d5e1c67"
+    },
+    {
+      "id": "impl.Impl.pass_inside_if",
+      "kind": "method",
+      "name": "pass_inside_if",
+      "parent": "impl.Impl",
+      "location": {
+        "file": "impl.py",
+        "range": {
+          "startLine": 4,
+          "startCol": 4,
+          "endLine": 6,
+          "endCol": 16
+        },
+        "nameRange": {
+          "startLine": 4,
+          "startCol": 8,
+          "endLine": 4,
+          "endCol": 22
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "params": [
+        {
+          "name": "flag",
+          "kind": "positional"
+        }
+      ],
+      "status": "implemented",
+      "signatureHash": "ff84c07d9210ca3c",
+      "bodyHash": "346ac8164a3d1b61"
+    },
+    {
+      "id": "impl.Impl.two_statements",
+      "kind": "method",
+      "name": "two_statements",
+      "parent": "impl.Impl",
+      "location": {
+        "file": "impl.py",
+        "range": {
+          "startLine": 8,
+          "startCol": 4,
+          "endLine": 10,
+          "endCol": 12
+        },
+        "nameRange": {
+          "startLine": 8,
+          "startCol": 8,
+          "endLine": 8,
+          "endCol": 22
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "params": [],
+      "status": "implemented",
+      "signatureHash": "520a53158c2cae30",
+      "bodyHash": "3a3bc54218fb175c"
+    },
+    {
+      "id": "impl.Impl.raise_other",
+      "kind": "method",
+      "name": "raise_other",
+      "parent": "impl.Impl",
+      "location": {
+        "file": "impl.py",
+        "range": {
+          "startLine": 12,
+          "startCol": 4,
+          "endLine": 13,
+          "endCol": 30
+        },
+        "nameRange": {
+          "startLine": 12,
+          "startCol": 8,
+          "endLine": 12,
+          "endCol": 19
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "params": [],
+      "status": "implemented",
+      "signatureHash": "689945fe66bf2462",
+      "bodyHash": "3a688de37fb4a204"
+    },
+    {
+      "id": "impl.Impl.returns_none",
+      "kind": "method",
+      "name": "returns_none",
+      "parent": "impl.Impl",
+      "location": {
+        "file": "impl.py",
+        "range": {
+          "startLine": 15,
+          "startCol": 4,
+          "endLine": 16,
+          "endCol": 19
+        },
+        "nameRange": {
+          "startLine": 15,
+          "startCol": 8,
+          "endLine": 15,
+          "endCol": 20
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "params": [],
+      "status": "implemented",
+      "signatureHash": "5ca659fd9da31ad9",
+      "bodyHash": "6b056bb6caf85750"
+    }
+  ],
+  "children": {
+    "": [
+      "impl"
+    ],
+    "impl": [
+      "impl.Impl"
+    ],
+    "impl.Impl": [
+      "impl.Impl.not_implemented_value",
+      "impl.Impl.pass_inside_if",
+      "impl.Impl.two_statements",
+      "impl.Impl.raise_other",
+      "impl.Impl.returns_none"
+    ]
+  },
+  "relations": [],
+  "diagnostics": []
+}

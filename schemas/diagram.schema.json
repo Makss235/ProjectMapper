@@ -1,0 +1,31 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "ProjectMapper custom diagram (.diagrams/diagrams/<id>.json)",
+  "type": "object",
+  "required": ["version", "id", "type", "title", "elements"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "version": {
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "type": {
+      "const": "uml-class"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "elements": {
+      "description": "FQNs of the code elements bound to the diagram.",
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    }
+  }
+}

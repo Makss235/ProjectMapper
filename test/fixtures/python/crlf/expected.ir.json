@@ -1,0 +1,142 @@
+{
+  "language": "python",
+  "sourceRoots": [
+    "."
+  ],
+  "elements": [
+    {
+      "id": "crlf",
+      "kind": "module",
+      "name": "crlf",
+      "location": {
+        "file": "crlf.py",
+        "range": {
+          "startLine": 0,
+          "startCol": 0,
+          "endLine": 11,
+          "endCol": 0
+        },
+        "nameRange": {
+          "startLine": 0,
+          "startCol": 0,
+          "endLine": 0,
+          "endCol": 0
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "status": "stub",
+      "progress": {
+        "implemented": 0,
+        "total": 1
+      }
+    },
+    {
+      "id": "crlf.Crlf",
+      "kind": "class",
+      "name": "Crlf",
+      "parent": "crlf",
+      "location": {
+        "file": "crlf.py",
+        "range": {
+          "startLine": 0,
+          "startCol": 0,
+          "endLine": 10,
+          "endCol": 12
+        },
+        "nameRange": {
+          "startLine": 0,
+          "startCol": 6,
+          "endLine": 0,
+          "endCol": 10
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "status": "stub",
+      "signatureHash": "1404f8f62ac22570",
+      "description": "Line one.\n\nLine three.",
+      "descriptionSource": "docstring",
+      "progress": {
+        "implemented": 0,
+        "total": 1
+      }
+    },
+    {
+      "id": "crlf.Crlf.x",
+      "kind": "field",
+      "name": "x",
+      "parent": "crlf.Crlf",
+      "location": {
+        "file": "crlf.py",
+        "range": {
+          "startLine": 7,
+          "startCol": 4,
+          "endLine": 7,
+          "endCol": 9
+        },
+        "nameRange": {
+          "startLine": 7,
+          "startCol": 4,
+          "endLine": 7,
+          "endCol": 5
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "fieldScope": "class",
+      "status": "none",
+      "description": "trailing",
+      "descriptionSource": "comment",
+      "type": "int",
+      "typeInferred": true,
+      "defaultValue": "1",
+      "signatureHash": "7bdfe36c12861b00"
+    },
+    {
+      "id": "crlf.Crlf.m",
+      "kind": "method",
+      "name": "m",
+      "parent": "crlf.Crlf",
+      "location": {
+        "file": "crlf.py",
+        "range": {
+          "startLine": 9,
+          "startCol": 4,
+          "endLine": 10,
+          "endCol": 12
+        },
+        "nameRange": {
+          "startLine": 9,
+          "startCol": 8,
+          "endLine": 9,
+          "endCol": 9
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "params": [],
+      "status": "stub",
+      "signatureHash": "c0fc65ceca403062",
+      "bodyHash": "9d4e1e23bd5b7270"
+    }
+  ],
+  "children": {
+    "": [
+      "crlf"
+    ],
+    "crlf": [
+      "crlf.Crlf"
+    ],
+    "crlf.Crlf": [
+      "crlf.Crlf.x",
+      "crlf.Crlf.m"
+    ]
+  },
+  "relations": [],
+  "diagnostics": []
+}

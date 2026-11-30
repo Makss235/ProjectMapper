@@ -1,0 +1,11 @@
+{
+  "ops": [
+    {
+      "op": "addClass",
+      "id": "op-c",
+      "module": "m",
+      "name": "Tool",
+      "bases": []
+    }
+  ]
+}

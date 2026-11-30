@@ -1,0 +1,108 @@
+{
+  "language": "python",
+  "sourceRoots": [
+    "."
+  ],
+  "elements": [
+    {
+      "id": "pkg",
+      "kind": "package",
+      "name": "pkg",
+      "location": {
+        "file": "pkg/__init__.py",
+        "range": {
+          "startLine": 0,
+          "startCol": 0,
+          "endLine": 0,
+          "endCol": 0
+        },
+        "nameRange": {
+          "startLine": 0,
+          "startCol": 0,
+          "endLine": 0,
+          "endCol": 0
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "status": "none",
+      "progress": {
+        "implemented": 0,
+        "total": 0
+      }
+    },
+    {
+      "id": "pkg.code",
+      "kind": "module",
+      "name": "code",
+      "parent": "pkg",
+      "location": {
+        "file": "pkg/code.py",
+        "range": {
+          "startLine": 0,
+          "startCol": 0,
+          "endLine": 2,
+          "endCol": 0
+        },
+        "nameRange": {
+          "startLine": 0,
+          "startCol": 0,
+          "endLine": 0,
+          "endCol": 0
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "status": "none",
+      "progress": {
+        "implemented": 0,
+        "total": 0
+      }
+    },
+    {
+      "id": "pkg.code.Code",
+      "kind": "class",
+      "name": "Code",
+      "parent": "pkg.code",
+      "location": {
+        "file": "pkg/code.py",
+        "range": {
+          "startLine": 0,
+          "startCol": 0,
+          "endLine": 1,
+          "endCol": 8
+        },
+        "nameRange": {
+          "startLine": 0,
+          "startCol": 6,
+          "endLine": 0,
+          "endCol": 10
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "status": "none",
+      "signatureHash": "907d374e0e0066e0",
+      "progress": {
+        "implemented": 0,
+        "total": 0
+      }
+    }
+  ],
+  "children": {
+    "": [
+      "pkg"
+    ],
+    "pkg": [
+      "pkg.code"
+    ],
+    "pkg.code": [
+      "pkg.code.Code"
+    ]
+  },
+  "relations": [],
+  "diagnostics": []
+}

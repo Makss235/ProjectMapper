@@ -1,0 +1,343 @@
+{
+  "language": "python",
+  "sourceRoots": [
+    "."
+  ],
+  "elements": [
+    {
+      "id": "stubs",
+      "kind": "module",
+      "name": "stubs",
+      "location": {
+        "file": "stubs.py",
+        "range": {
+          "startLine": 0,
+          "startCol": 0,
+          "endLine": 29,
+          "endCol": 0
+        },
+        "nameRange": {
+          "startLine": 0,
+          "startCol": 0,
+          "endLine": 0,
+          "endCol": 0
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "status": "stub",
+      "progress": {
+        "implemented": 0,
+        "total": 9
+      }
+    },
+    {
+      "id": "stubs.Stubs",
+      "kind": "class",
+      "name": "Stubs",
+      "parent": "stubs",
+      "location": {
+        "file": "stubs.py",
+        "range": {
+          "startLine": 0,
+          "startCol": 0,
+          "endLine": 24,
+          "endCol": 28
+        },
+        "nameRange": {
+          "startLine": 0,
+          "startCol": 6,
+          "endLine": 0,
+          "endCol": 11
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "status": "stub",
+      "signatureHash": "2dae958e6442fdce",
+      "progress": {
+        "implemented": 0,
+        "total": 8
+      }
+    },
+    {
+      "id": "stubs.Stubs.only_docstring",
+      "kind": "method",
+      "name": "only_docstring",
+      "parent": "stubs.Stubs",
+      "location": {
+        "file": "stubs.py",
+        "range": {
+          "startLine": 1,
+          "startCol": 4,
+          "endLine": 2,
+          "endCol": 31
+        },
+        "nameRange": {
+          "startLine": 1,
+          "startCol": 8,
+          "endLine": 1,
+          "endCol": 22
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "params": [],
+      "status": "stub",
+      "signatureHash": "7d9dac81b96b0f98",
+      "bodyHash": "da39a3ee5e6b4b0d",
+      "description": "Nothing here yet.",
+      "descriptionSource": "docstring"
+    },
+    {
+      "id": "stubs.Stubs.only_pass",
+      "kind": "method",
+      "name": "only_pass",
+      "parent": "stubs.Stubs",
+      "location": {
+        "file": "stubs.py",
+        "range": {
+          "startLine": 4,
+          "startCol": 4,
+          "endLine": 5,
+          "endCol": 12
+        },
+        "nameRange": {
+          "startLine": 4,
+          "startCol": 8,
+          "endLine": 4,
+          "endCol": 17
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "params": [],
+      "status": "stub",
+      "signatureHash": "72c91e7228af3af7",
+      "bodyHash": "9d4e1e23bd5b7270"
+    },
+    {
+      "id": "stubs.Stubs.only_ellipsis",
+      "kind": "method",
+      "name": "only_ellipsis",
+      "parent": "stubs.Stubs",
+      "location": {
+        "file": "stubs.py",
+        "range": {
+          "startLine": 7,
+          "startCol": 4,
+          "endLine": 8,
+          "endCol": 11
+        },
+        "nameRange": {
+          "startLine": 7,
+          "startCol": 8,
+          "endLine": 7,
+          "endCol": 21
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "params": [],
+      "status": "stub",
+      "signatureHash": "666deb447f76928f",
+      "bodyHash": "6eae3a5b062c6d0d"
+    },
+    {
+      "id": "stubs.Stubs.raise_class",
+      "kind": "method",
+      "name": "raise_class",
+      "parent": "stubs.Stubs",
+      "location": {
+        "file": "stubs.py",
+        "range": {
+          "startLine": 10,
+          "startCol": 4,
+          "endLine": 11,
+          "endCol": 33
+        },
+        "nameRange": {
+          "startLine": 10,
+          "startCol": 8,
+          "endLine": 10,
+          "endCol": 19
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "params": [],
+      "status": "stub",
+      "signatureHash": "9bc16dc1ca98945e",
+      "bodyHash": "beac35afe198af94"
+    },
+    {
+      "id": "stubs.Stubs.raise_call",
+      "kind": "method",
+      "name": "raise_call",
+      "parent": "stubs.Stubs",
+      "location": {
+        "file": "stubs.py",
+        "range": {
+          "startLine": 13,
+          "startCol": 4,
+          "endLine": 14,
+          "endCol": 38
+        },
+        "nameRange": {
+          "startLine": 13,
+          "startCol": 8,
+          "endLine": 13,
+          "endCol": 18
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "params": [],
+      "status": "stub",
+      "signatureHash": "a655fe164f749dba",
+      "bodyHash": "6d3b8040223baee7"
+    },
+    {
+      "id": "stubs.Stubs.docstring_and_pass",
+      "kind": "method",
+      "name": "docstring_and_pass",
+      "parent": "stubs.Stubs",
+      "location": {
+        "file": "stubs.py",
+        "range": {
+          "startLine": 16,
+          "startCol": 4,
+          "endLine": 18,
+          "endCol": 12
+        },
+        "nameRange": {
+          "startLine": 16,
+          "startCol": 8,
+          "endLine": 16,
+          "endCol": 26
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "params": [],
+      "status": "stub",
+      "signatureHash": "8a9b63f4331d399a",
+      "bodyHash": "9d4e1e23bd5b7270",
+      "description": "Doc.",
+      "descriptionSource": "docstring"
+    },
+    {
+      "id": "stubs.Stubs.comment_and_pass",
+      "kind": "method",
+      "name": "comment_and_pass",
+      "parent": "stubs.Stubs",
+      "location": {
+        "file": "stubs.py",
+        "range": {
+          "startLine": 20,
+          "startCol": 4,
+          "endLine": 22,
+          "endCol": 12
+        },
+        "nameRange": {
+          "startLine": 20,
+          "startCol": 8,
+          "endLine": 20,
+          "endCol": 24
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "params": [],
+      "status": "stub",
+      "signatureHash": "1b4ac614cb573575",
+      "bodyHash": "9d4e1e23bd5b7270"
+    },
+    {
+      "id": "stubs.Stubs.one_liner",
+      "kind": "method",
+      "name": "one_liner",
+      "parent": "stubs.Stubs",
+      "location": {
+        "file": "stubs.py",
+        "range": {
+          "startLine": 24,
+          "startCol": 4,
+          "endLine": 24,
+          "endCol": 28
+        },
+        "nameRange": {
+          "startLine": 24,
+          "startCol": 8,
+          "endLine": 24,
+          "endCol": 17
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "params": [],
+      "status": "stub",
+      "signatureHash": "f17ec2ee47fa9530",
+      "bodyHash": "6eae3a5b062c6d0d"
+    },
+    {
+      "id": "stubs.module_stub",
+      "kind": "function",
+      "name": "module_stub",
+      "parent": "stubs",
+      "location": {
+        "file": "stubs.py",
+        "range": {
+          "startLine": 27,
+          "startCol": 0,
+          "endLine": 28,
+          "endCol": 8
+        },
+        "nameRange": {
+          "startLine": 27,
+          "startCol": 4,
+          "endLine": 27,
+          "endCol": 15
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "params": [],
+      "status": "stub",
+      "signatureHash": "278ecd08bf59a230",
+      "bodyHash": "9d4e1e23bd5b7270"
+    }
+  ],
+  "children": {
+    "": [
+      "stubs"
+    ],
+    "stubs": [
+      "stubs.Stubs",
+      "stubs.module_stub"
+    ],
+    "stubs.Stubs": [
+      "stubs.Stubs.only_docstring",
+      "stubs.Stubs.only_pass",
+      "stubs.Stubs.only_ellipsis",
+      "stubs.Stubs.raise_class",
+      "stubs.Stubs.raise_call",
+      "stubs.Stubs.docstring_and_pass",
+      "stubs.Stubs.comment_and_pass",
+      "stubs.Stubs.one_liner"
+    ]
+  },
+  "relations": [],
+  "diagnostics": []
+}

@@ -1,0 +1,180 @@
+{
+  "language": "python",
+  "sourceRoots": [
+    "."
+  ],
+  "elements": [
+    {
+      "id": "client",
+      "kind": "module",
+      "name": "client",
+      "location": {
+        "file": "client.py",
+        "range": {
+          "startLine": 0,
+          "startCol": 0,
+          "endLine": 15,
+          "endCol": 0
+        },
+        "nameRange": {
+          "startLine": 0,
+          "startCol": 0,
+          "endLine": 0,
+          "endCol": 0
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "status": "partial",
+      "progress": {
+        "implemented": 2,
+        "total": 3
+      }
+    },
+    {
+      "id": "client.Client",
+      "kind": "class",
+      "name": "Client",
+      "parent": "client",
+      "location": {
+        "file": "client.py",
+        "range": {
+          "startLine": 3,
+          "startCol": 0,
+          "endLine": 9,
+          "endCol": 12
+        },
+        "nameRange": {
+          "startLine": 3,
+          "startCol": 6,
+          "endLine": 3,
+          "endCol": 12
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "status": "partial",
+      "signatureHash": "3a718dadc47418b6",
+      "progress": {
+        "implemented": 1,
+        "total": 2
+      }
+    },
+    {
+      "id": "client.Client.fetch",
+      "kind": "method",
+      "name": "fetch",
+      "parent": "client.Client",
+      "location": {
+        "file": "client.py",
+        "range": {
+          "startLine": 4,
+          "startCol": 4,
+          "endLine": 6,
+          "endCol": 18
+        },
+        "nameRange": {
+          "startLine": 4,
+          "startCol": 14,
+          "endLine": 4,
+          "endCol": 19
+        }
+      },
+      "visibility": "public",
+      "modifiers": {
+        "async": true
+      },
+      "decorators": [],
+      "params": [
+        {
+          "name": "url",
+          "kind": "positional",
+          "type": "str"
+        }
+      ],
+      "status": "implemented",
+      "signatureHash": "d4e86c6017984de4",
+      "bodyHash": "a60f039a5025b0fa",
+      "returnType": "bytes"
+    },
+    {
+      "id": "client.Client.close",
+      "kind": "method",
+      "name": "close",
+      "parent": "client.Client",
+      "location": {
+        "file": "client.py",
+        "range": {
+          "startLine": 8,
+          "startCol": 4,
+          "endLine": 9,
+          "endCol": 12
+        },
+        "nameRange": {
+          "startLine": 8,
+          "startCol": 14,
+          "endLine": 8,
+          "endCol": 19
+        }
+      },
+      "visibility": "public",
+      "modifiers": {
+        "async": true
+      },
+      "decorators": [],
+      "params": [],
+      "status": "stub",
+      "signatureHash": "56cf4496bdb0b71d",
+      "bodyHash": "9d4e1e23bd5b7270",
+      "returnType": "None"
+    },
+    {
+      "id": "client.main",
+      "kind": "function",
+      "name": "main",
+      "parent": "client",
+      "location": {
+        "file": "client.py",
+        "range": {
+          "startLine": 12,
+          "startCol": 0,
+          "endLine": 14,
+          "endCol": 27
+        },
+        "nameRange": {
+          "startLine": 12,
+          "startCol": 10,
+          "endLine": 12,
+          "endCol": 14
+        }
+      },
+      "visibility": "public",
+      "modifiers": {
+        "async": true
+      },
+      "decorators": [],
+      "params": [],
+      "status": "implemented",
+      "signatureHash": "5fdfa73c1c5f25a8",
+      "bodyHash": "218f77b2f892f816",
+      "returnType": "None"
+    }
+  ],
+  "children": {
+    "": [
+      "client"
+    ],
+    "client": [
+      "client.Client",
+      "client.main"
+    ],
+    "client.Client": [
+      "client.Client.fetch",
+      "client.Client.close"
+    ]
+  },
+  "relations": [],
+  "diagnostics": []
+}

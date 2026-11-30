@@ -1,0 +1,222 @@
+{
+  "language": "python",
+  "sourceRoots": [
+    "."
+  ],
+  "elements": [
+    {
+      "id": "lib",
+      "kind": "package",
+      "name": "lib",
+      "location": {
+        "file": "lib/__init__.py",
+        "range": {
+          "startLine": 0,
+          "startCol": 0,
+          "endLine": 0,
+          "endCol": 0
+        },
+        "nameRange": {
+          "startLine": 0,
+          "startCol": 0,
+          "endLine": 0,
+          "endCol": 0
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "status": "none",
+      "progress": {
+        "implemented": 0,
+        "total": 0
+      }
+    },
+    {
+      "id": "lib.base",
+      "kind": "module",
+      "name": "base",
+      "parent": "lib",
+      "location": {
+        "file": "lib/base.py",
+        "range": {
+          "startLine": 0,
+          "startCol": 0,
+          "endLine": 2,
+          "endCol": 0
+        },
+        "nameRange": {
+          "startLine": 0,
+          "startCol": 0,
+          "endLine": 0,
+          "endCol": 0
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "status": "none",
+      "progress": {
+        "implemented": 0,
+        "total": 0
+      }
+    },
+    {
+      "id": "lib.base.Base",
+      "kind": "class",
+      "name": "Base",
+      "parent": "lib.base",
+      "location": {
+        "file": "lib/base.py",
+        "range": {
+          "startLine": 0,
+          "startCol": 0,
+          "endLine": 1,
+          "endCol": 8
+        },
+        "nameRange": {
+          "startLine": 0,
+          "startCol": 6,
+          "endLine": 0,
+          "endCol": 10
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "status": "none",
+      "signatureHash": "6b7f744ae35cd780",
+      "progress": {
+        "implemented": 0,
+        "total": 0
+      }
+    },
+    {
+      "id": "lib.child",
+      "kind": "module",
+      "name": "child",
+      "parent": "lib",
+      "location": {
+        "file": "lib/child.py",
+        "range": {
+          "startLine": 0,
+          "startCol": 0,
+          "endLine": 10,
+          "endCol": 0
+        },
+        "nameRange": {
+          "startLine": 0,
+          "startCol": 0,
+          "endLine": 0,
+          "endCol": 0
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "status": "none",
+      "progress": {
+        "implemented": 0,
+        "total": 0
+      }
+    },
+    {
+      "id": "lib.child.Child",
+      "kind": "class",
+      "name": "Child",
+      "parent": "lib.child",
+      "location": {
+        "file": "lib/child.py",
+        "range": {
+          "startLine": 4,
+          "startCol": 0,
+          "endLine": 5,
+          "endCol": 8
+        },
+        "nameRange": {
+          "startLine": 4,
+          "startCol": 6,
+          "endLine": 4,
+          "endCol": 11
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "status": "none",
+      "signatureHash": "e2eb5b72cd06d350",
+      "progress": {
+        "implemented": 0,
+        "total": 0
+      }
+    },
+    {
+      "id": "lib.child.Child2",
+      "kind": "class",
+      "name": "Child2",
+      "parent": "lib.child",
+      "location": {
+        "file": "lib/child.py",
+        "range": {
+          "startLine": 8,
+          "startCol": 0,
+          "endLine": 9,
+          "endCol": 8
+        },
+        "nameRange": {
+          "startLine": 8,
+          "startCol": 6,
+          "endLine": 8,
+          "endCol": 12
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "status": "none",
+      "signatureHash": "d48c5597fbf3c06a",
+      "progress": {
+        "implemented": 0,
+        "total": 0
+      }
+    }
+  ],
+  "children": {
+    "": [
+      "lib"
+    ],
+    "lib": [
+      "lib.base",
+      "lib.child"
+    ],
+    "lib.base": [
+      "lib.base.Base"
+    ],
+    "lib.child": [
+      "lib.child.Child",
+      "lib.child.Child2"
+    ]
+  },
+  "relations": [
+    {
+      "id": "import:lib.child->lib.base",
+      "kind": "import",
+      "from": "lib.child",
+      "to": "lib.base",
+      "count": 2
+    },
+    {
+      "id": "inheritance:lib.child.Child->lib.base.Base",
+      "kind": "inheritance",
+      "from": "lib.child.Child",
+      "to": "lib.base.Base"
+    },
+    {
+      "id": "inheritance:lib.child.Child2->lib.base.Base",
+      "kind": "inheritance",
+      "from": "lib.child.Child2",
+      "to": "lib.base.Base"
+    }
+  ],
+  "diagnostics": []
+}

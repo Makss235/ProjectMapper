@@ -1,0 +1,59 @@
+{
+  "ops": [
+    {
+      "op": "addMethod",
+      "id": "op-make",
+      "owner": "m.A",
+      "name": "make",
+      "params": [
+        {
+          "name": "v",
+          "kind": "positional",
+          "type": "int"
+        }
+      ],
+      "returns": "\"A\"",
+      "kind": "class",
+      "description": "Factory."
+    },
+    {
+      "op": "addMethod",
+      "id": "op-check",
+      "owner": "m.A",
+      "name": "check",
+      "params": [
+        {
+          "name": "v",
+          "kind": "positional"
+        },
+        {
+          "name": "strict",
+          "kind": "keyword-only",
+          "type": "bool",
+          "default": "False"
+        }
+      ],
+      "returns": "bool",
+      "kind": "static"
+    },
+    {
+      "op": "addMethod",
+      "id": "op-fetch",
+      "owner": "m.A",
+      "name": "fetch",
+      "params": [
+        {
+          "name": "url",
+          "kind": "positional",
+          "type": "str"
+        }
+      ],
+      "returns": "bytes",
+      "kind": "instance",
+      "async": true
+    }
+  ],
+  "options": {
+    "stubBody": "raise"
+  }
+}

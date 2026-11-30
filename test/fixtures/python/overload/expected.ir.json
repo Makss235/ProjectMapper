@@ -1,0 +1,146 @@
+{
+  "language": "python",
+  "sourceRoots": [
+    "."
+  ],
+  "elements": [
+    {
+      "id": "conv",
+      "kind": "module",
+      "name": "conv",
+      "location": {
+        "file": "conv.py",
+        "range": {
+          "startLine": 0,
+          "startCol": 0,
+          "endLine": 21,
+          "endCol": 0
+        },
+        "nameRange": {
+          "startLine": 0,
+          "startCol": 0,
+          "endLine": 0,
+          "endCol": 0
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "status": "implemented",
+      "progress": {
+        "implemented": 2,
+        "total": 2
+      }
+    },
+    {
+      "id": "conv.Converter",
+      "kind": "class",
+      "name": "Converter",
+      "parent": "conv",
+      "location": {
+        "file": "conv.py",
+        "range": {
+          "startLine": 4,
+          "startCol": 0,
+          "endLine": 12,
+          "endCol": 16
+        },
+        "nameRange": {
+          "startLine": 4,
+          "startCol": 6,
+          "endLine": 4,
+          "endCol": 15
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "status": "implemented",
+      "signatureHash": "0825029541a60692",
+      "progress": {
+        "implemented": 1,
+        "total": 1
+      }
+    },
+    {
+      "id": "conv.Converter.convert",
+      "kind": "method",
+      "name": "convert",
+      "parent": "conv.Converter",
+      "location": {
+        "file": "conv.py",
+        "range": {
+          "startLine": 11,
+          "startCol": 4,
+          "endLine": 12,
+          "endCol": 16
+        },
+        "nameRange": {
+          "startLine": 11,
+          "startCol": 8,
+          "endLine": 11,
+          "endCol": 15
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "params": [
+        {
+          "name": "v",
+          "kind": "positional"
+        }
+      ],
+      "status": "implemented",
+      "signatureHash": "d205d1ca7355c1fa",
+      "bodyHash": "849f31fd27978f0c"
+    },
+    {
+      "id": "conv.parse",
+      "kind": "function",
+      "name": "parse",
+      "parent": "conv",
+      "location": {
+        "file": "conv.py",
+        "range": {
+          "startLine": 19,
+          "startCol": 0,
+          "endLine": 20,
+          "endCol": 12
+        },
+        "nameRange": {
+          "startLine": 19,
+          "startCol": 4,
+          "endLine": 19,
+          "endCol": 9
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "params": [
+        {
+          "name": "v",
+          "kind": "positional"
+        }
+      ],
+      "status": "implemented",
+      "signatureHash": "09cadeacaa085cce",
+      "bodyHash": "849f31fd27978f0c"
+    }
+  ],
+  "children": {
+    "": [
+      "conv"
+    ],
+    "conv": [
+      "conv.Converter",
+      "conv.parse"
+    ],
+    "conv.Converter": [
+      "conv.Converter.convert"
+    ]
+  },
+  "relations": [],
+  "diagnostics": []
+}

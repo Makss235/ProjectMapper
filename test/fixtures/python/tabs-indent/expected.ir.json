@@ -1,0 +1,176 @@
+{
+  "language": "python",
+  "sourceRoots": [
+    "."
+  ],
+  "elements": [
+    {
+      "id": "tabs",
+      "kind": "module",
+      "name": "tabs",
+      "location": {
+        "file": "tabs.py",
+        "range": {
+          "startLine": 0,
+          "startCol": 0,
+          "endLine": 12,
+          "endCol": 0
+        },
+        "nameRange": {
+          "startLine": 0,
+          "startCol": 0,
+          "endLine": 0,
+          "endCol": 0
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "status": "partial",
+      "progress": {
+        "implemented": 1,
+        "total": 2
+      }
+    },
+    {
+      "id": "tabs.Tabbed",
+      "kind": "class",
+      "name": "Tabbed",
+      "parent": "tabs",
+      "location": {
+        "file": "tabs.py",
+        "range": {
+          "startLine": 0,
+          "startCol": 0,
+          "endLine": 11,
+          "endCol": 6
+        },
+        "nameRange": {
+          "startLine": 0,
+          "startCol": 6,
+          "endLine": 0,
+          "endCol": 12
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "status": "partial",
+      "signatureHash": "306e680fe87dcb4d",
+      "description": "Indented with tabs.",
+      "descriptionSource": "docstring",
+      "progress": {
+        "implemented": 1,
+        "total": 2
+      }
+    },
+    {
+      "id": "tabs.Tabbed.x",
+      "kind": "field",
+      "name": "x",
+      "parent": "tabs.Tabbed",
+      "location": {
+        "file": "tabs.py",
+        "range": {
+          "startLine": 3,
+          "startCol": 1,
+          "endLine": 3,
+          "endCol": 6
+        },
+        "nameRange": {
+          "startLine": 3,
+          "startCol": 1,
+          "endLine": 3,
+          "endCol": 2
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "fieldScope": "class",
+      "status": "none",
+      "type": "int",
+      "typeInferred": true,
+      "defaultValue": "1",
+      "signatureHash": "7bdfe36c12861b00"
+    },
+    {
+      "id": "tabs.Tabbed.method",
+      "kind": "method",
+      "name": "method",
+      "parent": "tabs.Tabbed",
+      "location": {
+        "file": "tabs.py",
+        "range": {
+          "startLine": 5,
+          "startCol": 1,
+          "endLine": 8,
+          "endCol": 10
+        },
+        "nameRange": {
+          "startLine": 5,
+          "startCol": 5,
+          "endLine": 5,
+          "endCol": 11
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "params": [
+        {
+          "name": "a",
+          "kind": "positional"
+        }
+      ],
+      "status": "implemented",
+      "signatureHash": "34f6dc7551ca8654",
+      "bodyHash": "bbfcd1ececc90dee",
+      "description": "Doc\nwith tabs.",
+      "descriptionSource": "docstring"
+    },
+    {
+      "id": "tabs.Tabbed.stub",
+      "kind": "method",
+      "name": "stub",
+      "parent": "tabs.Tabbed",
+      "location": {
+        "file": "tabs.py",
+        "range": {
+          "startLine": 10,
+          "startCol": 1,
+          "endLine": 11,
+          "endCol": 6
+        },
+        "nameRange": {
+          "startLine": 10,
+          "startCol": 5,
+          "endLine": 10,
+          "endCol": 9
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "params": [],
+      "status": "stub",
+      "signatureHash": "9d4b7c69b12fd63e",
+      "bodyHash": "9d4e1e23bd5b7270"
+    }
+  ],
+  "children": {
+    "": [
+      "tabs"
+    ],
+    "tabs": [
+      "tabs.Tabbed"
+    ],
+    "tabs.Tabbed": [
+      "tabs.Tabbed.x",
+      "tabs.Tabbed.method",
+      "tabs.Tabbed.stub"
+    ]
+  },
+  "relations": [],
+  "diagnostics": []
+}

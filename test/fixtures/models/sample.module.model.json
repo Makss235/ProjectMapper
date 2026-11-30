@@ -1,0 +1,205 @@
+{
+  "diagramType": "uml-class",
+  "scope": {
+    "kind": "module",
+    "fqn": "shop.models"
+  },
+  "scopeKey": "module:shop.models",
+  "irVersion": 1,
+  "level": "module",
+  "title": "models.py",
+  "nodes": [
+    {
+      "id": "shop.models.Priced",
+      "fqn": "shop.models.Priced",
+      "kind": "interface",
+      "label": "Priced",
+      "status": "abstract",
+      "navigable": true,
+      "progress": {
+        "implemented": 0,
+        "total": 0
+      },
+      "tooltip": "Something that has a price.",
+      "stereotype": "interface",
+      "subtitle": "shop.models",
+      "members": [
+        {
+          "id": "shop.models.Priced.price",
+          "section": "method",
+          "visibility": "+",
+          "text": "price() → float",
+          "status": "abstract",
+          "isAbstract": true
+        }
+      ]
+    },
+    {
+      "id": "shop.models.Product",
+      "fqn": "shop.models.Product",
+      "kind": "class",
+      "label": "Product",
+      "status": "implemented",
+      "navigable": true,
+      "progress": {
+        "implemented": 2,
+        "total": 2
+      },
+      "tooltip": "A product in the catalog.",
+      "subtitle": "shop.models",
+      "members": [
+        {
+          "id": "shop.models.Product.sku",
+          "section": "field",
+          "visibility": "+",
+          "text": "sku: str",
+          "status": "none"
+        },
+        {
+          "id": "shop.models.Product.title",
+          "section": "field",
+          "visibility": "+",
+          "text": "title: str",
+          "status": "none"
+        },
+        {
+          "id": "shop.models.Product.base_price",
+          "section": "field",
+          "visibility": "+",
+          "text": "base_price: float",
+          "status": "none",
+          "typeInferred": true
+        },
+        {
+          "id": "shop.models.Product.__init__",
+          "section": "method",
+          "visibility": "+",
+          "text": "__init__(sku: str, base_price: float) → None",
+          "status": "implemented"
+        },
+        {
+          "id": "shop.models.Product.price",
+          "section": "method",
+          "visibility": "+",
+          "text": "price() → float",
+          "status": "implemented"
+        }
+      ]
+    },
+    {
+      "id": "shop.models.Order",
+      "fqn": "shop.models.Order",
+      "kind": "class",
+      "label": "Order",
+      "status": "partial",
+      "navigable": true,
+      "progress": {
+        "implemented": 2,
+        "total": 3
+      },
+      "tooltip": "Customer order.",
+      "subtitle": "shop.models",
+      "members": [
+        {
+          "id": "shop.models.Order.product",
+          "section": "field",
+          "visibility": "+",
+          "text": "product: Optional[Product]",
+          "status": "none",
+          "typeInferred": true
+        },
+        {
+          "id": "shop.models.Order.items",
+          "section": "field",
+          "visibility": "+",
+          "text": "items: list[Product]",
+          "status": "none"
+        },
+        {
+          "id": "shop.models.Order.__init__",
+          "section": "method",
+          "visibility": "+",
+          "text": "__init__(product: Optional[Product]=None) → None",
+          "status": "implemented"
+        },
+        {
+          "id": "shop.models.Order.total",
+          "section": "method",
+          "visibility": "+",
+          "text": "total() → float",
+          "status": "implemented"
+        },
+        {
+          "id": "shop.models.Order.cancel",
+          "section": "method",
+          "visibility": "+",
+          "text": "cancel() → None",
+          "status": "stub"
+        }
+      ]
+    },
+    {
+      "id": "shop.services.OrderService",
+      "fqn": "shop.services.OrderService",
+      "kind": "external",
+      "label": "OrderService",
+      "status": "partial",
+      "navigable": true,
+      "progress": {
+        "implemented": 2,
+        "total": 3
+      },
+      "tooltip": "Creates and stores orders.",
+      "subtitle": "shop.services"
+    }
+  ],
+  "edges": [
+    {
+      "id": "association:shop.models.Order->shop.models.Product#items",
+      "source": "shop.models.Order",
+      "target": "shop.models.Product",
+      "kind": "association",
+      "label": "items",
+      "multiplicity": "*"
+    },
+    {
+      "id": "association:shop.models.Order->shop.models.Product#product",
+      "source": "shop.models.Order",
+      "target": "shop.models.Product",
+      "kind": "association",
+      "label": "product",
+      "multiplicity": "0..1"
+    },
+    {
+      "id": "association:shop.services.OrderService->shop.models.Order#orders",
+      "source": "shop.services.OrderService",
+      "target": "shop.models.Order",
+      "kind": "association",
+      "label": "orders",
+      "multiplicity": "*"
+    },
+    {
+      "id": "realization:shop.models.Product->shop.models.Priced",
+      "source": "shop.models.Product",
+      "target": "shop.models.Priced",
+      "kind": "realization"
+    }
+  ],
+  "breadcrumbs": [
+    {
+      "label": "shop",
+      "scope": {
+        "kind": "package",
+        "fqn": "shop"
+      }
+    },
+    {
+      "label": "models.py",
+      "scope": {
+        "kind": "module",
+        "fqn": "shop.models"
+      }
+    }
+  ],
+  "editable": true
+}

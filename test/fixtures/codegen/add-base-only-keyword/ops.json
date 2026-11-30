@@ -1,0 +1,10 @@
+{
+  "ops": [
+    {
+      "op": "addBase",
+      "id": "op-b",
+      "cls": "m.A",
+      "base": "m.Base"
+    }
+  ]
+}

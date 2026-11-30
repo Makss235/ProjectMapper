@@ -1,0 +1,322 @@
+{
+  "language": "python",
+  "sourceRoots": [
+    "."
+  ],
+  "elements": [
+    {
+      "id": "shapes",
+      "kind": "package",
+      "name": "shapes",
+      "location": {
+        "file": "shapes/__init__.py",
+        "range": {
+          "startLine": 0,
+          "startCol": 0,
+          "endLine": 1,
+          "endCol": 0
+        },
+        "nameRange": {
+          "startLine": 0,
+          "startCol": 0,
+          "endLine": 0,
+          "endCol": 0
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "status": "none",
+      "progress": {
+        "implemented": 0,
+        "total": 0
+      }
+    },
+    {
+      "id": "shapes.figures",
+      "kind": "module",
+      "name": "figures",
+      "parent": "shapes",
+      "location": {
+        "file": "shapes/figures.py",
+        "range": {
+          "startLine": 0,
+          "startCol": 0,
+          "endLine": 13,
+          "endCol": 0
+        },
+        "nameRange": {
+          "startLine": 0,
+          "startCol": 0,
+          "endLine": 0,
+          "endCol": 0
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "status": "none",
+      "progress": {
+        "implemented": 0,
+        "total": 0
+      }
+    },
+    {
+      "id": "shapes.figures.Circle",
+      "kind": "class",
+      "name": "Circle",
+      "parent": "shapes.figures",
+      "location": {
+        "file": "shapes/figures.py",
+        "range": {
+          "startLine": 3,
+          "startCol": 0,
+          "endLine": 4,
+          "endCol": 8
+        },
+        "nameRange": {
+          "startLine": 3,
+          "startCol": 6,
+          "endLine": 3,
+          "endCol": 12
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "status": "none",
+      "signatureHash": "b81750ad4b0b3ca2",
+      "progress": {
+        "implemented": 0,
+        "total": 0
+      }
+    },
+    {
+      "id": "shapes.figures.Square",
+      "kind": "class",
+      "name": "Square",
+      "parent": "shapes.figures",
+      "location": {
+        "file": "shapes/figures.py",
+        "range": {
+          "startLine": 7,
+          "startCol": 0,
+          "endLine": 8,
+          "endCol": 8
+        },
+        "nameRange": {
+          "startLine": 7,
+          "startCol": 6,
+          "endLine": 7,
+          "endCol": 12
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "status": "none",
+      "signatureHash": "a7ef4e4d04fac084",
+      "progress": {
+        "implemented": 0,
+        "total": 0
+      }
+    },
+    {
+      "id": "shapes.figures._Hidden",
+      "kind": "class",
+      "name": "_Hidden",
+      "parent": "shapes.figures",
+      "location": {
+        "file": "shapes/figures.py",
+        "range": {
+          "startLine": 11,
+          "startCol": 0,
+          "endLine": 12,
+          "endCol": 8
+        },
+        "nameRange": {
+          "startLine": 11,
+          "startCol": 6,
+          "endLine": 11,
+          "endCol": 13
+        }
+      },
+      "visibility": "protected",
+      "modifiers": {},
+      "decorators": [],
+      "status": "none",
+      "signatureHash": "81404f1cf44af44f",
+      "progress": {
+        "implemented": 0,
+        "total": 0
+      }
+    },
+    {
+      "id": "shapes.use",
+      "kind": "module",
+      "name": "use",
+      "parent": "shapes",
+      "location": {
+        "file": "shapes/use.py",
+        "range": {
+          "startLine": 0,
+          "startCol": 0,
+          "endLine": 13,
+          "endCol": 0
+        },
+        "nameRange": {
+          "startLine": 0,
+          "startCol": 0,
+          "endLine": 0,
+          "endCol": 0
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "status": "none",
+      "progress": {
+        "implemented": 0,
+        "total": 0
+      }
+    },
+    {
+      "id": "shapes.use.Ring",
+      "kind": "class",
+      "name": "Ring",
+      "parent": "shapes.use",
+      "location": {
+        "file": "shapes/use.py",
+        "range": {
+          "startLine": 3,
+          "startCol": 0,
+          "endLine": 4,
+          "endCol": 8
+        },
+        "nameRange": {
+          "startLine": 3,
+          "startCol": 6,
+          "endLine": 3,
+          "endCol": 10
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "status": "none",
+      "signatureHash": "ff670a015eee26b1",
+      "progress": {
+        "implemented": 0,
+        "total": 0
+      }
+    },
+    {
+      "id": "shapes.use.Box",
+      "kind": "class",
+      "name": "Box",
+      "parent": "shapes.use",
+      "location": {
+        "file": "shapes/use.py",
+        "range": {
+          "startLine": 7,
+          "startCol": 0,
+          "endLine": 8,
+          "endCol": 8
+        },
+        "nameRange": {
+          "startLine": 7,
+          "startCol": 6,
+          "endLine": 7,
+          "endCol": 9
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "status": "none",
+      "signatureHash": "90b9281d84c34a11",
+      "progress": {
+        "implemented": 0,
+        "total": 0
+      },
+      "externalBases": [
+        "Square"
+      ]
+    },
+    {
+      "id": "shapes.use.Secret",
+      "kind": "class",
+      "name": "Secret",
+      "parent": "shapes.use",
+      "location": {
+        "file": "shapes/use.py",
+        "range": {
+          "startLine": 11,
+          "startCol": 0,
+          "endLine": 12,
+          "endCol": 8
+        },
+        "nameRange": {
+          "startLine": 11,
+          "startCol": 6,
+          "endLine": 11,
+          "endCol": 12
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "status": "none",
+      "signatureHash": "27cd64013484c742",
+      "progress": {
+        "implemented": 0,
+        "total": 0
+      },
+      "externalBases": [
+        "_Hidden"
+      ]
+    }
+  ],
+  "children": {
+    "": [
+      "shapes"
+    ],
+    "shapes": [
+      "shapes.figures",
+      "shapes.use"
+    ],
+    "shapes.figures": [
+      "shapes.figures.Circle",
+      "shapes.figures.Square",
+      "shapes.figures._Hidden"
+    ],
+    "shapes.use": [
+      "shapes.use.Ring",
+      "shapes.use.Box",
+      "shapes.use.Secret"
+    ]
+  },
+  "relations": [
+    {
+      "id": "import:shapes->shapes.figures",
+      "kind": "import",
+      "from": "shapes",
+      "to": "shapes.figures",
+      "count": 2
+    },
+    {
+      "id": "import:shapes.use->shapes.figures",
+      "kind": "import",
+      "from": "shapes.use",
+      "to": "shapes.figures",
+      "count": 1
+    },
+    {
+      "id": "inheritance:shapes.use.Ring->shapes.figures.Circle",
+      "kind": "inheritance",
+      "from": "shapes.use.Ring",
+      "to": "shapes.figures.Circle"
+    }
+  ],
+  "diagnostics": []
+}

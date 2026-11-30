@@ -1,0 +1,166 @@
+{
+  "language": "python",
+  "sourceRoots": [
+    "."
+  ],
+  "elements": [
+    {
+      "id": "two",
+      "kind": "module",
+      "name": "two",
+      "location": {
+        "file": "two.py",
+        "range": {
+          "startLine": 0,
+          "startCol": 0,
+          "endLine": 8,
+          "endCol": 0
+        },
+        "nameRange": {
+          "startLine": 0,
+          "startCol": 0,
+          "endLine": 0,
+          "endCol": 0
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "status": "partial",
+      "progress": {
+        "implemented": 1,
+        "total": 2
+      }
+    },
+    {
+      "id": "two.Two",
+      "kind": "class",
+      "name": "Two",
+      "parent": "two",
+      "location": {
+        "file": "two.py",
+        "range": {
+          "startLine": 0,
+          "startCol": 0,
+          "endLine": 7,
+          "endCol": 7
+        },
+        "nameRange": {
+          "startLine": 0,
+          "startCol": 6,
+          "endLine": 0,
+          "endCol": 9
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "status": "partial",
+      "signatureHash": "91dbc4c732a29101",
+      "progress": {
+        "implemented": 1,
+        "total": 2
+      }
+    },
+    {
+      "id": "two.Two.y",
+      "kind": "field",
+      "name": "y",
+      "parent": "two.Two",
+      "location": {
+        "file": "two.py",
+        "range": {
+          "startLine": 1,
+          "startCol": 2,
+          "endLine": 1,
+          "endCol": 12
+        },
+        "nameRange": {
+          "startLine": 1,
+          "startCol": 2,
+          "endLine": 1,
+          "endCol": 3
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "fieldScope": "class",
+      "status": "none",
+      "type": "int",
+      "defaultValue": "2",
+      "signatureHash": "d047a2b8b990f0a8"
+    },
+    {
+      "id": "two.Two.method",
+      "kind": "method",
+      "name": "method",
+      "parent": "two.Two",
+      "location": {
+        "file": "two.py",
+        "range": {
+          "startLine": 3,
+          "startCol": 2,
+          "endLine": 4,
+          "endCol": 17
+        },
+        "nameRange": {
+          "startLine": 3,
+          "startCol": 6,
+          "endLine": 3,
+          "endCol": 12
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "params": [],
+      "status": "implemented",
+      "signatureHash": "65f43e48517624d7",
+      "bodyHash": "c95da17befdf79eb"
+    },
+    {
+      "id": "two.Two.stub",
+      "kind": "method",
+      "name": "stub",
+      "parent": "two.Two",
+      "location": {
+        "file": "two.py",
+        "range": {
+          "startLine": 6,
+          "startCol": 2,
+          "endLine": 7,
+          "endCol": 7
+        },
+        "nameRange": {
+          "startLine": 6,
+          "startCol": 6,
+          "endLine": 6,
+          "endCol": 10
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "params": [],
+      "status": "stub",
+      "signatureHash": "9d4b7c69b12fd63e",
+      "bodyHash": "6eae3a5b062c6d0d"
+    }
+  ],
+  "children": {
+    "": [
+      "two"
+    ],
+    "two": [
+      "two.Two"
+    ],
+    "two.Two": [
+      "two.Two.y",
+      "two.Two.method",
+      "two.Two.stub"
+    ]
+  },
+  "relations": [],
+  "diagnostics": []
+}

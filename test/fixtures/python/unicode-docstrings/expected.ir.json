@@ -1,0 +1,183 @@
+{
+  "language": "python",
+  "sourceRoots": [
+    "."
+  ],
+  "elements": [
+    {
+      "id": "юникод",
+      "kind": "module",
+      "name": "юникод",
+      "location": {
+        "file": "юникод.py",
+        "range": {
+          "startLine": 0,
+          "startCol": 0,
+          "endLine": 18,
+          "endCol": 0
+        },
+        "nameRange": {
+          "startLine": 0,
+          "startCol": 0,
+          "endLine": 0,
+          "endCol": 0
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "status": "implemented",
+      "description": "Модуль с юникодом: «кавычки», ёлка 🎄.",
+      "descriptionSource": "docstring",
+      "progress": {
+        "implemented": 2,
+        "total": 2
+      }
+    },
+    {
+      "id": "юникод.Класс",
+      "kind": "class",
+      "name": "Класс",
+      "parent": "юникод",
+      "location": {
+        "file": "юникод.py",
+        "range": {
+          "startLine": 3,
+          "startCol": 0,
+          "endLine": 17,
+          "endCol": 16
+        },
+        "nameRange": {
+          "startLine": 3,
+          "startCol": 6,
+          "endLine": 3,
+          "endCol": 11
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "status": "implemented",
+      "signatureHash": "68759c63daa96f25",
+      "description": "Описание класса.\n\nВторая строка — с тире.",
+      "descriptionSource": "docstring",
+      "progress": {
+        "implemented": 2,
+        "total": 2
+      }
+    },
+    {
+      "id": "юникод.Класс.поле",
+      "kind": "field",
+      "name": "поле",
+      "parent": "юникод.Класс",
+      "location": {
+        "file": "юникод.py",
+        "range": {
+          "startLine": 9,
+          "startCol": 4,
+          "endLine": 9,
+          "endCol": 26
+        },
+        "nameRange": {
+          "startLine": 9,
+          "startCol": 4,
+          "endLine": 9,
+          "endCol": 8
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "fieldScope": "class",
+      "status": "none",
+      "description": "комментарий поля",
+      "descriptionSource": "comment",
+      "type": "str",
+      "defaultValue": "\"значение\"",
+      "signatureHash": "8cad3a16669952a7"
+    },
+    {
+      "id": "юникод.Класс.метод",
+      "kind": "method",
+      "name": "метод",
+      "parent": "юникод.Класс",
+      "location": {
+        "file": "юникод.py",
+        "range": {
+          "startLine": 11,
+          "startCol": 4,
+          "endLine": 13,
+          "endCol": 19
+        },
+        "nameRange": {
+          "startLine": 11,
+          "startCol": 8,
+          "endLine": 11,
+          "endCol": 13
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "params": [
+        {
+          "name": "аргумент",
+          "kind": "positional",
+          "type": "int"
+        }
+      ],
+      "status": "implemented",
+      "signatureHash": "fce9eb5b2f11072d",
+      "bodyHash": "1911fc2715c803ef",
+      "returnType": "\"Класс\"",
+      "description": "Сырой docstring с \\n внутри.",
+      "descriptionSource": "docstring"
+    },
+    {
+      "id": "юникод.Класс.escapes",
+      "kind": "method",
+      "name": "escapes",
+      "parent": "юникод.Класс",
+      "location": {
+        "file": "юникод.py",
+        "range": {
+          "startLine": 15,
+          "startCol": 4,
+          "endLine": 17,
+          "endCol": 16
+        },
+        "nameRange": {
+          "startLine": 15,
+          "startCol": 8,
+          "endLine": 15,
+          "endCol": 15
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "params": [],
+      "status": "implemented",
+      "signatureHash": "0e5e387eae513dd0",
+      "bodyHash": "e0e1f9fabfc9d480",
+      "description": "Tab:    end é",
+      "descriptionSource": "docstring"
+    }
+  ],
+  "children": {
+    "": [
+      "юникод"
+    ],
+    "юникод": [
+      "юникод.Класс"
+    ],
+    "юникод.Класс": [
+      "юникод.Класс.поле",
+      "юникод.Класс.метод",
+      "юникод.Класс.escapes"
+    ]
+  },
+  "relations": [],
+  "diagnostics": []
+}

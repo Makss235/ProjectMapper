@@ -1,0 +1,84 @@
+{
+  "diagramType": "uml-class",
+  "scope": {
+    "kind": "package",
+    "fqn": "shop"
+  },
+  "scopeKey": "package:shop",
+  "irVersion": 1,
+  "level": "package",
+  "title": "shop",
+  "nodes": [
+    {
+      "id": "shop.models",
+      "fqn": "shop.models",
+      "kind": "module",
+      "label": "models.py",
+      "status": "partial",
+      "navigable": true,
+      "progress": {
+        "implemented": 4,
+        "total": 5
+      },
+      "tooltip": "Domain models.",
+      "subtitle": "3 classes",
+      "chips": [
+        {
+          "id": "shop.models.Priced",
+          "label": "Priced",
+          "status": "abstract"
+        },
+        {
+          "id": "shop.models.Product",
+          "label": "Product",
+          "status": "implemented"
+        },
+        {
+          "id": "shop.models.Order",
+          "label": "Order",
+          "status": "partial"
+        }
+      ]
+    },
+    {
+      "id": "shop.services",
+      "fqn": "shop.services",
+      "kind": "module",
+      "label": "services.py",
+      "status": "partial",
+      "navigable": true,
+      "progress": {
+        "implemented": 3,
+        "total": 4
+      },
+      "tooltip": "Services working with models.",
+      "subtitle": "1 class",
+      "chips": [
+        {
+          "id": "shop.services.OrderService",
+          "label": "OrderService",
+          "status": "partial"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "id": "import:shop.services->shop.models",
+      "kind": "import",
+      "source": "shop.services",
+      "target": "shop.models",
+      "weight": 2
+    }
+  ],
+  "breadcrumbs": [
+    {
+      "label": "shop",
+      "scope": {
+        "kind": "package",
+        "fqn": "shop"
+      }
+    }
+  ],
+  "editable": false
+}

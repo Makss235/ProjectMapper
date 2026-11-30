@@ -1,0 +1,76 @@
+/* FR-E8: only VS Code theme variables (--vscode-*) are used for colors. */
+:root {
+  color-scheme: light dark;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--vscode-editor-background);
+  color: var(--vscode-foreground);
+  font-family: var(--vscode-font-family);
+  font-size: var(--vscode-font-size);
+  overflow: hidden;
+}
+
+*:focus-visible {
+  outline: 1px solid var(--vscode-focusBorder);
+  outline-offset: -1px;
+}
+
+.pm-app {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.pm-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 48px;
+  padding: 0 16px;
+  border-bottom: 1px solid var(--vscode-panel-border);
+  box-sizing: border-box;
+  flex: none;
+}
+
+.pm-logo {
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  background: var(--vscode-editorWidget-background);
+  border: 1px solid var(--vscode-panel-border);
+}
+
+.pm-title {
+  margin: 0;
+  font-size: 1.3em;
+  font-weight: 600;
+}
+
+.pm-hello {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.pm-hello-text {
+  font-size: 1.1em;
+}
+
+.pm-muted {
+  color: var(--vscode-descriptionForeground);
+}
+
+.pm-warning {
+  color: var(--vscode-editorWarning-foreground);
+}

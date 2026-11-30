@@ -1,0 +1,177 @@
+{
+  "language": "python",
+  "sourceRoots": [
+    "."
+  ],
+  "elements": [
+    {
+      "id": "broken",
+      "kind": "module",
+      "name": "broken",
+      "location": {
+        "file": "broken.py",
+        "range": {
+          "startLine": 0,
+          "startCol": 0,
+          "endLine": 10,
+          "endCol": 0
+        },
+        "nameRange": {
+          "startLine": 0,
+          "startCol": 0,
+          "endLine": 0,
+          "endCol": 0
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "status": "partial",
+      "progress": {
+        "implemented": 2,
+        "total": 3
+      }
+    },
+    {
+      "id": "broken.Fine",
+      "kind": "class",
+      "name": "Fine",
+      "parent": "broken",
+      "location": {
+        "file": "broken.py",
+        "range": {
+          "startLine": 0,
+          "startCol": 0,
+          "endLine": 9,
+          "endCol": 12
+        },
+        "nameRange": {
+          "startLine": 0,
+          "startCol": 6,
+          "endLine": 0,
+          "endCol": 10
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "status": "partial",
+      "signatureHash": "385235fadfe7ced0",
+      "progress": {
+        "implemented": 2,
+        "total": 3
+      }
+    },
+    {
+      "id": "broken.Fine.ok",
+      "kind": "method",
+      "name": "ok",
+      "parent": "broken.Fine",
+      "location": {
+        "file": "broken.py",
+        "range": {
+          "startLine": 1,
+          "startCol": 4,
+          "endLine": 2,
+          "endCol": 16
+        },
+        "nameRange": {
+          "startLine": 1,
+          "startCol": 8,
+          "endLine": 1,
+          "endCol": 10
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "params": [],
+      "status": "implemented",
+      "signatureHash": "61c7e07af2571b0b",
+      "bodyHash": "e0e1f9fabfc9d480"
+    },
+    {
+      "id": "broken.Fine.broken",
+      "kind": "method",
+      "name": "broken",
+      "parent": "broken.Fine",
+      "location": {
+        "file": "broken.py",
+        "range": {
+          "startLine": 4,
+          "startCol": 4,
+          "endLine": 6,
+          "endCol": 16
+        },
+        "nameRange": {
+          "startLine": 4,
+          "startCol": 8,
+          "endLine": 4,
+          "endCol": 14
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "params": [],
+      "status": "implemented",
+      "signatureHash": "8159a281cce3569b",
+      "bodyHash": "9d8e84ebd8ed3969"
+    },
+    {
+      "id": "broken.Fine.after",
+      "kind": "method",
+      "name": "after",
+      "parent": "broken.Fine",
+      "location": {
+        "file": "broken.py",
+        "range": {
+          "startLine": 8,
+          "startCol": 4,
+          "endLine": 9,
+          "endCol": 12
+        },
+        "nameRange": {
+          "startLine": 8,
+          "startCol": 8,
+          "endLine": 8,
+          "endCol": 13
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "params": [],
+      "status": "stub",
+      "signatureHash": "20255a61647cab39",
+      "bodyHash": "9d4e1e23bd5b7270"
+    }
+  ],
+  "children": {
+    "": [
+      "broken"
+    ],
+    "broken": [
+      "broken.Fine"
+    ],
+    "broken.Fine": [
+      "broken.Fine.ok",
+      "broken.Fine.broken",
+      "broken.Fine.after"
+    ]
+  },
+  "relations": [],
+  "diagnostics": [
+    {
+      "file": "broken.py",
+      "severity": "error",
+      "message": "Syntax error",
+      "range": {
+        "startLine": 5,
+        "startCol": 8,
+        "endLine": 6,
+        "endCol": 16
+      }
+    }
+  ]
+}

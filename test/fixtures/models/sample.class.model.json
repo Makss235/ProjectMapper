@@ -1,0 +1,121 @@
+{
+  "diagramType": "uml-class",
+  "scope": {
+    "kind": "class",
+    "fqn": "shop.models.Order"
+  },
+  "scopeKey": "class:shop.models.Order",
+  "irVersion": 1,
+  "level": "class",
+  "title": "Order",
+  "nodes": [
+    {
+      "id": "shop.models.Order",
+      "fqn": "shop.models.Order",
+      "kind": "class",
+      "label": "Order",
+      "status": "partial",
+      "navigable": true,
+      "progress": {
+        "implemented": 2,
+        "total": 3
+      },
+      "tooltip": "Customer order.",
+      "subtitle": "shop.models",
+      "members": [
+        {
+          "id": "shop.models.Order.product",
+          "section": "field",
+          "visibility": "+",
+          "text": "product: Optional[Product]",
+          "status": "none",
+          "typeInferred": true
+        },
+        {
+          "id": "shop.models.Order.items",
+          "section": "field",
+          "visibility": "+",
+          "text": "items: list[Product]",
+          "status": "none"
+        },
+        {
+          "id": "shop.models.Order.__init__",
+          "section": "method",
+          "visibility": "+",
+          "text": "__init__(product: Optional[Product]=None) → None",
+          "status": "implemented"
+        },
+        {
+          "id": "shop.models.Order.total",
+          "section": "method",
+          "visibility": "+",
+          "text": "total() → float",
+          "status": "implemented"
+        },
+        {
+          "id": "shop.models.Order.cancel",
+          "section": "method",
+          "visibility": "+",
+          "text": "cancel() → None",
+          "status": "stub"
+        }
+      ]
+    },
+    {
+      "id": "shop.models.Product",
+      "fqn": "shop.models.Product",
+      "kind": "external",
+      "label": "Product",
+      "status": "implemented",
+      "navigable": true,
+      "progress": {
+        "implemented": 2,
+        "total": 2
+      },
+      "tooltip": "A product in the catalog.",
+      "subtitle": "shop.models"
+    }
+  ],
+  "edges": [
+    {
+      "id": "association:shop.models.Order->shop.models.Product#items",
+      "source": "shop.models.Order",
+      "target": "shop.models.Product",
+      "kind": "association",
+      "label": "items",
+      "multiplicity": "*"
+    },
+    {
+      "id": "association:shop.models.Order->shop.models.Product#product",
+      "source": "shop.models.Order",
+      "target": "shop.models.Product",
+      "kind": "association",
+      "label": "product",
+      "multiplicity": "0..1"
+    }
+  ],
+  "breadcrumbs": [
+    {
+      "label": "shop",
+      "scope": {
+        "kind": "package",
+        "fqn": "shop"
+      }
+    },
+    {
+      "label": "models.py",
+      "scope": {
+        "kind": "module",
+        "fqn": "shop.models"
+      }
+    },
+    {
+      "label": "Order",
+      "scope": {
+        "kind": "class",
+        "fqn": "shop.models.Order"
+      }
+    }
+  ],
+  "editable": true
+}

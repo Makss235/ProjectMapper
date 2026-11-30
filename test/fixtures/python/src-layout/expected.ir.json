@@ -1,0 +1,268 @@
+{
+  "language": "python",
+  "sourceRoots": [
+    "src"
+  ],
+  "elements": [
+    {
+      "id": "mylib",
+      "kind": "package",
+      "name": "mylib",
+      "location": {
+        "file": "src/mylib/__init__.py",
+        "range": {
+          "startLine": 0,
+          "startCol": 0,
+          "endLine": 0,
+          "endCol": 0
+        },
+        "nameRange": {
+          "startLine": 0,
+          "startCol": 0,
+          "endLine": 0,
+          "endCol": 0
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "status": "none",
+      "progress": {
+        "implemented": 0,
+        "total": 0
+      }
+    },
+    {
+      "id": "mylib.core",
+      "kind": "module",
+      "name": "core",
+      "parent": "mylib",
+      "location": {
+        "file": "src/mylib/core.py",
+        "range": {
+          "startLine": 0,
+          "startCol": 0,
+          "endLine": 2,
+          "endCol": 0
+        },
+        "nameRange": {
+          "startLine": 0,
+          "startCol": 0,
+          "endLine": 0,
+          "endCol": 0
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "status": "none",
+      "progress": {
+        "implemented": 0,
+        "total": 0
+      }
+    },
+    {
+      "id": "mylib.core.Core",
+      "kind": "class",
+      "name": "Core",
+      "parent": "mylib.core",
+      "location": {
+        "file": "src/mylib/core.py",
+        "range": {
+          "startLine": 0,
+          "startCol": 0,
+          "endLine": 1,
+          "endCol": 8
+        },
+        "nameRange": {
+          "startLine": 0,
+          "startCol": 6,
+          "endLine": 0,
+          "endCol": 10
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "status": "none",
+      "signatureHash": "1c5e8bffbcc0b0c7",
+      "progress": {
+        "implemented": 0,
+        "total": 0
+      }
+    },
+    {
+      "id": "scripts",
+      "kind": "package",
+      "name": "scripts",
+      "location": {
+        "file": "scripts",
+        "range": {
+          "startLine": 0,
+          "startCol": 0,
+          "endLine": 0,
+          "endCol": 0
+        },
+        "nameRange": {
+          "startLine": 0,
+          "startCol": 0,
+          "endLine": 0,
+          "endCol": 0
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "status": "implemented",
+      "progress": {
+        "implemented": 1,
+        "total": 1
+      }
+    },
+    {
+      "id": "scripts.run",
+      "kind": "module",
+      "name": "run",
+      "parent": "scripts",
+      "location": {
+        "file": "scripts/run.py",
+        "range": {
+          "startLine": 0,
+          "startCol": 0,
+          "endLine": 5,
+          "endCol": 0
+        },
+        "nameRange": {
+          "startLine": 0,
+          "startCol": 0,
+          "endLine": 0,
+          "endCol": 0
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "status": "implemented",
+      "progress": {
+        "implemented": 1,
+        "total": 1
+      }
+    },
+    {
+      "id": "scripts.run.main",
+      "kind": "function",
+      "name": "main",
+      "parent": "scripts.run",
+      "location": {
+        "file": "scripts/run.py",
+        "range": {
+          "startLine": 3,
+          "startCol": 0,
+          "endLine": 4,
+          "endCol": 17
+        },
+        "nameRange": {
+          "startLine": 3,
+          "startCol": 4,
+          "endLine": 3,
+          "endCol": 8
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "params": [],
+      "status": "implemented",
+      "signatureHash": "7bc1cd28428c9844",
+      "bodyHash": "4e92aa6cefae2fd0"
+    },
+    {
+      "id": "setup",
+      "kind": "module",
+      "name": "setup",
+      "location": {
+        "file": "setup.py",
+        "range": {
+          "startLine": 0,
+          "startCol": 0,
+          "endLine": 2,
+          "endCol": 0
+        },
+        "nameRange": {
+          "startLine": 0,
+          "startCol": 0,
+          "endLine": 0,
+          "endCol": 0
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "status": "stub",
+      "progress": {
+        "implemented": 0,
+        "total": 1
+      }
+    },
+    {
+      "id": "setup.setup",
+      "kind": "function",
+      "name": "setup",
+      "parent": "setup",
+      "location": {
+        "file": "setup.py",
+        "range": {
+          "startLine": 0,
+          "startCol": 0,
+          "endLine": 1,
+          "endCol": 8
+        },
+        "nameRange": {
+          "startLine": 0,
+          "startCol": 4,
+          "endLine": 0,
+          "endCol": 9
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "params": [],
+      "status": "stub",
+      "signatureHash": "778cf92e61d6578e",
+      "bodyHash": "9d4e1e23bd5b7270"
+    }
+  ],
+  "children": {
+    "": [
+      "mylib",
+      "scripts",
+      "setup"
+    ],
+    "mylib": [
+      "mylib.core"
+    ],
+    "mylib.core": [
+      "mylib.core.Core"
+    ],
+    "scripts": [
+      "scripts.run"
+    ],
+    "scripts.run": [
+      "scripts.run.main"
+    ],
+    "setup": [
+      "setup.setup"
+    ]
+  },
+  "relations": [
+    {
+      "id": "import:scripts.run->mylib.core",
+      "kind": "import",
+      "from": "scripts.run",
+      "to": "mylib.core",
+      "count": 1
+    }
+  ],
+  "diagnostics": []
+}

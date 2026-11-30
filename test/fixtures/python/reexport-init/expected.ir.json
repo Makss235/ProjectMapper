@@ -1,0 +1,998 @@
+{
+  "language": "python",
+  "sourceRoots": [
+    "."
+  ],
+  "elements": [
+    {
+      "id": "app",
+      "kind": "package",
+      "name": "app",
+      "location": {
+        "file": "app/__init__.py",
+        "range": {
+          "startLine": 0,
+          "startCol": 0,
+          "endLine": 1,
+          "endCol": 0
+        },
+        "nameRange": {
+          "startLine": 0,
+          "startCol": 0,
+          "endLine": 0,
+          "endCol": 0
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "status": "none",
+      "progress": {
+        "implemented": 0,
+        "total": 0
+      }
+    },
+    {
+      "id": "app.cli",
+      "kind": "module",
+      "name": "cli",
+      "parent": "app",
+      "location": {
+        "file": "app/cli.py",
+        "range": {
+          "startLine": 0,
+          "startCol": 0,
+          "endLine": 10,
+          "endCol": 0
+        },
+        "nameRange": {
+          "startLine": 0,
+          "startCol": 0,
+          "endLine": 0,
+          "endCol": 0
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "status": "none",
+      "progress": {
+        "implemented": 0,
+        "total": 0
+      }
+    },
+    {
+      "id": "app.cli.Cli",
+      "kind": "class",
+      "name": "Cli",
+      "parent": "app.cli",
+      "location": {
+        "file": "app/cli.py",
+        "range": {
+          "startLine": 4,
+          "startCol": 0,
+          "endLine": 5,
+          "endCol": 8
+        },
+        "nameRange": {
+          "startLine": 4,
+          "startCol": 6,
+          "endLine": 4,
+          "endCol": 9
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "status": "none",
+      "signatureHash": "33887c921b536a7c",
+      "progress": {
+        "implemented": 0,
+        "total": 0
+      }
+    },
+    {
+      "id": "app.cli.Client",
+      "kind": "class",
+      "name": "Client",
+      "parent": "app.cli",
+      "location": {
+        "file": "app/cli.py",
+        "range": {
+          "startLine": 8,
+          "startCol": 0,
+          "endLine": 9,
+          "endCol": 8
+        },
+        "nameRange": {
+          "startLine": 8,
+          "startCol": 6,
+          "endLine": 8,
+          "endCol": 12
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "status": "none",
+      "signatureHash": "18089df466923a95",
+      "progress": {
+        "implemented": 0,
+        "total": 0
+      }
+    },
+    {
+      "id": "app.core",
+      "kind": "module",
+      "name": "core",
+      "parent": "app",
+      "location": {
+        "file": "app/core.py",
+        "range": {
+          "startLine": 0,
+          "startCol": 0,
+          "endLine": 2,
+          "endCol": 0
+        },
+        "nameRange": {
+          "startLine": 0,
+          "startCol": 0,
+          "endLine": 0,
+          "endCol": 0
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "status": "none",
+      "progress": {
+        "implemented": 0,
+        "total": 0
+      }
+    },
+    {
+      "id": "app.core.Engine",
+      "kind": "class",
+      "name": "Engine",
+      "parent": "app.core",
+      "location": {
+        "file": "app/core.py",
+        "range": {
+          "startLine": 0,
+          "startCol": 0,
+          "endLine": 1,
+          "endCol": 8
+        },
+        "nameRange": {
+          "startLine": 0,
+          "startCol": 6,
+          "endLine": 0,
+          "endCol": 12
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "status": "none",
+      "signatureHash": "bb07ad89757b6d3b",
+      "progress": {
+        "implemented": 0,
+        "total": 0
+      }
+    },
+    {
+      "id": "requests",
+      "kind": "package",
+      "name": "requests",
+      "location": {
+        "file": "requests/__init__.py",
+        "range": {
+          "startLine": 0,
+          "startCol": 0,
+          "endLine": 5,
+          "endCol": 0
+        },
+        "nameRange": {
+          "startLine": 0,
+          "startCol": 0,
+          "endLine": 0,
+          "endCol": 0
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "status": "partial",
+      "description": "Requests-like package.",
+      "descriptionSource": "docstring",
+      "progress": {
+        "implemented": 8,
+        "total": 9
+      }
+    },
+    {
+      "id": "requests.adapters",
+      "kind": "module",
+      "name": "adapters",
+      "parent": "requests",
+      "location": {
+        "file": "requests/adapters.py",
+        "range": {
+          "startLine": 0,
+          "startCol": 0,
+          "endLine": 8,
+          "endCol": 0
+        },
+        "nameRange": {
+          "startLine": 0,
+          "startCol": 0,
+          "endLine": 0,
+          "endCol": 0
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "status": "partial",
+      "progress": {
+        "implemented": 1,
+        "total": 2
+      }
+    },
+    {
+      "id": "requests.adapters.BaseAdapter",
+      "kind": "class",
+      "name": "BaseAdapter",
+      "parent": "requests.adapters",
+      "location": {
+        "file": "requests/adapters.py",
+        "range": {
+          "startLine": 0,
+          "startCol": 0,
+          "endLine": 2,
+          "endCol": 33
+        },
+        "nameRange": {
+          "startLine": 0,
+          "startCol": 6,
+          "endLine": 0,
+          "endCol": 17
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "status": "stub",
+      "signatureHash": "0055e3cc7cac5357",
+      "progress": {
+        "implemented": 0,
+        "total": 1
+      }
+    },
+    {
+      "id": "requests.adapters.BaseAdapter.send",
+      "kind": "method",
+      "name": "send",
+      "parent": "requests.adapters.BaseAdapter",
+      "location": {
+        "file": "requests/adapters.py",
+        "range": {
+          "startLine": 1,
+          "startCol": 4,
+          "endLine": 2,
+          "endCol": 33
+        },
+        "nameRange": {
+          "startLine": 1,
+          "startCol": 8,
+          "endLine": 1,
+          "endCol": 12
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "params": [
+        {
+          "name": "request",
+          "kind": "positional"
+        }
+      ],
+      "status": "stub",
+      "signatureHash": "196323afd0f99810",
+      "bodyHash": "beac35afe198af94"
+    },
+    {
+      "id": "requests.adapters.HTTPAdapter",
+      "kind": "class",
+      "name": "HTTPAdapter",
+      "parent": "requests.adapters",
+      "location": {
+        "file": "requests/adapters.py",
+        "range": {
+          "startLine": 5,
+          "startCol": 0,
+          "endLine": 7,
+          "endCol": 19
+        },
+        "nameRange": {
+          "startLine": 5,
+          "startCol": 6,
+          "endLine": 5,
+          "endCol": 17
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "status": "implemented",
+      "signatureHash": "5d78565c094fdde7",
+      "progress": {
+        "implemented": 1,
+        "total": 1
+      }
+    },
+    {
+      "id": "requests.adapters.HTTPAdapter.send",
+      "kind": "method",
+      "name": "send",
+      "parent": "requests.adapters.HTTPAdapter",
+      "location": {
+        "file": "requests/adapters.py",
+        "range": {
+          "startLine": 6,
+          "startCol": 4,
+          "endLine": 7,
+          "endCol": 19
+        },
+        "nameRange": {
+          "startLine": 6,
+          "startCol": 8,
+          "endLine": 6,
+          "endCol": 12
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "params": [
+        {
+          "name": "request",
+          "kind": "positional"
+        }
+      ],
+      "status": "implemented",
+      "signatureHash": "196323afd0f99810",
+      "bodyHash": "6b056bb6caf85750"
+    },
+    {
+      "id": "requests.api",
+      "kind": "module",
+      "name": "api",
+      "parent": "requests",
+      "location": {
+        "file": "requests/api.py",
+        "range": {
+          "startLine": 0,
+          "startCol": 0,
+          "endLine": 6,
+          "endCol": 0
+        },
+        "nameRange": {
+          "startLine": 0,
+          "startCol": 0,
+          "endLine": 0,
+          "endCol": 0
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "status": "implemented",
+      "progress": {
+        "implemented": 1,
+        "total": 1
+      }
+    },
+    {
+      "id": "requests.api.get",
+      "kind": "function",
+      "name": "get",
+      "parent": "requests.api",
+      "location": {
+        "file": "requests/api.py",
+        "range": {
+          "startLine": 3,
+          "startCol": 0,
+          "endLine": 5,
+          "endCol": 36
+        },
+        "nameRange": {
+          "startLine": 3,
+          "startCol": 4,
+          "endLine": 3,
+          "endCol": 7
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "params": [
+        {
+          "name": "url",
+          "kind": "positional"
+        }
+      ],
+      "status": "implemented",
+      "signatureHash": "ca665058fa3e09eb",
+      "bodyHash": "c4c01677cafa8cc2"
+    },
+    {
+      "id": "requests.models",
+      "kind": "module",
+      "name": "models",
+      "parent": "requests",
+      "location": {
+        "file": "requests/models.py",
+        "range": {
+          "startLine": 0,
+          "startCol": 0,
+          "endLine": 2,
+          "endCol": 0
+        },
+        "nameRange": {
+          "startLine": 0,
+          "startCol": 0,
+          "endLine": 0,
+          "endCol": 0
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "status": "none",
+      "progress": {
+        "implemented": 0,
+        "total": 0
+      }
+    },
+    {
+      "id": "requests.models.Request",
+      "kind": "class",
+      "name": "Request",
+      "parent": "requests.models",
+      "location": {
+        "file": "requests/models.py",
+        "range": {
+          "startLine": 0,
+          "startCol": 0,
+          "endLine": 1,
+          "endCol": 8
+        },
+        "nameRange": {
+          "startLine": 0,
+          "startCol": 6,
+          "endLine": 0,
+          "endCol": 13
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "status": "none",
+      "signatureHash": "f39ec75d65c969a9",
+      "progress": {
+        "implemented": 0,
+        "total": 0
+      }
+    },
+    {
+      "id": "requests.sessions",
+      "kind": "module",
+      "name": "sessions",
+      "parent": "requests",
+      "location": {
+        "file": "requests/sessions.py",
+        "range": {
+          "startLine": 0,
+          "startCol": 0,
+          "endLine": 22,
+          "endCol": 0
+        },
+        "nameRange": {
+          "startLine": 0,
+          "startCol": 0,
+          "endLine": 0,
+          "endCol": 0
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "status": "implemented",
+      "progress": {
+        "implemented": 5,
+        "total": 5
+      }
+    },
+    {
+      "id": "requests.sessions.SessionRedirectMixin",
+      "kind": "class",
+      "name": "SessionRedirectMixin",
+      "parent": "requests.sessions",
+      "location": {
+        "file": "requests/sessions.py",
+        "range": {
+          "startLine": 4,
+          "startCol": 0,
+          "endLine": 6,
+          "endCol": 17
+        },
+        "nameRange": {
+          "startLine": 4,
+          "startCol": 6,
+          "endLine": 4,
+          "endCol": 26
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "status": "implemented",
+      "signatureHash": "813a14c29398a1c1",
+      "progress": {
+        "implemented": 1,
+        "total": 1
+      }
+    },
+    {
+      "id": "requests.sessions.SessionRedirectMixin.resolve_redirects",
+      "kind": "method",
+      "name": "resolve_redirects",
+      "parent": "requests.sessions.SessionRedirectMixin",
+      "location": {
+        "file": "requests/sessions.py",
+        "range": {
+          "startLine": 5,
+          "startCol": 4,
+          "endLine": 6,
+          "endCol": 17
+        },
+        "nameRange": {
+          "startLine": 5,
+          "startCol": 8,
+          "endLine": 5,
+          "endCol": 25
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "params": [
+        {
+          "name": "resp",
+          "kind": "positional"
+        }
+      ],
+      "status": "implemented",
+      "signatureHash": "cf652dc3bca2391e",
+      "bodyHash": "03501d2f9cae280a"
+    },
+    {
+      "id": "requests.sessions.Session",
+      "kind": "class",
+      "name": "Session",
+      "parent": "requests.sessions",
+      "location": {
+        "file": "requests/sessions.py",
+        "range": {
+          "startLine": 9,
+          "startCol": 0,
+          "endLine": 17,
+          "endCol": 24
+        },
+        "nameRange": {
+          "startLine": 9,
+          "startCol": 6,
+          "endLine": 9,
+          "endCol": 13
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "status": "implemented",
+      "signatureHash": "01c3897a30c6d995",
+      "progress": {
+        "implemented": 3,
+        "total": 3
+      }
+    },
+    {
+      "id": "requests.sessions.Session.__init__",
+      "kind": "method",
+      "name": "__init__",
+      "parent": "requests.sessions.Session",
+      "location": {
+        "file": "requests/sessions.py",
+        "range": {
+          "startLine": 10,
+          "startCol": 4,
+          "endLine": 11,
+          "endCol": 26
+        },
+        "nameRange": {
+          "startLine": 10,
+          "startCol": 8,
+          "endLine": 10,
+          "endCol": 16
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "params": [],
+      "status": "implemented",
+      "signatureHash": "1b43f938fdfc4b5d",
+      "bodyHash": "8d254d76fd2869cb"
+    },
+    {
+      "id": "requests.sessions.Session.adapters",
+      "kind": "field",
+      "name": "adapters",
+      "parent": "requests.sessions.Session",
+      "location": {
+        "file": "requests/sessions.py",
+        "range": {
+          "startLine": 11,
+          "startCol": 8,
+          "endLine": 11,
+          "endCol": 26
+        },
+        "nameRange": {
+          "startLine": 11,
+          "startCol": 13,
+          "endLine": 11,
+          "endCol": 21
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "fieldScope": "instance",
+      "status": "none",
+      "type": "dict",
+      "typeInferred": true,
+      "signatureHash": "f03fa35a95860ea2"
+    },
+    {
+      "id": "requests.sessions.Session.mount",
+      "kind": "method",
+      "name": "mount",
+      "parent": "requests.sessions.Session",
+      "location": {
+        "file": "requests/sessions.py",
+        "range": {
+          "startLine": 13,
+          "startCol": 4,
+          "endLine": 14,
+          "endCol": 39
+        },
+        "nameRange": {
+          "startLine": 13,
+          "startCol": 8,
+          "endLine": 13,
+          "endCol": 13
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "params": [
+        {
+          "name": "prefix",
+          "kind": "positional",
+          "type": "str"
+        },
+        {
+          "name": "adapter",
+          "kind": "positional",
+          "type": "HTTPAdapter"
+        }
+      ],
+      "status": "implemented",
+      "signatureHash": "e0f16e5c8318c9e2",
+      "bodyHash": "5542fc55fcea3f9f",
+      "returnType": "None"
+    },
+    {
+      "id": "requests.sessions.Session.request",
+      "kind": "method",
+      "name": "request",
+      "parent": "requests.sessions.Session",
+      "location": {
+        "file": "requests/sessions.py",
+        "range": {
+          "startLine": 16,
+          "startCol": 4,
+          "endLine": 17,
+          "endCol": 24
+        },
+        "nameRange": {
+          "startLine": 16,
+          "startCol": 8,
+          "endLine": 16,
+          "endCol": 15
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "params": [
+        {
+          "name": "method",
+          "kind": "positional"
+        },
+        {
+          "name": "url",
+          "kind": "positional"
+        }
+      ],
+      "status": "implemented",
+      "signatureHash": "a9bb197fad31564b",
+      "bodyHash": "f403a29fd2fa8b0d",
+      "returnType": "Request"
+    },
+    {
+      "id": "requests.sessions.session",
+      "kind": "function",
+      "name": "session",
+      "parent": "requests.sessions",
+      "location": {
+        "file": "requests/sessions.py",
+        "range": {
+          "startLine": 20,
+          "startCol": 0,
+          "endLine": 21,
+          "endCol": 20
+        },
+        "nameRange": {
+          "startLine": 20,
+          "startCol": 4,
+          "endLine": 20,
+          "endCol": 11
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "params": [],
+      "status": "implemented",
+      "signatureHash": "0db7a388c0624494",
+      "bodyHash": "70ffe943f433857a"
+    },
+    {
+      "id": "requests.utils",
+      "kind": "module",
+      "name": "utils",
+      "parent": "requests",
+      "location": {
+        "file": "requests/utils.py",
+        "range": {
+          "startLine": 0,
+          "startCol": 0,
+          "endLine": 2,
+          "endCol": 0
+        },
+        "nameRange": {
+          "startLine": 0,
+          "startCol": 0,
+          "endLine": 0,
+          "endCol": 0
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "status": "implemented",
+      "progress": {
+        "implemented": 1,
+        "total": 1
+      }
+    },
+    {
+      "id": "requests.utils.helper",
+      "kind": "function",
+      "name": "helper",
+      "parent": "requests.utils",
+      "location": {
+        "file": "requests/utils.py",
+        "range": {
+          "startLine": 0,
+          "startCol": 0,
+          "endLine": 1,
+          "endCol": 12
+        },
+        "nameRange": {
+          "startLine": 0,
+          "startCol": 4,
+          "endLine": 0,
+          "endCol": 10
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "params": [],
+      "status": "implemented",
+      "signatureHash": "2f819e2c4fff566f",
+      "bodyHash": "e0e1f9fabfc9d480"
+    }
+  ],
+  "children": {
+    "": [
+      "app",
+      "requests"
+    ],
+    "app": [
+      "app.cli",
+      "app.core"
+    ],
+    "app.cli": [
+      "app.cli.Cli",
+      "app.cli.Client"
+    ],
+    "app.core": [
+      "app.core.Engine"
+    ],
+    "requests": [
+      "requests.adapters",
+      "requests.api",
+      "requests.models",
+      "requests.sessions",
+      "requests.utils"
+    ],
+    "requests.adapters": [
+      "requests.adapters.BaseAdapter",
+      "requests.adapters.HTTPAdapter"
+    ],
+    "requests.adapters.BaseAdapter": [
+      "requests.adapters.BaseAdapter.send"
+    ],
+    "requests.adapters.HTTPAdapter": [
+      "requests.adapters.HTTPAdapter.send"
+    ],
+    "requests.api": [
+      "requests.api.get"
+    ],
+    "requests.models": [
+      "requests.models.Request"
+    ],
+    "requests.sessions": [
+      "requests.sessions.SessionRedirectMixin",
+      "requests.sessions.Session",
+      "requests.sessions.session"
+    ],
+    "requests.sessions.Session": [
+      "requests.sessions.Session.__init__",
+      "requests.sessions.Session.adapters",
+      "requests.sessions.Session.mount",
+      "requests.sessions.Session.request"
+    ],
+    "requests.sessions.SessionRedirectMixin": [
+      "requests.sessions.SessionRedirectMixin.resolve_redirects"
+    ],
+    "requests.utils": [
+      "requests.utils.helper"
+    ]
+  },
+  "relations": [
+    {
+      "id": "dependency:requests.sessions.Session->requests.adapters.HTTPAdapter",
+      "kind": "dependency",
+      "from": "requests.sessions.Session",
+      "to": "requests.adapters.HTTPAdapter"
+    },
+    {
+      "id": "dependency:requests.sessions.Session->requests.models.Request",
+      "kind": "dependency",
+      "from": "requests.sessions.Session",
+      "to": "requests.models.Request"
+    },
+    {
+      "id": "import:app->app.core",
+      "kind": "import",
+      "from": "app",
+      "to": "app.core",
+      "count": 1
+    },
+    {
+      "id": "import:app.cli->app.core",
+      "kind": "import",
+      "from": "app.cli",
+      "to": "app.core",
+      "count": 1
+    },
+    {
+      "id": "import:app.cli->requests",
+      "kind": "import",
+      "from": "app.cli",
+      "to": "requests",
+      "count": 1
+    },
+    {
+      "id": "import:requests->requests.api",
+      "kind": "import",
+      "from": "requests",
+      "to": "requests.api",
+      "count": 1
+    },
+    {
+      "id": "import:requests->requests.models",
+      "kind": "import",
+      "from": "requests",
+      "to": "requests.models",
+      "count": 1
+    },
+    {
+      "id": "import:requests->requests.sessions",
+      "kind": "import",
+      "from": "requests",
+      "to": "requests.sessions",
+      "count": 2
+    },
+    {
+      "id": "import:requests->requests.utils",
+      "kind": "import",
+      "from": "requests",
+      "to": "requests.utils",
+      "count": 1
+    },
+    {
+      "id": "import:requests.api->requests.sessions",
+      "kind": "import",
+      "from": "requests.api",
+      "to": "requests.sessions",
+      "count": 1
+    },
+    {
+      "id": "import:requests.sessions->requests.adapters",
+      "kind": "import",
+      "from": "requests.sessions",
+      "to": "requests.adapters",
+      "count": 1
+    },
+    {
+      "id": "import:requests.sessions->requests.models",
+      "kind": "import",
+      "from": "requests.sessions",
+      "to": "requests.models",
+      "count": 1
+    },
+    {
+      "id": "inheritance:app.cli.Cli->app.core.Engine",
+      "kind": "inheritance",
+      "from": "app.cli.Cli",
+      "to": "app.core.Engine"
+    },
+    {
+      "id": "inheritance:app.cli.Client->requests.sessions.Session",
+      "kind": "inheritance",
+      "from": "app.cli.Client",
+      "to": "requests.sessions.Session"
+    },
+    {
+      "id": "inheritance:requests.adapters.HTTPAdapter->requests.adapters.BaseAdapter",
+      "kind": "inheritance",
+      "from": "requests.adapters.HTTPAdapter",
+      "to": "requests.adapters.BaseAdapter"
+    },
+    {
+      "id": "inheritance:requests.sessions.Session->requests.sessions.SessionRedirectMixin",
+      "kind": "inheritance",
+      "from": "requests.sessions.Session",
+      "to": "requests.sessions.SessionRedirectMixin"
+    }
+  ],
+  "diagnostics": []
+}

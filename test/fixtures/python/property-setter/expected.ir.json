@@ -1,0 +1,240 @@
+{
+  "language": "python",
+  "sourceRoots": [
+    "."
+  ],
+  "elements": [
+    {
+      "id": "props",
+      "kind": "module",
+      "name": "props",
+      "location": {
+        "file": "props.py",
+        "range": {
+          "startLine": 0,
+          "startCol": 0,
+          "endLine": 27,
+          "endCol": 0
+        },
+        "nameRange": {
+          "startLine": 0,
+          "startCol": 0,
+          "endLine": 0,
+          "endCol": 0
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "status": "implemented",
+      "progress": {
+        "implemented": 1,
+        "total": 1
+      }
+    },
+    {
+      "id": "props.Temperature",
+      "kind": "class",
+      "name": "Temperature",
+      "parent": "props",
+      "location": {
+        "file": "props.py",
+        "range": {
+          "startLine": 3,
+          "startCol": 0,
+          "endLine": 26,
+          "endCol": 30
+        },
+        "nameRange": {
+          "startLine": 3,
+          "startCol": 6,
+          "endLine": 3,
+          "endCol": 17
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "status": "implemented",
+      "signatureHash": "b8fc4ead4f609a6d",
+      "progress": {
+        "implemented": 1,
+        "total": 1
+      }
+    },
+    {
+      "id": "props.Temperature.__init__",
+      "kind": "method",
+      "name": "__init__",
+      "parent": "props.Temperature",
+      "location": {
+        "file": "props.py",
+        "range": {
+          "startLine": 4,
+          "startCol": 4,
+          "endLine": 5,
+          "endCol": 27
+        },
+        "nameRange": {
+          "startLine": 4,
+          "startCol": 8,
+          "endLine": 4,
+          "endCol": 16
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "params": [],
+      "status": "implemented",
+      "signatureHash": "5e48289f8c5f984d",
+      "bodyHash": "4c5c246a2663e260",
+      "returnType": "None"
+    },
+    {
+      "id": "props.Temperature._celsius",
+      "kind": "field",
+      "name": "_celsius",
+      "parent": "props.Temperature",
+      "location": {
+        "file": "props.py",
+        "range": {
+          "startLine": 5,
+          "startCol": 8,
+          "endLine": 5,
+          "endCol": 27
+        },
+        "nameRange": {
+          "startLine": 5,
+          "startCol": 13,
+          "endLine": 5,
+          "endCol": 21
+        }
+      },
+      "visibility": "protected",
+      "modifiers": {},
+      "decorators": [],
+      "fieldScope": "instance",
+      "status": "none",
+      "type": "float",
+      "typeInferred": true,
+      "signatureHash": "64c714b21e0bab78"
+    },
+    {
+      "id": "props.Temperature.celsius",
+      "kind": "field",
+      "name": "celsius",
+      "parent": "props.Temperature",
+      "location": {
+        "file": "props.py",
+        "range": {
+          "startLine": 7,
+          "startCol": 4,
+          "endLine": 10,
+          "endCol": 28
+        },
+        "nameRange": {
+          "startLine": 8,
+          "startCol": 8,
+          "endLine": 8,
+          "endCol": 15
+        }
+      },
+      "visibility": "public",
+      "modifiers": {
+        "property": true
+      },
+      "decorators": [
+        "property"
+      ],
+      "status": "none",
+      "type": "float",
+      "description": "Temperature in degrees Celsius.",
+      "descriptionSource": "docstring",
+      "signatureHash": "d585364a6a0b2e52",
+      "bodyHash": "0de15a4e8d9399e0"
+    },
+    {
+      "id": "props.Temperature.kelvin",
+      "kind": "field",
+      "name": "kelvin",
+      "parent": "props.Temperature",
+      "location": {
+        "file": "props.py",
+        "range": {
+          "startLine": 20,
+          "startCol": 4,
+          "endLine": 22,
+          "endCol": 37
+        },
+        "nameRange": {
+          "startLine": 21,
+          "startCol": 8,
+          "endLine": 21,
+          "endCol": 14
+        }
+      },
+      "visibility": "public",
+      "modifiers": {
+        "property": true
+      },
+      "decorators": [
+        "property"
+      ],
+      "status": "none",
+      "signatureHash": "eaa4d0753170e123",
+      "bodyHash": "5934a936638965d4"
+    },
+    {
+      "id": "props.Temperature.unit",
+      "kind": "field",
+      "name": "unit",
+      "parent": "props.Temperature",
+      "location": {
+        "file": "props.py",
+        "range": {
+          "startLine": 24,
+          "startCol": 4,
+          "endLine": 26,
+          "endCol": 30
+        },
+        "nameRange": {
+          "startLine": 26,
+          "startCol": 8,
+          "endLine": 26,
+          "endCol": 12
+        }
+      },
+      "visibility": "public",
+      "modifiers": {
+        "property": true,
+        "abstract": true
+      },
+      "decorators": [
+        "property",
+        "abstractmethod"
+      ],
+      "status": "none",
+      "type": "str",
+      "signatureHash": "b52600fb3901b29a",
+      "bodyHash": "6eae3a5b062c6d0d"
+    }
+  ],
+  "children": {
+    "": [
+      "props"
+    ],
+    "props": [
+      "props.Temperature"
+    ],
+    "props.Temperature": [
+      "props.Temperature.__init__",
+      "props.Temperature._celsius",
+      "props.Temperature.celsius",
+      "props.Temperature.kelvin",
+      "props.Temperature.unit"
+    ]
+  },
+  "relations": [],
+  "diagnostics": []
+}

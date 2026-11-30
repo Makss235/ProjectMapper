@@ -1,0 +1,218 @@
+{
+  "language": "python",
+  "sourceRoots": [
+    "."
+  ],
+  "elements": [
+    {
+      "id": "mixins",
+      "kind": "module",
+      "name": "mixins",
+      "location": {
+        "file": "mixins.py",
+        "range": {
+          "startLine": 0,
+          "startCol": 0,
+          "endLine": 12,
+          "endCol": 0
+        },
+        "nameRange": {
+          "startLine": 0,
+          "startCol": 0,
+          "endLine": 0,
+          "endCol": 0
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "status": "implemented",
+      "progress": {
+        "implemented": 2,
+        "total": 2
+      }
+    },
+    {
+      "id": "mixins.JsonMixin",
+      "kind": "class",
+      "name": "JsonMixin",
+      "parent": "mixins",
+      "location": {
+        "file": "mixins.py",
+        "range": {
+          "startLine": 0,
+          "startCol": 0,
+          "endLine": 2,
+          "endCol": 19
+        },
+        "nameRange": {
+          "startLine": 0,
+          "startCol": 6,
+          "endLine": 0,
+          "endCol": 15
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "status": "implemented",
+      "signatureHash": "1596d8c79e1a1f14",
+      "progress": {
+        "implemented": 1,
+        "total": 1
+      }
+    },
+    {
+      "id": "mixins.JsonMixin.to_json",
+      "kind": "method",
+      "name": "to_json",
+      "parent": "mixins.JsonMixin",
+      "location": {
+        "file": "mixins.py",
+        "range": {
+          "startLine": 1,
+          "startCol": 4,
+          "endLine": 2,
+          "endCol": 19
+        },
+        "nameRange": {
+          "startLine": 1,
+          "startCol": 8,
+          "endLine": 1,
+          "endCol": 15
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "params": [],
+      "status": "implemented",
+      "signatureHash": "ecce89da7fa63b3d",
+      "bodyHash": "f04bbefbddb02cc6",
+      "returnType": "str"
+    },
+    {
+      "id": "mixins.ReprMixin",
+      "kind": "class",
+      "name": "ReprMixin",
+      "parent": "mixins",
+      "location": {
+        "file": "mixins.py",
+        "range": {
+          "startLine": 5,
+          "startCol": 0,
+          "endLine": 7,
+          "endCol": 22
+        },
+        "nameRange": {
+          "startLine": 5,
+          "startCol": 6,
+          "endLine": 5,
+          "endCol": 15
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "status": "implemented",
+      "signatureHash": "bc7452f7eff242c2",
+      "progress": {
+        "implemented": 1,
+        "total": 1
+      }
+    },
+    {
+      "id": "mixins.ReprMixin.__repr__",
+      "kind": "method",
+      "name": "__repr__",
+      "parent": "mixins.ReprMixin",
+      "location": {
+        "file": "mixins.py",
+        "range": {
+          "startLine": 6,
+          "startCol": 4,
+          "endLine": 7,
+          "endCol": 22
+        },
+        "nameRange": {
+          "startLine": 6,
+          "startCol": 8,
+          "endLine": 6,
+          "endCol": 16
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "params": [],
+      "status": "implemented",
+      "signatureHash": "3369a10bf0f213c8",
+      "bodyHash": "603fc5669cc4000e",
+      "returnType": "str"
+    },
+    {
+      "id": "mixins.Model",
+      "kind": "class",
+      "name": "Model",
+      "parent": "mixins",
+      "location": {
+        "file": "mixins.py",
+        "range": {
+          "startLine": 10,
+          "startCol": 0,
+          "endLine": 11,
+          "endCol": 8
+        },
+        "nameRange": {
+          "startLine": 10,
+          "startCol": 6,
+          "endLine": 10,
+          "endCol": 11
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "status": "none",
+      "signatureHash": "bf4be794195d50ea",
+      "progress": {
+        "implemented": 0,
+        "total": 0
+      },
+      "externalBases": [
+        "dict"
+      ]
+    }
+  ],
+  "children": {
+    "": [
+      "mixins"
+    ],
+    "mixins": [
+      "mixins.JsonMixin",
+      "mixins.ReprMixin",
+      "mixins.Model"
+    ],
+    "mixins.JsonMixin": [
+      "mixins.JsonMixin.to_json"
+    ],
+    "mixins.ReprMixin": [
+      "mixins.ReprMixin.__repr__"
+    ]
+  },
+  "relations": [
+    {
+      "id": "inheritance:mixins.Model->mixins.JsonMixin",
+      "kind": "inheritance",
+      "from": "mixins.Model",
+      "to": "mixins.JsonMixin"
+    },
+    {
+      "id": "inheritance:mixins.Model->mixins.ReprMixin",
+      "kind": "inheritance",
+      "from": "mixins.Model",
+      "to": "mixins.ReprMixin"
+    }
+  ],
+  "diagnostics": []
+}

@@ -1,0 +1,9 @@
+{
+  "ops": [
+    {
+      "op": "delete",
+      "id": "op-d",
+      "target": "m.Session.__init__"
+    }
+  ]
+}

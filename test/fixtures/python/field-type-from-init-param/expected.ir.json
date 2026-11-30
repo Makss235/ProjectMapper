@@ -1,0 +1,380 @@
+{
+  "language": "python",
+  "sourceRoots": [
+    "."
+  ],
+  "elements": [
+    {
+      "id": "user",
+      "kind": "module",
+      "name": "user",
+      "location": {
+        "file": "user.py",
+        "range": {
+          "startLine": 0,
+          "startCol": 0,
+          "endLine": 14,
+          "endCol": 0
+        },
+        "nameRange": {
+          "startLine": 0,
+          "startCol": 0,
+          "endLine": 0,
+          "endCol": 0
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "status": "implemented",
+      "progress": {
+        "implemented": 2,
+        "total": 2
+      }
+    },
+    {
+      "id": "user.Address",
+      "kind": "class",
+      "name": "Address",
+      "parent": "user",
+      "location": {
+        "file": "user.py",
+        "range": {
+          "startLine": 0,
+          "startCol": 0,
+          "endLine": 1,
+          "endCol": 8
+        },
+        "nameRange": {
+          "startLine": 0,
+          "startCol": 6,
+          "endLine": 0,
+          "endCol": 13
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "status": "none",
+      "signatureHash": "c28e84261ca00c3c",
+      "progress": {
+        "implemented": 0,
+        "total": 0
+      }
+    },
+    {
+      "id": "user.User",
+      "kind": "class",
+      "name": "User",
+      "parent": "user",
+      "location": {
+        "file": "user.py",
+        "range": {
+          "startLine": 4,
+          "startCol": 0,
+          "endLine": 13,
+          "endCol": 28
+        },
+        "nameRange": {
+          "startLine": 4,
+          "startCol": 6,
+          "endLine": 4,
+          "endCol": 10
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "status": "implemented",
+      "signatureHash": "1af4ddcb248d0350",
+      "progress": {
+        "implemented": 2,
+        "total": 2
+      }
+    },
+    {
+      "id": "user.User.__init__",
+      "kind": "method",
+      "name": "__init__",
+      "parent": "user.User",
+      "location": {
+        "file": "user.py",
+        "range": {
+          "startLine": 5,
+          "startCol": 4,
+          "endLine": 10,
+          "endCol": 33
+        },
+        "nameRange": {
+          "startLine": 5,
+          "startCol": 8,
+          "endLine": 5,
+          "endCol": 16
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "params": [
+        {
+          "name": "name",
+          "kind": "positional",
+          "type": "str"
+        },
+        {
+          "name": "address",
+          "kind": "positional",
+          "type": "Address"
+        },
+        {
+          "name": "age",
+          "kind": "positional",
+          "default": "0"
+        },
+        {
+          "name": "nick",
+          "kind": "keyword-only",
+          "type": "\"str | None\"",
+          "default": "None"
+        }
+      ],
+      "status": "implemented",
+      "signatureHash": "eb44eff565de4e14",
+      "bodyHash": "7a15b0b36f9fe9c7",
+      "returnType": "None"
+    },
+    {
+      "id": "user.User.name",
+      "kind": "field",
+      "name": "name",
+      "parent": "user.User",
+      "location": {
+        "file": "user.py",
+        "range": {
+          "startLine": 6,
+          "startCol": 8,
+          "endLine": 6,
+          "endCol": 24
+        },
+        "nameRange": {
+          "startLine": 6,
+          "startCol": 13,
+          "endLine": 6,
+          "endCol": 17
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "fieldScope": "instance",
+      "status": "none",
+      "type": "str",
+      "typeInferred": true,
+      "signatureHash": "be48421dea80b1c1"
+    },
+    {
+      "id": "user.User.address",
+      "kind": "field",
+      "name": "address",
+      "parent": "user.User",
+      "location": {
+        "file": "user.py",
+        "range": {
+          "startLine": 7,
+          "startCol": 8,
+          "endLine": 7,
+          "endCol": 30
+        },
+        "nameRange": {
+          "startLine": 7,
+          "startCol": 13,
+          "endLine": 7,
+          "endCol": 20
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "fieldScope": "instance",
+      "status": "none",
+      "type": "Address",
+      "typeInferred": true,
+      "signatureHash": "16705c4f2a1991ee"
+    },
+    {
+      "id": "user.User.age",
+      "kind": "field",
+      "name": "age",
+      "parent": "user.User",
+      "location": {
+        "file": "user.py",
+        "range": {
+          "startLine": 8,
+          "startCol": 8,
+          "endLine": 8,
+          "endCol": 22
+        },
+        "nameRange": {
+          "startLine": 8,
+          "startCol": 13,
+          "endLine": 8,
+          "endCol": 16
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "fieldScope": "instance",
+      "status": "none",
+      "signatureHash": "5ef05c4446b2f102"
+    },
+    {
+      "id": "user.User.nick",
+      "kind": "field",
+      "name": "nick",
+      "parent": "user.User",
+      "location": {
+        "file": "user.py",
+        "range": {
+          "startLine": 9,
+          "startCol": 8,
+          "endLine": 9,
+          "endCol": 24
+        },
+        "nameRange": {
+          "startLine": 9,
+          "startCol": 13,
+          "endLine": 9,
+          "endCol": 17
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "fieldScope": "instance",
+      "status": "none",
+      "type": "\"str | None\"",
+      "typeInferred": true,
+      "signatureHash": "20b5f4e55b497bac"
+    },
+    {
+      "id": "user.User.label",
+      "kind": "field",
+      "name": "label",
+      "parent": "user.User",
+      "location": {
+        "file": "user.py",
+        "range": {
+          "startLine": 10,
+          "startCol": 8,
+          "endLine": 10,
+          "endCol": 33
+        },
+        "nameRange": {
+          "startLine": 10,
+          "startCol": 13,
+          "endLine": 10,
+          "endCol": 18
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "fieldScope": "instance",
+      "status": "none",
+      "signatureHash": "980e897950fa9133"
+    },
+    {
+      "id": "user.User.update",
+      "kind": "method",
+      "name": "update",
+      "parent": "user.User",
+      "location": {
+        "file": "user.py",
+        "range": {
+          "startLine": 12,
+          "startCol": 4,
+          "endLine": 13,
+          "endCol": 28
+        },
+        "nameRange": {
+          "startLine": 12,
+          "startCol": 8,
+          "endLine": 12,
+          "endCol": 14
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "params": [
+        {
+          "name": "address",
+          "kind": "positional",
+          "type": "Address"
+        }
+      ],
+      "status": "implemented",
+      "signatureHash": "47dc9161de5cbf43",
+      "bodyHash": "ea7877d1e7208f5b",
+      "returnType": "None"
+    },
+    {
+      "id": "user.User.other",
+      "kind": "field",
+      "name": "other",
+      "parent": "user.User",
+      "location": {
+        "file": "user.py",
+        "range": {
+          "startLine": 13,
+          "startCol": 8,
+          "endLine": 13,
+          "endCol": 28
+        },
+        "nameRange": {
+          "startLine": 13,
+          "startCol": 13,
+          "endLine": 13,
+          "endCol": 18
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "fieldScope": "instance",
+      "status": "none",
+      "signatureHash": "a5cbe9eda069e202"
+    }
+  ],
+  "children": {
+    "": [
+      "user"
+    ],
+    "user": [
+      "user.Address",
+      "user.User"
+    ],
+    "user.User": [
+      "user.User.__init__",
+      "user.User.name",
+      "user.User.address",
+      "user.User.age",
+      "user.User.nick",
+      "user.User.label",
+      "user.User.update",
+      "user.User.other"
+    ]
+  },
+  "relations": [
+    {
+      "id": "association:user.User->user.Address#address",
+      "kind": "association",
+      "from": "user.User",
+      "to": "user.Address",
+      "multiplicity": "1",
+      "via": "address"
+    }
+  ],
+  "diagnostics": []
+}

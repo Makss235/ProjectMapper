@@ -1,0 +1,35 @@
+{
+  "ops": [
+    {
+      "op": "addClass",
+      "id": "op-c",
+      "module": "m",
+      "name": "RetryPolicy",
+      "bases": [
+        "m.BasePolicy"
+      ]
+    },
+    {
+      "op": "addField",
+      "id": "op-f-max_retries",
+      "owner": "m.RetryPolicy",
+      "name": "max_retries",
+      "type": "int"
+    },
+    {
+      "op": "addMethod",
+      "id": "op-should_retry",
+      "owner": "m.RetryPolicy",
+      "name": "should_retry",
+      "params": [
+        {
+          "name": "response",
+          "kind": "positional",
+          "type": "Response"
+        }
+      ],
+      "returns": "bool",
+      "kind": "instance"
+    }
+  ]
+}

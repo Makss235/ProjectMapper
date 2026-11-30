@@ -1,0 +1,11 @@
+{
+  "ops": [
+    {
+      "op": "addField",
+      "id": "op-f-retries",
+      "owner": "m.Session",
+      "name": "retries",
+      "type": "int"
+    }
+  ]
+}

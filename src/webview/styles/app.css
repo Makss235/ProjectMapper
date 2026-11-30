@@ -1,0 +1,265 @@
+/* Panel layout and diagram styles (§7). FR-E8: colors only from --vscode-* variables. */
+:root {
+  --pm-border: var(--vscode-panel-border, var(--vscode-widget-border, #8884));
+  --pm-card-bg: var(--vscode-editorWidget-background);
+  --pm-fg: var(--vscode-editorWidget-foreground, var(--vscode-foreground));
+  --pm-muted: var(--vscode-descriptionForeground);
+  --pm-green: var(--vscode-charts-green);
+  --pm-yellow: var(--vscode-charts-yellow);
+  --pm-orange: var(--vscode-charts-orange);
+  --pm-red: var(--vscode-charts-red);
+  --pm-focus: var(--vscode-focusBorder);
+  --pm-minimap-mask: color-mix(in srgb, var(--vscode-editor-background) 70%, transparent);
+  --pm-minimap-node: var(--vscode-editorWidget-border, var(--vscode-panel-border));
+}
+
+.pm-app { display: flex; flex-direction: column; height: 100%; }
+.pm-spacer { flex: 1; }
+.pm-muted { color: var(--pm-muted); }
+.pm-italic { font-style: italic; }
+
+/* header */
+.pm-header { display: flex; align-items: center; gap: 8px; height: 48px; padding: 0 12px; border-bottom: 1px solid var(--pm-border); box-sizing: border-box; flex: none; min-width: 0; }
+.pm-logo-btn { display: flex; align-items: center; gap: 8px; background: none; border: none; color: inherit; cursor: pointer; padding: 4px; border-radius: 4px; flex: none; }
+.pm-logo-btn:hover { background: var(--vscode-toolbar-hoverBackground); }
+.pm-logo { width: 22px; height: 22px; border-radius: 5px; background: var(--vscode-button-background); flex: none; }
+.pm-title { font-weight: 600; font-size: 1.1em; white-space: nowrap; }
+.pm-breadcrumbs { display: flex; align-items: center; min-width: 0; overflow: hidden; white-space: nowrap; }
+.pm-crumb-wrap { display: inline-flex; align-items: center; min-width: 0; }
+.pm-crumb { background: none; border: none; color: var(--vscode-textLink-foreground); cursor: pointer; padding: 2px 4px; font: inherit; border-radius: 3px; overflow: hidden; text-overflow: ellipsis; }
+.pm-crumb:hover { background: var(--vscode-toolbar-hoverBackground); }
+.pm-crumb-current { color: var(--vscode-foreground); cursor: default; font-weight: 600; }
+.pm-crumb-sep { color: var(--pm-muted); padding: 0 2px; }
+.pm-type-select { background: var(--vscode-dropdown-background); color: var(--vscode-dropdown-foreground); border: 1px solid var(--vscode-dropdown-border, var(--pm-border)); padding: 3px 4px; border-radius: 2px; font: inherit; }
+.pm-icon-btn { background: none; border: 1px solid transparent; color: var(--vscode-icon-foreground, var(--vscode-foreground)); cursor: pointer; min-width: 26px; height: 26px; border-radius: 4px; font-size: 14px; line-height: 1; display: inline-flex; align-items: center; justify-content: center; }
+.pm-icon-btn:hover:not(:disabled) { background: var(--vscode-toolbar-hoverBackground); }
+.pm-icon-btn:disabled { opacity: 0.4; cursor: default; }
+.pm-button { background: var(--vscode-button-background); color: var(--vscode-button-foreground); border: none; padding: 4px 10px; border-radius: 2px; cursor: pointer; font: inherit; text-decoration: none; display: inline-block; }
+.pm-button:hover { background: var(--vscode-button-hoverBackground); }
+.pm-link { background: none; border: none; color: var(--vscode-textLink-foreground); cursor: pointer; padding: 0 4px 0 0; font: inherit; text-align: left; }
+.pm-link:hover { text-decoration: underline; }
+
+/* search */
+.pm-search { position: relative; }
+.pm-search-input { width: 200px; background: var(--vscode-input-background); color: var(--vscode-input-foreground); border: 1px solid var(--vscode-input-border, transparent); padding: 4px 6px; border-radius: 2px; font: inherit; }
+.pm-search-input:focus { outline: 1px solid var(--pm-focus); }
+.pm-search-results { position: absolute; right: 0; top: calc(100% + 2px); width: 380px; max-height: 360px; overflow-y: auto; margin: 0; padding: 4px 0; list-style: none; background: var(--vscode-quickInput-background, var(--vscode-editorWidget-background)); color: var(--vscode-quickInput-foreground, var(--vscode-foreground)); border: 1px solid var(--vscode-widget-border, var(--pm-border)); box-shadow: 0 2px 8px var(--vscode-widget-shadow); z-index: 20; border-radius: 4px; }
+.pm-search-hit { display: flex; align-items: center; gap: 6px; padding: 3px 8px; cursor: pointer; }
+.pm-search-hit.pm-active { background: var(--vscode-list-activeSelectionBackground); color: var(--vscode-list-activeSelectionForeground); }
+.pm-search-empty { padding: 4px 8px; color: var(--pm-muted); }
+.pm-hit-icon { width: 14px; text-align: center; color: var(--vscode-symbolIcon-classForeground, var(--pm-muted)); font-weight: 600; }
+.pm-hit-label { white-space: nowrap; }
+.pm-hit-detail { color: var(--pm-muted); flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.9em; }
+
+/* banners and states */
+.pm-banner { display: flex; align-items: center; gap: 12px; padding: 4px 12px; border-bottom: 1px solid var(--pm-border); background: var(--vscode-editorWidget-background); flex: none; }
+.pm-warning { color: var(--vscode-editorWarning-foreground); }
+.pm-body { flex: 1; display: flex; min-height: 0; }
+.pm-canvas { flex: 1; position: relative; min-width: 0; }
+.pm-center-state { position: absolute; inset: 0; display: flex; flex-direction: column; gap: 12px; align-items: center; justify-content: center; text-align: center; padding: 24px; color: var(--pm-muted); }
+.pm-overlay { pointer-events: none; }
+.pm-overlay a, .pm-overlay button { pointer-events: auto; }
+.pm-spinner { width: 24px; height: 24px; border: 2px solid var(--pm-border); border-top-color: var(--vscode-progressBar-background); border-radius: 50%; animation: pm-spin 0.8s linear infinite; }
+@keyframes pm-spin { to { transform: rotate(360deg); } }
+
+/* React Flow surface */
+.react-flow { background: var(--vscode-editor-background); }
+.react-flow__node { cursor: default; }
+.react-flow__node.pm-pending { opacity: 0; pointer-events: none; }
+.react-flow__node.pm-fading { opacity: 0; transition: opacity 200ms; pointer-events: none; }
+.pm-handle { opacity: 0; width: 1px !important; height: 1px !important; min-width: 0; min-height: 0; border: none !important; pointer-events: none; }
+.pm-minimap { background: var(--vscode-editorWidget-background) !important; border: 1px solid var(--pm-border); }
+
+/* status dots (FR-B5.3) */
+.pm-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; flex: none; box-sizing: border-box; }
+.pm-dot-none { visibility: hidden; }
+.pm-dot-implemented { background: var(--pm-green); }
+.pm-dot-partial { background: var(--pm-yellow); }
+.pm-dot-stub { background: var(--pm-orange); }
+.pm-stub-red .pm-dot-stub { background: var(--pm-red); }
+.pm-dot-abstract { border: 1.5px solid var(--pm-muted); background: transparent; }
+.pm-git { font-size: 10px; font-weight: 700; padding: 0 2px; }
+.pm-git-added { color: var(--vscode-gitDecoration-addedResourceForeground); }
+.pm-git-modified { color: var(--vscode-gitDecoration-modifiedResourceForeground); }
+.pm-git-removed { color: var(--vscode-gitDecoration-deletedResourceForeground); }
+.pm-progress { height: 3px; background: var(--pm-border); border-radius: 0 0 7px 7px; overflow: hidden; margin-top: 6px; }
+.pm-progress-fill { height: 100%; background: var(--pm-green); }
+
+/* nodes (§7.3) */
+.pm-node { color: var(--pm-fg); font-size: 12px; box-sizing: border-box; }
+.pm-selected { outline: 2px solid var(--pm-focus); outline-offset: 1px; }
+.pm-highlight { animation: pm-pulse 0.7s ease-in-out 3; }
+@keyframes pm-pulse { 0%, 100% { box-shadow: 0 0 0 0 var(--pm-focus); } 50% { box-shadow: 0 0 0 5px var(--pm-focus); } }
+.pm-card { width: 240px; background: var(--pm-card-bg); border: 1px solid var(--pm-border); border-radius: 8px; padding: 8px 10px 0; cursor: pointer; }
+.pm-card:hover { border-color: var(--pm-focus); }
+.pm-card-header { display: flex; align-items: center; gap: 6px; font-weight: 600; font-size: 13px; }
+.pm-card-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pm-kind-icon { width: 10px; height: 10px; border-radius: 2px; border: 1.5px solid var(--pm-muted); flex: none; }
+.pm-kind-package { background: var(--pm-muted); }
+.pm-card-subtitle { color: var(--pm-muted); font-size: 11px; margin: 2px 0 6px; }
+.pm-chips { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding-bottom: 8px; }
+.pm-chip { display: flex; align-items: center; gap: 4px; min-width: 0; background: var(--vscode-badge-background); color: var(--vscode-badge-foreground); border: none; border-radius: 10px; padding: 2px 8px 2px 6px; font: inherit; font-size: 11px; cursor: pointer; }
+.pm-chip:hover { outline: 1px solid var(--pm-focus); }
+.pm-chip-wide { grid-column: 1 / -1; }
+.pm-chip-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pm-chip-more { background: none; color: var(--pm-muted); cursor: default; }
+.pm-warn { color: var(--vscode-editorWarning-foreground); }
+.pm-class { min-width: 180px; max-width: 420px; background: var(--pm-card-bg); border: 1px solid var(--pm-border); border-radius: 4px; }
+.pm-class-header { padding: 6px 8px; cursor: pointer; border-bottom: 1px solid var(--pm-border); }
+.pm-class-header:hover { background: var(--vscode-list-hoverBackground); }
+.pm-stereotype { text-align: center; color: var(--pm-muted); font-size: 11px; }
+.pm-class-title-row { display: flex; align-items: center; gap: 6px; }
+.pm-class-name { font-weight: 700; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pm-count { color: var(--pm-muted); font-size: 11px; }
+.pm-extends { color: var(--pm-muted); font-size: 11px; }
+.pm-section { padding: 3px 0; }
+.pm-section + .pm-section { border-top: 1px solid var(--pm-border); }
+.pm-section:empty { padding: 0; min-height: 6px; }
+.pm-row { display: flex; align-items: center; gap: 5px; padding: 1px 8px; white-space: nowrap; cursor: pointer; font-family: var(--vscode-editor-font-family, monospace); font-size: 11.5px; }
+.pm-row:hover { background: var(--vscode-list-hoverBackground); }
+.pm-row.pm-selected { outline-offset: -1px; background: var(--vscode-list-inactiveSelectionBackground); }
+.pm-row-text { overflow: hidden; text-overflow: ellipsis; }
+.pm-static .pm-row-text { text-decoration: underline; }
+.pm-abstract .pm-row-text { font-style: italic; }
+.pm-inferred { opacity: 0.85; }
+.pm-vis { color: var(--pm-muted); width: 8px; text-align: center; }
+.pm-more { display: block; width: 100%; background: none; border: none; border-top: 1px solid var(--pm-border); color: var(--vscode-textLink-foreground); cursor: pointer; padding: 3px; font: inherit; font-size: 11px; }
+.pm-note-mark { font-size: 10px; }
+.pm-external { min-width: 120px; background: transparent; border: 1px dashed var(--pm-border); border-radius: 4px; padding: 6px 10px; color: var(--pm-muted); }
+.pm-external.pm-clickable { cursor: pointer; }
+.pm-external.pm-clickable:hover { border-color: var(--pm-focus); color: var(--pm-fg); }
+.pm-external-name { display: flex; align-items: center; gap: 5px; font-weight: 600; }
+.pm-external-module { font-size: 10.5px; }
+.pm-missing { min-width: 120px; border: 1px dashed color-mix(in srgb, var(--vscode-errorForeground) 50%, transparent); border-radius: 4px; padding: 6px 10px; cursor: pointer; }
+.pm-missing-name { text-decoration: line-through; font-weight: 600; }
+.pm-missing-note { color: var(--vscode-errorForeground); font-size: 11px; }
+
+/* edges (§7.4) */
+.pm-edge-color { stroke: color-mix(in srgb, var(--pm-fg) 70%, transparent); fill: none; }
+.pm-edge-color-hi { stroke: var(--pm-focus); fill: none; }
+.pm-marker-hollow { fill: var(--vscode-editor-background); stroke-width: 1.2; }
+.pm-marker-open { stroke-width: 1.2; }
+.react-flow__edge-path.pm-edge { stroke: color-mix(in srgb, var(--pm-fg) 70%, transparent); fill: none; }
+.react-flow__edge-path.pm-edge-hi { stroke: var(--pm-focus); }
+.pm-edge-label { fill: var(--pm-muted); font-size: 10.5px; }
+.pm-edge-git-added { stroke: var(--vscode-gitDecoration-addedResourceForeground) !important; }
+.pm-edge-git-removed { stroke: var(--vscode-gitDecoration-deletedResourceForeground) !important; }
+
+/* legend + slider */
+.pm-legend { position: absolute; right: 12px; bottom: 166px; z-index: 5; background: var(--vscode-editorWidget-background); border: 1px solid var(--pm-border); border-radius: 4px; font-size: 11.5px; }
+.pm-legend-toggle { background: none; border: none; color: inherit; cursor: pointer; padding: 3px 8px; font: inherit; }
+.pm-legend-body { padding: 4px 10px 8px; display: flex; flex-direction: column; gap: 4px; }
+.pm-legend-row { display: flex; align-items: center; gap: 6px; }
+.pm-legend-sep { border-top: 1px solid var(--pm-border); margin: 2px 0; }
+.pm-slider-wrap { position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%); z-index: 5; }
+.pm-slider { display: flex; align-items: center; gap: 6px; background: var(--vscode-editorWidget-background); border: 1px solid var(--pm-border); border-radius: 6px; padding: 4px 8px; }
+.pm-slider-body { position: relative; width: 300px; height: 34px; }
+.pm-slider-track { position: absolute; left: 0; right: 0; top: 8px; height: 10px; cursor: pointer; }
+.pm-slider-track::before { content: ''; position: absolute; left: 0; right: 0; top: 4px; height: 2px; background: var(--pm-border); }
+.pm-slider-mark { position: absolute; top: 0; width: 2px; height: 10px; background: var(--pm-muted); }
+.pm-slider-thumb { position: absolute; top: -1px; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; background: var(--vscode-button-background); border: 1px solid var(--vscode-button-foreground); }
+.pm-slider-labels { position: absolute; left: 0; right: 0; top: 20px; }
+.pm-slider-label { position: absolute; transform: translateX(-50%); background: none; border: none; color: var(--pm-muted); font: inherit; font-size: 10.5px; cursor: pointer; padding: 0 2px; }
+.pm-slider-label.pm-current { color: var(--vscode-foreground); font-weight: 600; }
+.pm-slider-label:disabled { opacity: 0.4; cursor: default; }
+
+/* inspector (FR-B2) */
+.pm-inspector { position: relative; flex: none; border-left: 1px solid var(--pm-border); display: flex; flex-direction: column; min-height: 0; background: var(--vscode-sideBar-background, var(--vscode-editor-background)); }
+.pm-resizer { position: absolute; left: -3px; top: 0; bottom: 0; width: 6px; cursor: col-resize; z-index: 3; }
+.pm-inspector-head { display: flex; align-items: center; justify-content: space-between; padding: 4px 8px 4px 12px; border-bottom: 1px solid var(--pm-border); font-weight: 600; text-transform: uppercase; font-size: 11px; color: var(--pm-muted); }
+.pm-inspector-body { overflow-y: auto; padding: 8px 12px 16px; flex: 1; }
+.pm-inspector-collapsed { flex: none; width: 24px; border: none; border-left: 1px solid var(--pm-border); background: var(--vscode-sideBar-background, var(--vscode-editor-background)); color: var(--vscode-foreground); cursor: pointer; }
+.pm-insp-block { padding: 6px 0; }
+.pm-insp-block + .pm-insp-block { border-top: 1px solid var(--pm-border); }
+.pm-insp-title { margin: 0 0 4px; font-size: 11px; text-transform: uppercase; color: var(--pm-muted); font-weight: 600; }
+.pm-insp-header { display: flex; align-items: center; gap: 6px; }
+.pm-insp-name { font-size: 1.25em; font-weight: 700; word-break: break-all; }
+.pm-insp-sub { color: var(--pm-muted); }
+.pm-insp-status { display: flex; align-items: center; gap: 6px; }
+.pm-insp-desc { white-space: pre-wrap; word-break: break-word; font-family: var(--vscode-font-family); margin: 0; }
+.pm-insp-source { color: var(--pm-muted); font-size: 11px; margin-top: 2px; }
+.pm-props { display: grid; grid-template-columns: auto 1fr; gap: 3px 10px; margin: 0; }
+.pm-props dt { color: var(--pm-muted); }
+.pm-props dd { margin: 0; word-break: break-word; }
+.pm-badge { display: inline-block; background: var(--vscode-badge-background); color: var(--vscode-badge-foreground); border-radius: 8px; padding: 0 6px; margin-right: 4px; font-size: 11px; }
+.pm-deco { display: block; }
+.pm-params { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 11.5px; }
+.pm-params th { text-align: left; color: var(--pm-muted); font-weight: 600; border-bottom: 1px solid var(--pm-border); padding: 2px 4px; }
+.pm-params td { padding: 2px 4px; border-bottom: 1px solid var(--pm-border); }
+.pm-insp-members { list-style: none; margin: 0; padding: 0; }
+.pm-member-link { display: flex; align-items: center; gap: 6px; width: 100%; color: var(--vscode-foreground); padding: 2px 0; font-family: var(--vscode-editor-font-family, monospace); font-size: 11.5px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.pm-insp-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+/* context menu (§7.5) */
+.pm-menu { position: fixed; z-index: 100; min-width: 180px; margin: 0; padding: 4px 0; list-style: none; background: var(--vscode-menu-background); color: var(--vscode-menu-foreground); border: 1px solid var(--vscode-menu-border, var(--pm-border)); box-shadow: 0 2px 8px var(--vscode-widget-shadow); border-radius: 4px; }
+.pm-menu-item { display: block; width: 100%; text-align: left; background: none; border: none; color: inherit; padding: 4px 16px; font: inherit; cursor: pointer; }
+.pm-menu-item:hover:not(:disabled), .pm-menu-item:focus { background: var(--vscode-menu-selectionBackground); color: var(--vscode-menu-selectionForeground); outline: none; }
+.pm-menu-item:disabled { opacity: 0.5; cursor: default; }
+
+/* editing (FR-C1) */
+.pm-toolbar { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); z-index: 6; display: flex; flex-direction: column; gap: 2px; padding: 4px; background: var(--vscode-editorWidget-background); border: 1px solid var(--pm-border); border-radius: 6px; }
+.pm-tool { width: 28px; height: 28px; border: 1px solid transparent; border-radius: 4px; background: none; color: var(--vscode-foreground); cursor: pointer; font: inherit; font-weight: 600; }
+.pm-tool:hover:not(:disabled) { background: var(--vscode-toolbar-hoverBackground); }
+.pm-tool.pm-active { background: var(--vscode-inputOption-activeBackground, var(--vscode-toolbar-hoverBackground)); border-color: var(--vscode-inputOption-activeBorder, var(--pm-focus)); }
+.pm-tool:disabled { opacity: 0.4; cursor: default; }
+.pm-editing .react-flow__pane { cursor: default; }
+.pm-tool-class .react-flow__pane { cursor: copy; }
+.pm-tool-inherit .react-flow__node { cursor: crosshair; }
+.pm-handle.pm-handle-on { opacity: 1; width: 9px !important; height: 9px !important; background: var(--pm-focus) !important; border: 1px solid var(--vscode-editor-background) !important; pointer-events: all; }
+.pm-draft-added { outline: 1.5px dashed var(--pm-focus); outline-offset: 1px; }
+.pm-row.pm-draft-added { outline-offset: -1px; }
+.pm-draft-changed { outline: 1.5px dashed var(--pm-focus); outline-offset: 1px; }
+.pm-row.pm-draft-changed { outline-offset: -1px; }
+.pm-draft-deleted { opacity: 0.55; }
+.pm-draft-deleted .pm-row-text, .pm-draft-deleted .pm-class-name, .pm-draft-deleted.pm-row .pm-row-text, .pm-draft-deleted .pm-card-title { text-decoration: line-through; }
+.pm-draft-conflict { outline: 1.5px dashed var(--vscode-editorWarning-foreground); }
+span.pm-draft-conflict { outline: none; color: var(--vscode-editorWarning-foreground); }
+.pm-draft-dot { color: var(--pm-focus); font-size: 9px; }
+.react-flow__edge-path.pm-edge-draft-added { stroke: var(--pm-focus); stroke-dasharray: 5 3; }
+.react-flow__edge-path.pm-edge-draft-deleted { opacity: 0.4; }
+.pm-draft-badge { font-size: 10px; border: 1px dashed var(--pm-focus); border-radius: 3px; padding: 0 4px; }
+.pm-draftbar { display: flex; align-items: center; gap: 8px; padding: 4px 12px; border-bottom: 1px solid var(--pm-border); background: var(--vscode-editorWidget-background); flex: none; }
+.pm-draftbar-text { color: var(--vscode-foreground); text-decoration: none; }
+.pm-draftbar-text:hover { text-decoration: underline; }
+.pm-button.pm-secondary { background: var(--vscode-button-secondaryBackground); color: var(--vscode-button-secondaryForeground); }
+.pm-button:disabled { opacity: 0.5; cursor: default; }
+.pm-dialog-backdrop { position: fixed; inset: 0; z-index: 50; background: color-mix(in srgb, var(--vscode-editor-background) 40%, transparent); display: flex; align-items: flex-start; justify-content: center; padding-top: 80px; }
+.pm-dialog { width: min(460px, 92vw); background: var(--vscode-quickInput-background, var(--vscode-editorWidget-background)); color: var(--vscode-quickInput-foreground, var(--vscode-foreground)); border: 1px solid var(--vscode-widget-border, var(--pm-border)); box-shadow: 0 4px 16px var(--vscode-widget-shadow); border-radius: 6px; padding: 12px 16px; display: flex; flex-direction: column; gap: 8px; }
+.pm-dialog-title { margin: 0 0 4px; font-size: 1.05em; }
+.pm-form-row { display: grid; grid-template-columns: 110px 1fr; align-items: center; gap: 8px; }
+.pm-form-label { color: var(--pm-muted); }
+.pm-form-check { display: flex; gap: 6px; align-items: center; padding-left: 118px; }
+.pm-input { background: var(--vscode-input-background); color: var(--vscode-input-foreground); border: 1px solid var(--vscode-input-border, var(--pm-border)); border-radius: 2px; padding: 4px 6px; font: inherit; min-width: 0; }
+.pm-input:focus { outline: 1px solid var(--pm-focus); }
+.pm-mono { font-family: var(--vscode-editor-font-family, monospace); }
+.pm-form-errors { margin: 0; padding-left: 18px; color: var(--vscode-errorForeground); }
+.pm-form-warnings { margin: 0; padding-left: 18px; color: var(--vscode-editorWarning-foreground); }
+.pm-dialog-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 4px; }
+
+/* notes (FR-D2) */
+.pm-note-md { word-break: break-word; }
+.pm-note-md p { margin: 0 0 6px; }
+.pm-note-md pre, .pm-note-md code { font-family: var(--vscode-editor-font-family, monospace); background: var(--vscode-textCodeBlock-background); }
+.pm-note-md a { color: var(--vscode-textLink-foreground); }
+.pm-note-area { width: 100%; box-sizing: border-box; font-family: var(--vscode-editor-font-family, monospace); resize: vertical; }
+.pm-note-hint { font-size: 11px; margin-top: 2px; }
+
+/* compare mode (FR-B6.5) */
+.pm-compare-summary { font-weight: 600; white-space: nowrap; }
+.pm-compare-sides { flex: 1; display: grid; grid-template-columns: 1fr 1fr; min-width: 0; position: relative; }
+.pm-compare-side { position: relative; min-width: 0; border-right: 1px solid var(--pm-border); }
+.pm-compare-label { position: absolute; top: 6px; left: 10px; z-index: 5; font-weight: 600; background: var(--vscode-editorWidget-background); border: 1px solid var(--pm-border); border-radius: 4px; padding: 1px 8px; }
+.pm-compare-layout { position: absolute; left: -10000px; top: 0; width: 1200px; height: 800px; visibility: hidden; }
+.pm-compare .pm-gitbg-added { background-color: color-mix(in srgb, var(--vscode-gitDecoration-addedResourceForeground) 15%, var(--pm-card-bg)); }
+.pm-compare .pm-gitbg-modified { background-color: color-mix(in srgb, var(--vscode-gitDecoration-modifiedResourceForeground) 15%, var(--pm-card-bg)); }
+.pm-compare .pm-gitbg-removed { background-color: color-mix(in srgb, var(--vscode-gitDecoration-deletedResourceForeground) 15%, var(--pm-card-bg)); }
+.pm-compare .pm-row.pm-gitbg-added, .pm-compare .pm-row.pm-gitbg-modified, .pm-compare .pm-row.pm-gitbg-removed { background-color: inherit; }
+.pm-compare .pm-row.pm-gitbg-added { background-color: color-mix(in srgb, var(--vscode-gitDecoration-addedResourceForeground) 15%, transparent); }
+.pm-compare .pm-row.pm-gitbg-modified { background-color: color-mix(in srgb, var(--vscode-gitDecoration-modifiedResourceForeground) 15%, transparent); }
+.pm-compare .pm-row.pm-gitbg-removed { background-color: color-mix(in srgb, var(--vscode-gitDecoration-deletedResourceForeground) 15%, transparent); }
+
+/* narrow Panels: the breadcrumbs get the free space of the header, the search shrinks first */
+.pm-header .pm-breadcrumbs { flex: 1 1 auto; min-width: 60px; }
+.pm-header .pm-search { flex: 0 1 200px; min-width: 100px; }
+.pm-header .pm-search-input { width: 100%; box-sizing: border-box; }
+@media (max-width: 999px) { .pm-header .pm-title { display: none; } }

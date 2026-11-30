@@ -1,0 +1,338 @@
+{
+  "language": "python",
+  "sourceRoots": [
+    "."
+  ],
+  "elements": [
+    {
+      "id": "shapes",
+      "kind": "module",
+      "name": "shapes",
+      "location": {
+        "file": "shapes.py",
+        "range": {
+          "startLine": 0,
+          "startCol": 0,
+          "endLine": 24,
+          "endCol": 0
+        },
+        "nameRange": {
+          "startLine": 0,
+          "startCol": 0,
+          "endLine": 0,
+          "endCol": 0
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "status": "implemented",
+      "description": "Geometric shapes.",
+      "descriptionSource": "docstring",
+      "progress": {
+        "implemented": 5,
+        "total": 5
+      }
+    },
+    {
+      "id": "shapes.Point",
+      "kind": "class",
+      "name": "Point",
+      "parent": "shapes",
+      "location": {
+        "file": "shapes.py",
+        "range": {
+          "startLine": 3,
+          "startCol": 0,
+          "endLine": 23,
+          "endCol": 43
+        },
+        "nameRange": {
+          "startLine": 3,
+          "startCol": 6,
+          "endLine": 3,
+          "endCol": 11
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "status": "implemented",
+      "signatureHash": "0fa431e66bd46c69",
+      "description": "A point on a plane.",
+      "descriptionSource": "docstring",
+      "progress": {
+        "implemented": 5,
+        "total": 5
+      }
+    },
+    {
+      "id": "shapes.Point.origin",
+      "kind": "field",
+      "name": "origin",
+      "parent": "shapes.Point",
+      "location": {
+        "file": "shapes.py",
+        "range": {
+          "startLine": 6,
+          "startCol": 4,
+          "endLine": 6,
+          "endCol": 17
+        },
+        "nameRange": {
+          "startLine": 6,
+          "startCol": 4,
+          "endLine": 6,
+          "endCol": 10
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "fieldScope": "class",
+      "status": "none",
+      "defaultValue": "None",
+      "signatureHash": "7fb6c9e3ce547237"
+    },
+    {
+      "id": "shapes.Point.__init__",
+      "kind": "method",
+      "name": "__init__",
+      "parent": "shapes.Point",
+      "location": {
+        "file": "shapes.py",
+        "range": {
+          "startLine": 8,
+          "startCol": 4,
+          "endLine": 10,
+          "endCol": 18
+        },
+        "nameRange": {
+          "startLine": 8,
+          "startCol": 8,
+          "endLine": 8,
+          "endCol": 16
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "params": [
+        {
+          "name": "x",
+          "kind": "positional",
+          "type": "float"
+        },
+        {
+          "name": "y",
+          "kind": "positional",
+          "type": "float"
+        }
+      ],
+      "status": "implemented",
+      "signatureHash": "53a91b8b0385c957",
+      "bodyHash": "24df3fbbc7f4bff3",
+      "returnType": "None"
+    },
+    {
+      "id": "shapes.Point.x",
+      "kind": "field",
+      "name": "x",
+      "parent": "shapes.Point",
+      "location": {
+        "file": "shapes.py",
+        "range": {
+          "startLine": 9,
+          "startCol": 8,
+          "endLine": 9,
+          "endCol": 18
+        },
+        "nameRange": {
+          "startLine": 9,
+          "startCol": 13,
+          "endLine": 9,
+          "endCol": 14
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "fieldScope": "instance",
+      "status": "none",
+      "type": "float",
+      "typeInferred": true,
+      "signatureHash": "ea8002af89de496c"
+    },
+    {
+      "id": "shapes.Point.y",
+      "kind": "field",
+      "name": "y",
+      "parent": "shapes.Point",
+      "location": {
+        "file": "shapes.py",
+        "range": {
+          "startLine": 10,
+          "startCol": 8,
+          "endLine": 10,
+          "endCol": 18
+        },
+        "nameRange": {
+          "startLine": 10,
+          "startCol": 13,
+          "endLine": 10,
+          "endCol": 14
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "fieldScope": "instance",
+      "status": "none",
+      "type": "float",
+      "typeInferred": true,
+      "signatureHash": "cd9a178226edcd85"
+    },
+    {
+      "id": "shapes.Point.distance",
+      "kind": "method",
+      "name": "distance",
+      "parent": "shapes.Point",
+      "location": {
+        "file": "shapes.py",
+        "range": {
+          "startLine": 12,
+          "startCol": 4,
+          "endLine": 14,
+          "endCol": 73
+        },
+        "nameRange": {
+          "startLine": 12,
+          "startCol": 8,
+          "endLine": 12,
+          "endCol": 16
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "params": [
+        {
+          "name": "other",
+          "kind": "positional",
+          "type": "\"Point\""
+        }
+      ],
+      "status": "implemented",
+      "signatureHash": "6a34f4ec6a7e2455",
+      "bodyHash": "542dddd8ae791369",
+      "returnType": "float",
+      "description": "Euclidean distance.",
+      "descriptionSource": "docstring"
+    },
+    {
+      "id": "shapes.Point._cache_key",
+      "kind": "method",
+      "name": "_cache_key",
+      "parent": "shapes.Point",
+      "location": {
+        "file": "shapes.py",
+        "range": {
+          "startLine": 16,
+          "startCol": 4,
+          "endLine": 17,
+          "endCol": 31
+        },
+        "nameRange": {
+          "startLine": 16,
+          "startCol": 8,
+          "endLine": 16,
+          "endCol": 18
+        }
+      },
+      "visibility": "protected",
+      "modifiers": {},
+      "decorators": [],
+      "params": [],
+      "status": "implemented",
+      "signatureHash": "6a16ec8bd19b7b7d",
+      "bodyHash": "c833565ee7ac5f7a"
+    },
+    {
+      "id": "shapes.Point.__private",
+      "kind": "method",
+      "name": "__private",
+      "parent": "shapes.Point",
+      "location": {
+        "file": "shapes.py",
+        "range": {
+          "startLine": 19,
+          "startCol": 4,
+          "endLine": 20,
+          "endCol": 16
+        },
+        "nameRange": {
+          "startLine": 19,
+          "startCol": 8,
+          "endLine": 19,
+          "endCol": 17
+        }
+      },
+      "visibility": "private",
+      "modifiers": {},
+      "decorators": [],
+      "params": [],
+      "status": "implemented",
+      "signatureHash": "230c082296642339",
+      "bodyHash": "e0e1f9fabfc9d480"
+    },
+    {
+      "id": "shapes.Point.__repr__",
+      "kind": "method",
+      "name": "__repr__",
+      "parent": "shapes.Point",
+      "location": {
+        "file": "shapes.py",
+        "range": {
+          "startLine": 22,
+          "startCol": 4,
+          "endLine": 23,
+          "endCol": 43
+        },
+        "nameRange": {
+          "startLine": 22,
+          "startCol": 8,
+          "endLine": 22,
+          "endCol": 16
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "params": [],
+      "status": "implemented",
+      "signatureHash": "3369a10bf0f213c8",
+      "bodyHash": "b4a4bc63b9884662",
+      "returnType": "str"
+    }
+  ],
+  "children": {
+    "": [
+      "shapes"
+    ],
+    "shapes": [
+      "shapes.Point"
+    ],
+    "shapes.Point": [
+      "shapes.Point.origin",
+      "shapes.Point.__init__",
+      "shapes.Point.x",
+      "shapes.Point.y",
+      "shapes.Point.distance",
+      "shapes.Point._cache_key",
+      "shapes.Point.__private",
+      "shapes.Point.__repr__"
+    ]
+  },
+  "relations": [],
+  "diagnostics": []
+}

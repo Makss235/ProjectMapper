@@ -1,0 +1,367 @@
+{
+  "language": "python",
+  "sourceRoots": [
+    "."
+  ],
+  "elements": [
+    {
+      "id": "data",
+      "kind": "module",
+      "name": "data",
+      "location": {
+        "file": "data.py",
+        "range": {
+          "startLine": 0,
+          "startCol": 0,
+          "endLine": 25,
+          "endCol": 0
+        },
+        "nameRange": {
+          "startLine": 0,
+          "startCol": 0,
+          "endLine": 0,
+          "endCol": 0
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "status": "none",
+      "progress": {
+        "implemented": 0,
+        "total": 0
+      }
+    },
+    {
+      "id": "data.Point",
+      "kind": "class",
+      "name": "Point",
+      "parent": "data",
+      "location": {
+        "file": "data.py",
+        "range": {
+          "startLine": 6,
+          "startCol": 0,
+          "endLine": 10,
+          "endCol": 49
+        },
+        "nameRange": {
+          "startLine": 7,
+          "startCol": 6,
+          "endLine": 7,
+          "endCol": 11
+        }
+      },
+      "visibility": "public",
+      "modifiers": {
+        "dataclass": true
+      },
+      "decorators": [
+        "dataclass"
+      ],
+      "status": "none",
+      "signatureHash": "55bd3d6709d083a9",
+      "progress": {
+        "implemented": 0,
+        "total": 0
+      }
+    },
+    {
+      "id": "data.Point.x",
+      "kind": "field",
+      "name": "x",
+      "parent": "data.Point",
+      "location": {
+        "file": "data.py",
+        "range": {
+          "startLine": 8,
+          "startCol": 4,
+          "endLine": 8,
+          "endCol": 10
+        },
+        "nameRange": {
+          "startLine": 8,
+          "startCol": 4,
+          "endLine": 8,
+          "endCol": 5
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "fieldScope": "class",
+      "status": "none",
+      "type": "int",
+      "signatureHash": "630d7401ac504d29"
+    },
+    {
+      "id": "data.Point.y",
+      "kind": "field",
+      "name": "y",
+      "parent": "data.Point",
+      "location": {
+        "file": "data.py",
+        "range": {
+          "startLine": 9,
+          "startCol": 4,
+          "endLine": 9,
+          "endCol": 14
+        },
+        "nameRange": {
+          "startLine": 9,
+          "startCol": 4,
+          "endLine": 9,
+          "endCol": 5
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "fieldScope": "class",
+      "status": "none",
+      "type": "int",
+      "defaultValue": "0",
+      "signatureHash": "889acb631e8cde76"
+    },
+    {
+      "id": "data.Point.tags",
+      "kind": "field",
+      "name": "tags",
+      "parent": "data.Point",
+      "location": {
+        "file": "data.py",
+        "range": {
+          "startLine": 10,
+          "startCol": 4,
+          "endLine": 10,
+          "endCol": 49
+        },
+        "nameRange": {
+          "startLine": 10,
+          "startCol": 4,
+          "endLine": 10,
+          "endCol": 8
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "fieldScope": "class",
+      "status": "none",
+      "type": "list[str]",
+      "defaultValue": "field(default_factory=list)",
+      "signatureHash": "b86e6ee77d05289c"
+    },
+    {
+      "id": "data.Frozen",
+      "kind": "class",
+      "name": "Frozen",
+      "parent": "data",
+      "location": {
+        "file": "data.py",
+        "range": {
+          "startLine": 13,
+          "startCol": 0,
+          "endLine": 15,
+          "endCol": 16
+        },
+        "nameRange": {
+          "startLine": 14,
+          "startCol": 6,
+          "endLine": 14,
+          "endCol": 12
+        }
+      },
+      "visibility": "public",
+      "modifiers": {
+        "dataclass": true
+      },
+      "decorators": [
+        "dataclasses.dataclass(frozen=True)"
+      ],
+      "status": "none",
+      "signatureHash": "9214077597cac1e1",
+      "progress": {
+        "implemented": 0,
+        "total": 0
+      }
+    },
+    {
+      "id": "data.Frozen.value",
+      "kind": "field",
+      "name": "value",
+      "parent": "data.Frozen",
+      "location": {
+        "file": "data.py",
+        "range": {
+          "startLine": 15,
+          "startCol": 4,
+          "endLine": 15,
+          "endCol": 16
+        },
+        "nameRange": {
+          "startLine": 15,
+          "startCol": 4,
+          "endLine": 15,
+          "endCol": 9
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "fieldScope": "class",
+      "status": "none",
+      "type": "float",
+      "signatureHash": "2071ed5e509255bc"
+    },
+    {
+      "id": "data.Legacy",
+      "kind": "class",
+      "name": "Legacy",
+      "parent": "data",
+      "location": {
+        "file": "data.py",
+        "range": {
+          "startLine": 18,
+          "startCol": 0,
+          "endLine": 20,
+          "endCol": 19
+        },
+        "nameRange": {
+          "startLine": 19,
+          "startCol": 6,
+          "endLine": 19,
+          "endCol": 12
+        }
+      },
+      "visibility": "public",
+      "modifiers": {
+        "dataclass": true
+      },
+      "decorators": [
+        "attr.s(auto_attribs=True)"
+      ],
+      "status": "none",
+      "signatureHash": "eb6b6da0377beeab",
+      "progress": {
+        "implemented": 0,
+        "total": 0
+      }
+    },
+    {
+      "id": "data.Legacy.name",
+      "kind": "field",
+      "name": "name",
+      "parent": "data.Legacy",
+      "location": {
+        "file": "data.py",
+        "range": {
+          "startLine": 20,
+          "startCol": 4,
+          "endLine": 20,
+          "endCol": 19
+        },
+        "nameRange": {
+          "startLine": 20,
+          "startCol": 4,
+          "endLine": 20,
+          "endCol": 8
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "fieldScope": "class",
+      "status": "none",
+      "type": "str",
+      "defaultValue": "\"n\"",
+      "signatureHash": "39716b7424bae052"
+    },
+    {
+      "id": "data.Plain",
+      "kind": "class",
+      "name": "Plain",
+      "parent": "data",
+      "location": {
+        "file": "data.py",
+        "range": {
+          "startLine": 23,
+          "startCol": 0,
+          "endLine": 24,
+          "endCol": 14
+        },
+        "nameRange": {
+          "startLine": 23,
+          "startCol": 6,
+          "endLine": 23,
+          "endCol": 11
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "status": "none",
+      "signatureHash": "b652ff9858639f32",
+      "progress": {
+        "implemented": 0,
+        "total": 0
+      }
+    },
+    {
+      "id": "data.Plain.x",
+      "kind": "field",
+      "name": "x",
+      "parent": "data.Plain",
+      "location": {
+        "file": "data.py",
+        "range": {
+          "startLine": 24,
+          "startCol": 4,
+          "endLine": 24,
+          "endCol": 14
+        },
+        "nameRange": {
+          "startLine": 24,
+          "startCol": 4,
+          "endLine": 24,
+          "endCol": 5
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "fieldScope": "class",
+      "status": "none",
+      "type": "int",
+      "defaultValue": "1",
+      "signatureHash": "7bdfe36c12861b00"
+    }
+  ],
+  "children": {
+    "": [
+      "data"
+    ],
+    "data": [
+      "data.Point",
+      "data.Frozen",
+      "data.Legacy",
+      "data.Plain"
+    ],
+    "data.Frozen": [
+      "data.Frozen.value"
+    ],
+    "data.Legacy": [
+      "data.Legacy.name"
+    ],
+    "data.Plain": [
+      "data.Plain.x"
+    ],
+    "data.Point": [
+      "data.Point.x",
+      "data.Point.y",
+      "data.Point.tags"
+    ]
+  },
+  "relations": [],
+  "diagnostics": []
+}

@@ -1,0 +1,19 @@
+{
+  "ops": [
+    {
+      "op": "addMethod",
+      "id": "op-retry_later",
+      "owner": "m.Session",
+      "name": "retry_later",
+      "params": [
+        {
+          "name": "delay",
+          "kind": "positional",
+          "type": "float"
+        }
+      ],
+      "returns": "None",
+      "kind": "instance"
+    }
+  ]
+}

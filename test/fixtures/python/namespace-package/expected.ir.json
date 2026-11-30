@@ -1,0 +1,280 @@
+{
+  "language": "python",
+  "sourceRoots": [
+    "."
+  ],
+  "elements": [
+    {
+      "id": "ns",
+      "kind": "package",
+      "name": "ns",
+      "location": {
+        "file": "ns",
+        "range": {
+          "startLine": 0,
+          "startCol": 0,
+          "endLine": 0,
+          "endCol": 0
+        },
+        "nameRange": {
+          "startLine": 0,
+          "startCol": 0,
+          "endLine": 0,
+          "endCol": 0
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "status": "none",
+      "progress": {
+        "implemented": 0,
+        "total": 0
+      }
+    },
+    {
+      "id": "ns.core",
+      "kind": "package",
+      "name": "core",
+      "parent": "ns",
+      "location": {
+        "file": "ns/core/__init__.py",
+        "range": {
+          "startLine": 0,
+          "startCol": 0,
+          "endLine": 2,
+          "endCol": 0
+        },
+        "nameRange": {
+          "startLine": 0,
+          "startCol": 0,
+          "endLine": 0,
+          "endCol": 0
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "status": "none",
+      "progress": {
+        "implemented": 0,
+        "total": 0
+      }
+    },
+    {
+      "id": "ns.core.Core",
+      "kind": "class",
+      "name": "Core",
+      "parent": "ns.core",
+      "location": {
+        "file": "ns/core/__init__.py",
+        "range": {
+          "startLine": 0,
+          "startCol": 0,
+          "endLine": 1,
+          "endCol": 8
+        },
+        "nameRange": {
+          "startLine": 0,
+          "startCol": 6,
+          "endLine": 0,
+          "endCol": 10
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "status": "none",
+      "signatureHash": "1c5e8bffbcc0b0c7",
+      "progress": {
+        "implemented": 0,
+        "total": 0
+      }
+    },
+    {
+      "id": "ns.plugins",
+      "kind": "package",
+      "name": "plugins",
+      "location": {
+        "file": "ns/plugins",
+        "range": {
+          "startLine": 0,
+          "startCol": 0,
+          "endLine": 0,
+          "endCol": 0
+        },
+        "nameRange": {
+          "startLine": 0,
+          "startCol": 0,
+          "endLine": 0,
+          "endCol": 0
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "status": "none",
+      "parent": "ns",
+      "progress": {
+        "implemented": 0,
+        "total": 0
+      }
+    },
+    {
+      "id": "ns.plugins.alpha",
+      "kind": "module",
+      "name": "alpha",
+      "parent": "ns.plugins",
+      "location": {
+        "file": "ns/plugins/alpha.py",
+        "range": {
+          "startLine": 0,
+          "startCol": 0,
+          "endLine": 2,
+          "endCol": 0
+        },
+        "nameRange": {
+          "startLine": 0,
+          "startCol": 0,
+          "endLine": 0,
+          "endCol": 0
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "status": "none",
+      "progress": {
+        "implemented": 0,
+        "total": 0
+      }
+    },
+    {
+      "id": "ns.plugins.alpha.Alpha",
+      "kind": "class",
+      "name": "Alpha",
+      "parent": "ns.plugins.alpha",
+      "location": {
+        "file": "ns/plugins/alpha.py",
+        "range": {
+          "startLine": 0,
+          "startCol": 0,
+          "endLine": 1,
+          "endCol": 8
+        },
+        "nameRange": {
+          "startLine": 0,
+          "startCol": 6,
+          "endLine": 0,
+          "endCol": 11
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "status": "none",
+      "signatureHash": "ede3696c23fb0bed",
+      "progress": {
+        "implemented": 0,
+        "total": 0
+      }
+    },
+    {
+      "id": "ns.plugins.beta",
+      "kind": "module",
+      "name": "beta",
+      "parent": "ns.plugins",
+      "location": {
+        "file": "ns/plugins/beta.py",
+        "range": {
+          "startLine": 0,
+          "startCol": 0,
+          "endLine": 5,
+          "endCol": 0
+        },
+        "nameRange": {
+          "startLine": 0,
+          "startCol": 0,
+          "endLine": 0,
+          "endCol": 0
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "status": "none",
+      "progress": {
+        "implemented": 0,
+        "total": 0
+      }
+    },
+    {
+      "id": "ns.plugins.beta.Beta",
+      "kind": "class",
+      "name": "Beta",
+      "parent": "ns.plugins.beta",
+      "location": {
+        "file": "ns/plugins/beta.py",
+        "range": {
+          "startLine": 3,
+          "startCol": 0,
+          "endLine": 4,
+          "endCol": 8
+        },
+        "nameRange": {
+          "startLine": 3,
+          "startCol": 6,
+          "endLine": 3,
+          "endCol": 10
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "status": "none",
+      "signatureHash": "4e3c1470a01c7d18",
+      "progress": {
+        "implemented": 0,
+        "total": 0
+      }
+    }
+  ],
+  "children": {
+    "": [
+      "ns"
+    ],
+    "ns": [
+      "ns.core",
+      "ns.plugins"
+    ],
+    "ns.core": [
+      "ns.core.Core"
+    ],
+    "ns.plugins": [
+      "ns.plugins.alpha",
+      "ns.plugins.beta"
+    ],
+    "ns.plugins.alpha": [
+      "ns.plugins.alpha.Alpha"
+    ],
+    "ns.plugins.beta": [
+      "ns.plugins.beta.Beta"
+    ]
+  },
+  "relations": [
+    {
+      "id": "import:ns.plugins.beta->ns.plugins.alpha",
+      "kind": "import",
+      "from": "ns.plugins.beta",
+      "to": "ns.plugins.alpha",
+      "count": 1
+    },
+    {
+      "id": "inheritance:ns.plugins.beta.Beta->ns.plugins.alpha.Alpha",
+      "kind": "inheritance",
+      "from": "ns.plugins.beta.Beta",
+      "to": "ns.plugins.alpha.Alpha"
+    }
+  ],
+  "diagnostics": []
+}

@@ -1,0 +1,24 @@
+{
+  "ops": [
+    {
+      "op": "addMethod",
+      "id": "op-b",
+      "owner": "m.A",
+      "name": "b",
+      "params": [
+        {
+          "name": "r",
+          "kind": "positional",
+          "type": "Response"
+        },
+        {
+          "name": "b",
+          "kind": "positional",
+          "type": "Base"
+        }
+      ],
+      "returns": "Optional[Response]",
+      "kind": "instance"
+    }
+  ]
+}

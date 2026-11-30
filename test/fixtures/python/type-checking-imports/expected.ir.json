@@ -1,0 +1,254 @@
+{
+  "language": "python",
+  "sourceRoots": [
+    "."
+  ],
+  "elements": [
+    {
+      "id": "svc",
+      "kind": "package",
+      "name": "svc",
+      "location": {
+        "file": "svc/__init__.py",
+        "range": {
+          "startLine": 0,
+          "startCol": 0,
+          "endLine": 0,
+          "endCol": 0
+        },
+        "nameRange": {
+          "startLine": 0,
+          "startCol": 0,
+          "endLine": 0,
+          "endCol": 0
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "status": "stub",
+      "progress": {
+        "implemented": 0,
+        "total": 1
+      }
+    },
+    {
+      "id": "svc.repo",
+      "kind": "module",
+      "name": "repo",
+      "parent": "svc",
+      "location": {
+        "file": "svc/repo.py",
+        "range": {
+          "startLine": 0,
+          "startCol": 0,
+          "endLine": 2,
+          "endCol": 0
+        },
+        "nameRange": {
+          "startLine": 0,
+          "startCol": 0,
+          "endLine": 0,
+          "endCol": 0
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "status": "none",
+      "progress": {
+        "implemented": 0,
+        "total": 0
+      }
+    },
+    {
+      "id": "svc.repo.Repo",
+      "kind": "class",
+      "name": "Repo",
+      "parent": "svc.repo",
+      "location": {
+        "file": "svc/repo.py",
+        "range": {
+          "startLine": 0,
+          "startCol": 0,
+          "endLine": 1,
+          "endCol": 8
+        },
+        "nameRange": {
+          "startLine": 0,
+          "startCol": 6,
+          "endLine": 0,
+          "endCol": 10
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "status": "none",
+      "signatureHash": "47f32686b6079205",
+      "progress": {
+        "implemented": 0,
+        "total": 0
+      }
+    },
+    {
+      "id": "svc.service",
+      "kind": "module",
+      "name": "service",
+      "parent": "svc",
+      "location": {
+        "file": "svc/service.py",
+        "range": {
+          "startLine": 0,
+          "startCol": 0,
+          "endLine": 13,
+          "endCol": 0
+        },
+        "nameRange": {
+          "startLine": 0,
+          "startCol": 0,
+          "endLine": 0,
+          "endCol": 0
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "status": "stub",
+      "progress": {
+        "implemented": 0,
+        "total": 1
+      }
+    },
+    {
+      "id": "svc.service.Service",
+      "kind": "class",
+      "name": "Service",
+      "parent": "svc.service",
+      "location": {
+        "file": "svc/service.py",
+        "range": {
+          "startLine": 8,
+          "startCol": 0,
+          "endLine": 12,
+          "endCol": 12
+        },
+        "nameRange": {
+          "startLine": 8,
+          "startCol": 6,
+          "endLine": 8,
+          "endCol": 13
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "status": "stub",
+      "signatureHash": "32a4d58be5cdfacd",
+      "progress": {
+        "implemented": 0,
+        "total": 1
+      }
+    },
+    {
+      "id": "svc.service.Service.repo",
+      "kind": "field",
+      "name": "repo",
+      "parent": "svc.service.Service",
+      "location": {
+        "file": "svc/service.py",
+        "range": {
+          "startLine": 9,
+          "startCol": 4,
+          "endLine": 9,
+          "endCol": 14
+        },
+        "nameRange": {
+          "startLine": 9,
+          "startCol": 4,
+          "endLine": 9,
+          "endCol": 8
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "fieldScope": "class",
+      "status": "none",
+      "type": "Repo",
+      "signatureHash": "0a6d6439a0dffbac"
+    },
+    {
+      "id": "svc.service.Service.use",
+      "kind": "method",
+      "name": "use",
+      "parent": "svc.service.Service",
+      "location": {
+        "file": "svc/service.py",
+        "range": {
+          "startLine": 11,
+          "startCol": 4,
+          "endLine": 12,
+          "endCol": 12
+        },
+        "nameRange": {
+          "startLine": 11,
+          "startCol": 8,
+          "endLine": 11,
+          "endCol": 11
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "params": [
+        {
+          "name": "other",
+          "kind": "positional",
+          "type": "\"Repo\""
+        }
+      ],
+      "status": "stub",
+      "signatureHash": "077b7874a8161d37",
+      "bodyHash": "9d4e1e23bd5b7270",
+      "returnType": "None"
+    }
+  ],
+  "children": {
+    "": [
+      "svc"
+    ],
+    "svc": [
+      "svc.repo",
+      "svc.service"
+    ],
+    "svc.repo": [
+      "svc.repo.Repo"
+    ],
+    "svc.service": [
+      "svc.service.Service"
+    ],
+    "svc.service.Service": [
+      "svc.service.Service.repo",
+      "svc.service.Service.use"
+    ]
+  },
+  "relations": [
+    {
+      "id": "association:svc.service.Service->svc.repo.Repo#repo",
+      "kind": "association",
+      "from": "svc.service.Service",
+      "to": "svc.repo.Repo",
+      "multiplicity": "1",
+      "via": "repo"
+    },
+    {
+      "id": "import:svc.service->svc.repo",
+      "kind": "import",
+      "from": "svc.service",
+      "to": "svc.repo",
+      "count": 1
+    }
+  ],
+  "diagnostics": []
+}

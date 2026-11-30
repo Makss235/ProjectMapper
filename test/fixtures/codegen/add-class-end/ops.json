@@ -1,0 +1,12 @@
+{
+  "ops": [
+    {
+      "op": "addClass",
+      "id": "op-c",
+      "module": "m",
+      "name": "RetryPolicy",
+      "bases": [],
+      "description": "Retry rules."
+    }
+  ]
+}

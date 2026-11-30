@@ -1,0 +1,710 @@
+{
+  "breadcrumbs": [
+    {
+      "label": "requests",
+      "scope": {
+        "fqn": "requests",
+        "kind": "package"
+      }
+    }
+  ],
+  "diagramType": "uml-class",
+  "edges": [
+    {
+      "id": "import:requests.sessions->requests.adapters",
+      "kind": "import",
+      "source": "requests.sessions",
+      "target": "requests.adapters",
+      "weight": 1
+    },
+    {
+      "id": "import:requests.sessions->requests.auth",
+      "kind": "import",
+      "source": "requests.sessions",
+      "target": "requests.auth",
+      "weight": 1
+    },
+    {
+      "id": "import:requests.sessions->requests.compat",
+      "kind": "import",
+      "source": "requests.sessions",
+      "target": "requests.compat",
+      "weight": 5
+    },
+    {
+      "id": "import:requests.sessions->requests.cookies",
+      "kind": "import",
+      "source": "requests.sessions",
+      "target": "requests.cookies",
+      "weight": 4
+    },
+    {
+      "id": "import:requests.sessions->requests.exceptions",
+      "kind": "import",
+      "source": "requests.sessions",
+      "target": "requests.exceptions",
+      "weight": 4
+    },
+    {
+      "id": "import:requests.sessions->requests.hooks",
+      "kind": "import",
+      "source": "requests.sessions",
+      "target": "requests.hooks",
+      "weight": 2
+    },
+    {
+      "id": "import:requests.sessions->requests.models",
+      "kind": "import",
+      "source": "requests.sessions",
+      "target": "requests.models",
+      "weight": 3
+    },
+    {
+      "id": "import:requests.sessions->requests.status_codes",
+      "kind": "import",
+      "source": "requests.sessions",
+      "target": "requests.status_codes",
+      "weight": 1
+    },
+    {
+      "id": "import:requests.sessions->requests.structures",
+      "kind": "import",
+      "source": "requests.sessions",
+      "target": "requests.structures",
+      "weight": 1
+    },
+    {
+      "id": "import:requests.sessions->requests.utils",
+      "kind": "import",
+      "source": "requests.sessions",
+      "target": "requests.utils",
+      "weight": 10
+    },
+    {
+      "id": "import:requests.sessions->requests._internal_utils",
+      "kind": "import",
+      "source": "requests.sessions",
+      "target": "requests._internal_utils",
+      "weight": 1
+    },
+    {
+      "id": "import:requests.adapters->requests.auth",
+      "kind": "import",
+      "source": "requests.adapters",
+      "target": "requests.auth",
+      "weight": 1
+    },
+    {
+      "id": "import:requests.adapters->requests.compat",
+      "kind": "import",
+      "source": "requests.adapters",
+      "target": "requests.compat",
+      "weight": 2
+    },
+    {
+      "id": "import:requests.adapters->requests.cookies",
+      "kind": "import",
+      "source": "requests.adapters",
+      "target": "requests.cookies",
+      "weight": 1
+    },
+    {
+      "id": "import:requests.adapters->requests.exceptions",
+      "kind": "import",
+      "source": "requests.adapters",
+      "target": "requests.exceptions",
+      "weight": 11
+    },
+    {
+      "id": "import:requests.adapters->requests.models",
+      "kind": "import",
+      "source": "requests.adapters",
+      "target": "requests.models",
+      "weight": 1
+    },
+    {
+      "id": "import:requests.adapters->requests.structures",
+      "kind": "import",
+      "source": "requests.adapters",
+      "target": "requests.structures",
+      "weight": 1
+    },
+    {
+      "id": "import:requests.adapters->requests.utils",
+      "kind": "import",
+      "source": "requests.adapters",
+      "target": "requests.utils",
+      "weight": 9
+    },
+    {
+      "id": "import:requests.models->requests.auth",
+      "kind": "import",
+      "source": "requests.models",
+      "target": "requests.auth",
+      "weight": 1
+    },
+    {
+      "id": "import:requests.models->requests.compat",
+      "kind": "import",
+      "source": "requests.models",
+      "target": "requests.compat",
+      "weight": 10
+    },
+    {
+      "id": "import:requests.models->requests.cookies",
+      "kind": "import",
+      "source": "requests.models",
+      "target": "requests.cookies",
+      "weight": 3
+    },
+    {
+      "id": "import:requests.models->requests.exceptions",
+      "kind": "import",
+      "source": "requests.models",
+      "target": "requests.exceptions",
+      "weight": 11
+    },
+    {
+      "id": "import:requests.models->requests.hooks",
+      "kind": "import",
+      "source": "requests.models",
+      "target": "requests.hooks",
+      "weight": 1
+    },
+    {
+      "id": "import:requests.models->requests.status_codes",
+      "kind": "import",
+      "source": "requests.models",
+      "target": "requests.status_codes",
+      "weight": 1
+    },
+    {
+      "id": "import:requests.models->requests.structures",
+      "kind": "import",
+      "source": "requests.models",
+      "target": "requests.structures",
+      "weight": 1
+    },
+    {
+      "id": "import:requests.models->requests.utils",
+      "kind": "import",
+      "source": "requests.models",
+      "target": "requests.utils",
+      "weight": 13
+    },
+    {
+      "id": "import:requests.models->requests._internal_utils",
+      "kind": "import",
+      "source": "requests.models",
+      "target": "requests._internal_utils",
+      "weight": 2
+    },
+    {
+      "id": "import:requests.api->requests.sessions",
+      "kind": "import",
+      "source": "requests.api",
+      "target": "requests.sessions",
+      "weight": 1
+    },
+    {
+      "id": "import:requests.auth->requests.compat",
+      "kind": "import",
+      "source": "requests.auth",
+      "target": "requests.compat",
+      "weight": 3
+    },
+    {
+      "id": "import:requests.auth->requests.cookies",
+      "kind": "import",
+      "source": "requests.auth",
+      "target": "requests.cookies",
+      "weight": 1
+    },
+    {
+      "id": "import:requests.auth->requests.utils",
+      "kind": "import",
+      "source": "requests.auth",
+      "target": "requests.utils",
+      "weight": 1
+    },
+    {
+      "id": "import:requests.auth->requests._internal_utils",
+      "kind": "import",
+      "source": "requests.auth",
+      "target": "requests._internal_utils",
+      "weight": 1
+    },
+    {
+      "id": "import:requests.cookies->requests.compat",
+      "kind": "import",
+      "source": "requests.cookies",
+      "target": "requests.compat",
+      "weight": 6
+    },
+    {
+      "id": "import:requests.cookies->requests._internal_utils",
+      "kind": "import",
+      "source": "requests.cookies",
+      "target": "requests._internal_utils",
+      "weight": 1
+    },
+    {
+      "id": "import:requests.utils->requests.compat",
+      "kind": "import",
+      "source": "requests.utils",
+      "target": "requests.compat",
+      "weight": 15
+    },
+    {
+      "id": "import:requests.utils->requests.cookies",
+      "kind": "import",
+      "source": "requests.utils",
+      "target": "requests.cookies",
+      "weight": 2
+    },
+    {
+      "id": "import:requests.utils->requests.exceptions",
+      "kind": "import",
+      "source": "requests.utils",
+      "target": "requests.exceptions",
+      "weight": 3
+    },
+    {
+      "id": "import:requests.utils->requests.structures",
+      "kind": "import",
+      "source": "requests.utils",
+      "target": "requests.structures",
+      "weight": 1
+    },
+    {
+      "id": "import:requests.utils->requests.__version__",
+      "kind": "import",
+      "source": "requests.utils",
+      "target": "requests.__version__",
+      "weight": 1
+    },
+    {
+      "id": "import:requests.utils->requests.certs",
+      "kind": "import",
+      "source": "requests.utils",
+      "target": "requests.certs",
+      "weight": 1
+    },
+    {
+      "id": "import:requests.utils->requests._internal_utils",
+      "kind": "import",
+      "source": "requests.utils",
+      "target": "requests._internal_utils",
+      "weight": 3
+    },
+    {
+      "id": "import:requests.exceptions->requests.compat",
+      "kind": "import",
+      "source": "requests.exceptions",
+      "target": "requests.compat",
+      "weight": 1
+    },
+    {
+      "id": "import:requests.help->requests.__version__",
+      "kind": "import",
+      "source": "requests.help",
+      "target": "requests.__version__",
+      "weight": 1
+    },
+    {
+      "id": "import:requests.status_codes->requests.structures",
+      "kind": "import",
+      "source": "requests.status_codes",
+      "target": "requests.structures",
+      "weight": 1
+    },
+    {
+      "id": "import:requests._internal_utils->requests.compat",
+      "kind": "import",
+      "source": "requests._internal_utils",
+      "target": "requests.compat",
+      "weight": 3
+    }
+  ],
+  "editable": false,
+  "irVersion": 1,
+  "level": "package",
+  "nodes": [
+    {
+      "chips": [],
+      "fqn": "requests.__version__",
+      "id": "requests.__version__",
+      "kind": "module",
+      "label": "__version__.py",
+      "navigable": true,
+      "status": "none",
+      "subtitle": "0 classes"
+    },
+    {
+      "chips": [],
+      "fqn": "requests._internal_utils",
+      "id": "requests._internal_utils",
+      "kind": "module",
+      "label": "_internal_utils.py",
+      "navigable": true,
+      "progress": {
+        "implemented": 3,
+        "total": 3
+      },
+      "status": "implemented",
+      "subtitle": "0 classes"
+    },
+    {
+      "chips": [
+        {
+          "id": "requests.adapters.BaseAdapter",
+          "label": "BaseAdapter",
+          "status": "implemented"
+        },
+        {
+          "id": "requests.adapters.HTTPAdapter",
+          "label": "HTTPAdapter",
+          "status": "implemented"
+        }
+      ],
+      "fqn": "requests.adapters",
+      "id": "requests.adapters",
+      "kind": "module",
+      "label": "adapters.py",
+      "navigable": true,
+      "progress": {
+        "implemented": 12,
+        "total": 12
+      },
+      "status": "implemented",
+      "subtitle": "2 classes"
+    },
+    {
+      "chips": [],
+      "fqn": "requests.api",
+      "id": "requests.api",
+      "kind": "module",
+      "label": "api.py",
+      "navigable": true,
+      "progress": {
+        "implemented": 8,
+        "total": 8
+      },
+      "status": "implemented",
+      "subtitle": "0 classes"
+    },
+    {
+      "chips": [
+        {
+          "id": "requests.auth.AuthBase",
+          "label": "AuthBase",
+          "status": "implemented"
+        },
+        {
+          "id": "requests.auth.HTTPBasicAuth",
+          "label": "HTTPBasicAuth",
+          "status": "implemented"
+        },
+        {
+          "id": "requests.auth.HTTPProxyAuth",
+          "label": "HTTPProxyAuth",
+          "status": "implemented"
+        },
+        {
+          "id": "requests.auth.HTTPDigestAuth",
+          "label": "HTTPDigestAuth",
+          "status": "implemented"
+        }
+      ],
+      "fqn": "requests.auth",
+      "id": "requests.auth",
+      "kind": "module",
+      "label": "auth.py",
+      "navigable": true,
+      "progress": {
+        "implemented": 14,
+        "total": 14
+      },
+      "status": "implemented",
+      "subtitle": "4 classes"
+    },
+    {
+      "chips": [],
+      "fqn": "requests.certs",
+      "id": "requests.certs",
+      "kind": "module",
+      "label": "certs.py",
+      "navigable": true,
+      "status": "none",
+      "subtitle": "0 classes"
+    },
+    {
+      "chips": [],
+      "fqn": "requests.compat",
+      "id": "requests.compat",
+      "kind": "module",
+      "label": "compat.py",
+      "navigable": true,
+      "progress": {
+        "implemented": 1,
+        "total": 1
+      },
+      "status": "implemented",
+      "subtitle": "0 classes"
+    },
+    {
+      "chips": [
+        {
+          "id": "requests.cookies.MockRequest",
+          "label": "MockRequest",
+          "status": "implemented"
+        },
+        {
+          "id": "requests.cookies.MockResponse",
+          "label": "MockResponse",
+          "status": "implemented"
+        },
+        {
+          "id": "requests.cookies.CookieConflictError",
+          "label": "CookieConflictError",
+          "status": "implemented"
+        },
+        {
+          "id": "requests.cookies.RequestsCookieJar",
+          "label": "RequestsCookieJar",
+          "status": "implemented"
+        }
+      ],
+      "fqn": "requests.cookies",
+      "id": "requests.cookies",
+      "kind": "module",
+      "label": "cookies.py",
+      "navigable": true,
+      "progress": {
+        "implemented": 41,
+        "total": 41
+      },
+      "status": "implemented",
+      "subtitle": "4 classes"
+    },
+    {
+      "chips": [
+        {
+          "id": "requests.exceptions.RequestException",
+          "label": "RequestException",
+          "status": "implemented"
+        },
+        {
+          "id": "requests.exceptions.InvalidJSONError",
+          "label": "InvalidJSONError",
+          "status": "implemented"
+        },
+        {
+          "id": "requests.exceptions.JSONDecodeError",
+          "label": "JSONDecodeError",
+          "status": "implemented"
+        },
+        {
+          "id": "requests.exceptions.HTTPError",
+          "label": "HTTPError",
+          "status": "implemented"
+        },
+        {
+          "id": "requests.exceptions.ConnectionError",
+          "label": "ConnectionError",
+          "status": "implemented"
+        },
+        {
+          "id": "requests.exceptions.ProxyError",
+          "label": "ProxyError",
+          "status": "implemented"
+        },
+        {
+          "id": "requests.exceptions.SSLError",
+          "label": "SSLError",
+          "status": "implemented"
+        },
+        {
+          "id": "requests.exceptions.Timeout",
+          "label": "Timeout",
+          "status": "implemented"
+        }
+      ],
+      "fqn": "requests.exceptions",
+      "id": "requests.exceptions",
+      "kind": "module",
+      "label": "exceptions.py",
+      "navigable": true,
+      "progress": {
+        "implemented": 3,
+        "total": 3
+      },
+      "status": "implemented",
+      "subtitle": "25 classes"
+    },
+    {
+      "chips": [],
+      "fqn": "requests.help",
+      "id": "requests.help",
+      "kind": "module",
+      "label": "help.py",
+      "navigable": true,
+      "progress": {
+        "implemented": 4,
+        "total": 4
+      },
+      "status": "implemented",
+      "subtitle": "0 classes"
+    },
+    {
+      "chips": [],
+      "fqn": "requests.hooks",
+      "id": "requests.hooks",
+      "kind": "module",
+      "label": "hooks.py",
+      "navigable": true,
+      "progress": {
+        "implemented": 2,
+        "total": 2
+      },
+      "status": "implemented",
+      "subtitle": "0 classes"
+    },
+    {
+      "chips": [
+        {
+          "id": "requests.models.RequestEncodingMixin",
+          "label": "RequestEncodingMixin",
+          "status": "implemented"
+        },
+        {
+          "id": "requests.models.RequestHooksMixin",
+          "label": "RequestHooksMixin",
+          "status": "implemented"
+        },
+        {
+          "id": "requests.models.Request",
+          "label": "Request",
+          "status": "implemented"
+        },
+        {
+          "id": "requests.models.PreparedRequest",
+          "label": "PreparedRequest",
+          "status": "implemented"
+        },
+        {
+          "id": "requests.models.Response",
+          "label": "Response",
+          "status": "implemented"
+        }
+      ],
+      "fqn": "requests.models",
+      "id": "requests.models",
+      "kind": "module",
+      "label": "models.py",
+      "navigable": true,
+      "progress": {
+        "implemented": 38,
+        "total": 38
+      },
+      "status": "implemented",
+      "subtitle": "5 classes"
+    },
+    {
+      "chips": [],
+      "fqn": "requests.packages",
+      "id": "requests.packages",
+      "kind": "module",
+      "label": "packages.py",
+      "navigable": true,
+      "status": "none",
+      "subtitle": "0 classes"
+    },
+    {
+      "chips": [
+        {
+          "id": "requests.sessions.SessionRedirectMixin",
+          "label": "SessionRedirectMixin",
+          "status": "implemented"
+        },
+        {
+          "git": "modified",
+          "id": "requests.sessions.Session",
+          "label": "Session",
+          "status": "partial"
+        }
+      ],
+      "fqn": "requests.sessions",
+      "git": "modified",
+      "id": "requests.sessions",
+      "kind": "module",
+      "label": "sessions.py",
+      "navigable": true,
+      "progress": {
+        "implemented": 27,
+        "total": 28
+      },
+      "status": "partial",
+      "subtitle": "2 classes"
+    },
+    {
+      "chips": [],
+      "fqn": "requests.status_codes",
+      "id": "requests.status_codes",
+      "kind": "module",
+      "label": "status_codes.py",
+      "navigable": true,
+      "progress": {
+        "implemented": 1,
+        "total": 1
+      },
+      "status": "implemented",
+      "subtitle": "0 classes"
+    },
+    {
+      "chips": [
+        {
+          "id": "requests.structures.CaseInsensitiveDict",
+          "label": "CaseInsensitiveDict",
+          "status": "implemented"
+        },
+        {
+          "id": "requests.structures.LookupDict",
+          "label": "LookupDict",
+          "status": "implemented"
+        }
+      ],
+      "fqn": "requests.structures",
+      "id": "requests.structures",
+      "kind": "module",
+      "label": "structures.py",
+      "navigable": true,
+      "progress": {
+        "implemented": 13,
+        "total": 13
+      },
+      "status": "implemented",
+      "subtitle": "2 classes"
+    },
+    {
+      "chips": [],
+      "fqn": "requests.utils",
+      "id": "requests.utils",
+      "kind": "module",
+      "label": "utils.py",
+      "navigable": true,
+      "progress": {
+        "implemented": 40,
+        "total": 40
+      },
+      "status": "implemented",
+      "subtitle": "0 classes"
+    }
+  ],
+  "scope": {
+    "fqn": "requests",
+    "kind": "package"
+  },
+  "scopeKey": "package:requests",
+  "title": "requests"
+}

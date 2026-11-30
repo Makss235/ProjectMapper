@@ -1,0 +1,386 @@
+{
+  "language": "python",
+  "sourceRoots": [
+    "."
+  ],
+  "elements": [
+    {
+      "id": "account",
+      "kind": "module",
+      "name": "account",
+      "location": {
+        "file": "account.py",
+        "range": {
+          "startLine": 0,
+          "startCol": 0,
+          "endLine": 22,
+          "endCol": 0
+        },
+        "nameRange": {
+          "startLine": 0,
+          "startCol": 0,
+          "endLine": 0,
+          "endCol": 0
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "status": "implemented",
+      "progress": {
+        "implemented": 4,
+        "total": 4
+      }
+    },
+    {
+      "id": "account.Account",
+      "kind": "class",
+      "name": "Account",
+      "parent": "account",
+      "location": {
+        "file": "account.py",
+        "range": {
+          "startLine": 0,
+          "startCol": 0,
+          "endLine": 21,
+          "endCol": 28
+        },
+        "nameRange": {
+          "startLine": 0,
+          "startCol": 6,
+          "endLine": 0,
+          "endCol": 13
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "status": "implemented",
+      "signatureHash": "dae2f1a578ad1b69",
+      "progress": {
+        "implemented": 4,
+        "total": 4
+      }
+    },
+    {
+      "id": "account.Account.deposit",
+      "kind": "method",
+      "name": "deposit",
+      "parent": "account.Account",
+      "location": {
+        "file": "account.py",
+        "range": {
+          "startLine": 1,
+          "startCol": 4,
+          "endLine": 3,
+          "endCol": 35
+        },
+        "nameRange": {
+          "startLine": 1,
+          "startCol": 8,
+          "endLine": 1,
+          "endCol": 15
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "params": [
+        {
+          "name": "amount",
+          "kind": "positional"
+        }
+      ],
+      "status": "implemented",
+      "signatureHash": "4229a90a68e4491e",
+      "bodyHash": "1a1a9c9b03309ac7"
+    },
+    {
+      "id": "account.Account.__init__",
+      "kind": "method",
+      "name": "__init__",
+      "parent": "account.Account",
+      "location": {
+        "file": "account.py",
+        "range": {
+          "startLine": 5,
+          "startCol": 4,
+          "endLine": 10,
+          "endCol": 29
+        },
+        "nameRange": {
+          "startLine": 5,
+          "startCol": 8,
+          "endLine": 5,
+          "endCol": 16
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "params": [
+        {
+          "name": "owner",
+          "kind": "positional"
+        }
+      ],
+      "status": "implemented",
+      "signatureHash": "ae6492c9c1a0064d",
+      "bodyHash": "50a6d2ecce3213f4"
+    },
+    {
+      "id": "account.Account.owner",
+      "kind": "field",
+      "name": "owner",
+      "parent": "account.Account",
+      "location": {
+        "file": "account.py",
+        "range": {
+          "startLine": 6,
+          "startCol": 8,
+          "endLine": 6,
+          "endCol": 26
+        },
+        "nameRange": {
+          "startLine": 6,
+          "startCol": 13,
+          "endLine": 6,
+          "endCol": 18
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "fieldScope": "instance",
+      "status": "none",
+      "signatureHash": "d5915ee8281b2049"
+    },
+    {
+      "id": "account.Account.balance",
+      "kind": "field",
+      "name": "balance",
+      "parent": "account.Account",
+      "location": {
+        "file": "account.py",
+        "range": {
+          "startLine": 7,
+          "startCol": 8,
+          "endLine": 7,
+          "endCol": 29
+        },
+        "nameRange": {
+          "startLine": 7,
+          "startCol": 13,
+          "endLine": 7,
+          "endCol": 20
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "fieldScope": "instance",
+      "status": "none",
+      "type": "int",
+      "signatureHash": "746efdaafc837f58"
+    },
+    {
+      "id": "account.Account.active",
+      "kind": "field",
+      "name": "active",
+      "parent": "account.Account",
+      "location": {
+        "file": "account.py",
+        "range": {
+          "startLine": 9,
+          "startCol": 12,
+          "endLine": 9,
+          "endCol": 30
+        },
+        "nameRange": {
+          "startLine": 9,
+          "startCol": 17,
+          "endLine": 9,
+          "endCol": 23
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "fieldScope": "instance",
+      "status": "none",
+      "type": "bool",
+      "typeInferred": true,
+      "signatureHash": "c7b1c6aa0ac6da1e"
+    },
+    {
+      "id": "account.Account.a",
+      "kind": "field",
+      "name": "a",
+      "parent": "account.Account",
+      "location": {
+        "file": "account.py",
+        "range": {
+          "startLine": 10,
+          "startCol": 8,
+          "endLine": 10,
+          "endCol": 29
+        },
+        "nameRange": {
+          "startLine": 10,
+          "startCol": 13,
+          "endLine": 10,
+          "endCol": 14
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "fieldScope": "instance",
+      "status": "none",
+      "signatureHash": "f60a075ea9798eb4"
+    },
+    {
+      "id": "account.Account.b",
+      "kind": "field",
+      "name": "b",
+      "parent": "account.Account",
+      "location": {
+        "file": "account.py",
+        "range": {
+          "startLine": 10,
+          "startCol": 8,
+          "endLine": 10,
+          "endCol": 29
+        },
+        "nameRange": {
+          "startLine": 10,
+          "startCol": 21,
+          "endLine": 10,
+          "endCol": 22
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "fieldScope": "instance",
+      "status": "none",
+      "signatureHash": "7a1b6f094dea7689"
+    },
+    {
+      "id": "account.Account.reset",
+      "kind": "method",
+      "name": "reset",
+      "parent": "account.Account",
+      "location": {
+        "file": "account.py",
+        "range": {
+          "startLine": 12,
+          "startCol": 4,
+          "endLine": 17,
+          "endCol": 27
+        },
+        "nameRange": {
+          "startLine": 12,
+          "startCol": 8,
+          "endLine": 12,
+          "endCol": 13
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "params": [],
+      "status": "implemented",
+      "signatureHash": "8dcff2527a4832c0",
+      "bodyHash": "9315c57e0d442b1d"
+    },
+    {
+      "id": "account.Account.closed",
+      "kind": "field",
+      "name": "closed",
+      "parent": "account.Account",
+      "location": {
+        "file": "account.py",
+        "range": {
+          "startLine": 14,
+          "startCol": 8,
+          "endLine": 14,
+          "endCol": 26
+        },
+        "nameRange": {
+          "startLine": 14,
+          "startCol": 13,
+          "endLine": 14,
+          "endCol": 19
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "fieldScope": "instance",
+      "status": "none",
+      "type": "bool",
+      "typeInferred": true,
+      "signatureHash": "9c4cc858358de052"
+    },
+    {
+      "id": "account.Account.helper",
+      "kind": "method",
+      "name": "helper",
+      "parent": "account.Account",
+      "location": {
+        "file": "account.py",
+        "range": {
+          "startLine": 19,
+          "startCol": 4,
+          "endLine": 21,
+          "endCol": 28
+        },
+        "nameRange": {
+          "startLine": 20,
+          "startCol": 8,
+          "endLine": 20,
+          "endCol": 14
+        }
+      },
+      "visibility": "public",
+      "modifiers": {
+        "static": true
+      },
+      "decorators": [
+        "staticmethod"
+      ],
+      "params": [
+        {
+          "name": "self",
+          "kind": "positional"
+        }
+      ],
+      "status": "implemented",
+      "signatureHash": "637b71a60d8325a5",
+      "bodyHash": "9f807dafe28ad4a3"
+    }
+  ],
+  "children": {
+    "": [
+      "account"
+    ],
+    "account": [
+      "account.Account"
+    ],
+    "account.Account": [
+      "account.Account.deposit",
+      "account.Account.__init__",
+      "account.Account.owner",
+      "account.Account.balance",
+      "account.Account.active",
+      "account.Account.a",
+      "account.Account.b",
+      "account.Account.reset",
+      "account.Account.closed",
+      "account.Account.helper"
+    ]
+  },
+  "relations": [],
+  "diagnostics": []
+}

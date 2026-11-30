@@ -1,0 +1,537 @@
+{
+  "name": "project-mapper",
+  "displayName": "%displayName%",
+  "description": "%description%",
+  "version": "0.1.0",
+  "publisher": "projectmapper",
+  "license": "UNLICENSED",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Visualization",
+    "Programming Languages"
+  ],
+  "keywords": [
+    "python",
+    "uml",
+    "class diagram",
+    "round-trip",
+    "architecture"
+  ],
+  "main": "./dist/extension.js",
+  "extensionKind": [
+    "workspace"
+  ],
+  "l10n": "./l10n",
+  "activationEvents": [
+    "onWebviewPanel:projectMapper.panel"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": false
+    },
+    "virtualWorkspaces": false
+  },
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "projectMapper",
+          "title": "%container.structure%",
+          "icon": "media/icon.svg"
+        },
+        {
+          "id": "projectMapperChanges",
+          "title": "%container.changes%",
+          "icon": "media/changes.svg"
+        }
+      ]
+    },
+    "views": {
+      "projectMapper": [
+        {
+          "id": "projectMapper.modules",
+          "name": "%view.modules%"
+        },
+        {
+          "id": "projectMapper.diagrams",
+          "name": "%view.diagrams%"
+        }
+      ],
+      "projectMapperChanges": [
+        {
+          "id": "projectMapper.draft",
+          "name": "%view.draft%"
+        }
+      ]
+    },
+    "viewsWelcome": [
+      {
+        "view": "projectMapper.modules",
+        "contents": "%welcome.noFolder%",
+        "when": "workbenchState == empty"
+      },
+      {
+        "view": "projectMapper.modules",
+        "contents": "%welcome.noPython%",
+        "when": "projectMapper.ready && projectMapper.noFiles"
+      },
+      {
+        "view": "projectMapper.diagrams",
+        "contents": "%welcome.noDiagrams%"
+      },
+      {
+        "view": "projectMapper.draft",
+        "contents": "%welcome.emptyDraft%"
+      }
+    ],
+    "commands": [
+      {
+        "command": "projectMapper.openMap",
+        "title": "%cmd.openMap%",
+        "icon": "$(type-hierarchy)"
+      },
+      {
+        "command": "projectMapper.openInPanel",
+        "title": "%cmd.openInPanel%"
+      },
+      {
+        "command": "projectMapper.openSelection",
+        "title": "%cmd.openSelection%"
+      },
+      {
+        "command": "projectMapper.revealInDiagram",
+        "title": "%cmd.revealInDiagram%"
+      },
+      {
+        "command": "projectMapper.goToCode",
+        "title": "%cmd.goToCode%",
+        "icon": "$(go-to-file)"
+      },
+      {
+        "command": "projectMapper.findElement",
+        "title": "%cmd.findElement%",
+        "icon": "$(search)"
+      },
+      {
+        "command": "projectMapper.reindex",
+        "title": "%cmd.reindex%",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "projectMapper.toggleTests",
+        "title": "%cmd.toggleTests%",
+        "icon": "$(beaker)"
+      },
+      {
+        "command": "projectMapper.selectRoot",
+        "title": "%cmd.selectRoot%"
+      },
+      {
+        "command": "projectMapper.showIR",
+        "title": "%cmd.showIR%"
+      },
+      {
+        "command": "projectMapper.exportMermaid",
+        "title": "%cmd.exportMermaid%"
+      },
+      {
+        "command": "projectMapper.exportSvg",
+        "title": "%cmd.exportSvg%"
+      },
+      {
+        "command": "projectMapper.exportPng",
+        "title": "%cmd.exportPng%"
+      },
+      {
+        "command": "projectMapper.newDiagram",
+        "title": "%cmd.newDiagram%",
+        "icon": "$(add)"
+      },
+      {
+        "command": "projectMapper.renameDiagram",
+        "title": "%cmd.renameDiagram%"
+      },
+      {
+        "command": "projectMapper.deleteDiagram",
+        "title": "%cmd.deleteDiagram%"
+      },
+      {
+        "command": "projectMapper.addToDiagram",
+        "title": "%cmd.addToDiagram%"
+      },
+      {
+        "command": "projectMapper.draft.apply",
+        "title": "%cmd.draftApply%",
+        "icon": "$(check)"
+      },
+      {
+        "command": "projectMapper.draft.discardAll",
+        "title": "%cmd.draftDiscardAll%",
+        "icon": "$(discard)"
+      },
+      {
+        "command": "projectMapper.draft.discardItem",
+        "title": "%cmd.draftDiscardItem%",
+        "icon": "$(discard)"
+      },
+      {
+        "command": "projectMapper.draft.revertLastApply",
+        "title": "%cmd.draftRevert%",
+        "icon": "$(history)"
+      },
+      {
+        "command": "projectMapper.note.edit",
+        "title": "%cmd.noteEdit%"
+      },
+      {
+        "command": "projectMapper.note.rebind",
+        "title": "%cmd.noteRebind%"
+      },
+      {
+        "command": "projectMapper.note.delete",
+        "title": "%cmd.noteDelete%"
+      },
+      {
+        "command": "projectMapper.git.compareRevisions",
+        "title": "%cmd.compareRevisions%"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "projectMapper.findElement",
+          "when": "view == projectMapper.modules",
+          "group": "navigation@1"
+        },
+        {
+          "command": "projectMapper.openMap",
+          "when": "view == projectMapper.modules",
+          "group": "navigation@2"
+        },
+        {
+          "command": "projectMapper.toggleTests",
+          "when": "view == projectMapper.modules",
+          "group": "navigation@3"
+        },
+        {
+          "command": "projectMapper.reindex",
+          "when": "view == projectMapper.modules",
+          "group": "navigation@4"
+        },
+        {
+          "command": "projectMapper.newDiagram",
+          "when": "view == projectMapper.diagrams",
+          "group": "navigation"
+        },
+        {
+          "command": "projectMapper.draft.apply",
+          "when": "view == projectMapper.draft && projectMapper.draftCount > 0",
+          "group": "navigation@1"
+        },
+        {
+          "command": "projectMapper.draft.discardAll",
+          "when": "view == projectMapper.draft && projectMapper.draftCount > 0",
+          "group": "navigation@2"
+        },
+        {
+          "command": "projectMapper.draft.revertLastApply",
+          "when": "view == projectMapper.draft && projectMapper.hasApplySnapshot",
+          "group": "navigation@3"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "projectMapper.goToCode",
+          "when": "view == projectMapper.modules && viewItem =~ /^pm\\.(module|class|function|method|field)$/",
+          "group": "inline"
+        },
+        {
+          "command": "projectMapper.openInPanel",
+          "when": "view == projectMapper.modules",
+          "group": "1_open@1"
+        },
+        {
+          "command": "projectMapper.goToCode",
+          "when": "view == projectMapper.modules && viewItem != pm.package && viewItem != pm.orphanNote",
+          "group": "1_open@2"
+        },
+        {
+          "command": "projectMapper.openSelection",
+          "when": "view == projectMapper.modules && listMultiSelection",
+          "group": "1_open@3"
+        },
+        {
+          "command": "projectMapper.addToDiagram",
+          "when": "view == projectMapper.modules && viewItem == pm.class",
+          "group": "2_diagram"
+        },
+        {
+          "command": "projectMapper.note.edit",
+          "when": "view == projectMapper.modules && viewItem != pm.orphanNote",
+          "group": "3_note"
+        },
+        {
+          "command": "projectMapper.note.rebind",
+          "when": "viewItem == pm.orphanNote",
+          "group": "3_note@1"
+        },
+        {
+          "command": "projectMapper.note.delete",
+          "when": "viewItem == pm.orphanNote",
+          "group": "3_note@2"
+        },
+        {
+          "command": "projectMapper.renameDiagram",
+          "when": "viewItem == pm.diagram",
+          "group": "1_edit@1"
+        },
+        {
+          "command": "projectMapper.deleteDiagram",
+          "when": "viewItem == pm.diagram",
+          "group": "1_edit@2"
+        },
+        {
+          "command": "projectMapper.draft.discardItem",
+          "when": "view == projectMapper.draft && viewItem =~ /^pm\\.draftOp/",
+          "group": "inline"
+        }
+      ],
+      "editor/context": [
+        {
+          "command": "projectMapper.revealInDiagram",
+          "when": "editorLangId == python",
+          "group": "navigation@90"
+        }
+      ],
+      "editor/title": [
+        {
+          "command": "projectMapper.openMap",
+          "when": "editorLangId == python",
+          "group": "navigation@90"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "projectMapper.openInPanel",
+          "when": "false"
+        },
+        {
+          "command": "projectMapper.goToCode",
+          "when": "false"
+        },
+        {
+          "command": "projectMapper.openSelection",
+          "when": "false"
+        },
+        {
+          "command": "projectMapper.addToDiagram",
+          "when": "false"
+        },
+        {
+          "command": "projectMapper.renameDiagram",
+          "when": "false"
+        },
+        {
+          "command": "projectMapper.deleteDiagram",
+          "when": "false"
+        },
+        {
+          "command": "projectMapper.draft.discardItem",
+          "when": "false"
+        },
+        {
+          "command": "projectMapper.note.rebind",
+          "when": "false"
+        },
+        {
+          "command": "projectMapper.note.delete",
+          "when": "false"
+        },
+        {
+          "command": "projectMapper.revealInDiagram",
+          "when": "editorLangId == python"
+        },
+        {
+          "command": "projectMapper.git.compareRevisions",
+          "when": "projectMapper.gitAvailable"
+        },
+        {
+          "command": "projectMapper.draft.revertLastApply",
+          "when": "projectMapper.hasApplySnapshot"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "projectMapper.revealInDiagram",
+        "key": "ctrl+alt+m",
+        "mac": "cmd+alt+m",
+        "when": "editorTextFocus && editorLangId == python"
+      },
+      {
+        "command": "projectMapper.findElement",
+        "key": "ctrl+alt+p",
+        "mac": "cmd+alt+p"
+      }
+    ],
+    "configuration": {
+      "title": "Project Mapper",
+      "properties": {
+        "projectMapper.sourceRoots": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "description": "%cfg.sourceRoots%"
+        },
+        "projectMapper.exclude": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [
+            "**/.venv/**",
+            "**/venv/**",
+            "**/env/**",
+            "**/.env/**",
+            "**/site-packages/**",
+            "**/node_modules/**",
+            "**/__pycache__/**",
+            "**/build/**",
+            "**/dist/**",
+            "**/.tox/**",
+            "**/.nox/**",
+            "**/.git/**",
+            "**/.mypy_cache/**",
+            "**/.pytest_cache/**",
+            "**/*.pyi"
+          ],
+          "description": "%cfg.exclude%"
+        },
+        "projectMapper.includeTests": {
+          "type": "boolean",
+          "default": false,
+          "description": "%cfg.includeTests%"
+        },
+        "projectMapper.showDunderMethods": {
+          "type": "boolean",
+          "default": false,
+          "description": "%cfg.showDunder%"
+        },
+        "projectMapper.showExternalBases": {
+          "type": "boolean",
+          "default": false,
+          "description": "%cfg.showExternalBases%"
+        },
+        "projectMapper.showDependencies": {
+          "type": "boolean",
+          "default": false,
+          "description": "%cfg.showDependencies%"
+        },
+        "projectMapper.semanticZoom": {
+          "type": "boolean",
+          "default": true,
+          "description": "%cfg.semanticZoom%"
+        },
+        "projectMapper.stubColor": {
+          "type": "string",
+          "enum": [
+            "orange",
+            "red"
+          ],
+          "default": "orange",
+          "description": "%cfg.stubColor%"
+        },
+        "projectMapper.codegen.stubBody": {
+          "type": "string",
+          "enum": [
+            "pass",
+            "raise",
+            "ellipsis"
+          ],
+          "default": "pass",
+          "description": "%cfg.stubBody%"
+        },
+        "projectMapper.codegen.saveAfterApply": {
+          "type": "boolean",
+          "default": true,
+          "description": "%cfg.saveAfterApply%"
+        },
+        "projectMapper.export.lightTheme": {
+          "type": "boolean",
+          "default": true,
+          "description": "%cfg.exportLight%"
+        },
+        "projectMapper.git.showStatus": {
+          "type": "boolean",
+          "default": true,
+          "description": "%cfg.gitStatus%"
+        }
+      }
+    },
+    "jsonValidation": [
+      {
+        "fileMatch": "**/.diagrams/manifest.json",
+        "url": "./schemas/manifest.schema.json"
+      },
+      {
+        "fileMatch": "**/.diagrams/diagrams/*.json",
+        "url": "./schemas/diagram.schema.json"
+      },
+      {
+        "fileMatch": "**/.diagrams/notes/*.json",
+        "url": "./schemas/notes.schema.json"
+      }
+    ]
+  },
+  "scripts": {
+    "build": "node esbuild.mjs",
+    "build:prod": "node esbuild.mjs --production",
+    "watch": "node esbuild.mjs --watch",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p src/webview/tsconfig.json --noEmit && tsc -p test/harness/tsconfig.json --noEmit",
+    "lint": "eslint .",
+    "check:l10n": "node scripts/check-l10n.mjs",
+    "test": "npm run test:unit && npm run test:integration",
+    "test:unit": "vitest run",
+    "test:integration": "node esbuild.mjs --tests && vscode-test",
+    "package": "vsce package --no-dependencies --allow-missing-repository --skip-license -o project-mapper.vsix",
+    "check:vsix": "node scripts/check-vsix.mjs",
+    "check:mermaid": "node scripts/check-mermaid.mjs",
+    "vscode:prepublish": "node esbuild.mjs --production"
+  },
+  "dependencies": {
+    "@xyflow/react": "12.12.0",
+    "ajv": "8.20.0",
+    "dompurify": "3.4.17",
+    "elkjs": "0.12.0",
+    "markdown-it": "15.0.3",
+    "minisearch": "7.2.0",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "web-tree-sitter": "0.27.1"
+  },
+  "devDependencies": {
+    "@types/mocha": "10.0.10",
+    "@types/node": "22.20.5",
+    "@types/react": "18.3.31",
+    "@types/react-dom": "18.3.7",
+    "@types/vscode": "1.90.0",
+    "@vscode/test-cli": "0.0.15",
+    "@vscode/test-electron": "3.1.0",
+    "@vscode/vsce": "4.0.0",
+    "esbuild": "0.28.2",
+    "eslint": "10.13.0",
+    "tree-sitter-python": "0.25.0",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.72.0",
+    "vitest": "5.0.5"
+  },
+  "allowScripts": {
+    "esbuild": false,
+    "tree-sitter-python": false,
+    "@vscode/vsce-sign": false
+  }
+}

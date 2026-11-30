@@ -1,0 +1,18 @@
+{
+  "ops": [
+    {
+      "op": "addClass",
+      "id": "op-c",
+      "module": "m",
+      "name": "B",
+      "bases": []
+    },
+    {
+      "op": "addField",
+      "id": "op-f-y",
+      "owner": "m.B",
+      "name": "y",
+      "type": "int"
+    }
+  ]
+}

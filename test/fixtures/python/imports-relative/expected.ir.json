@@ -1,0 +1,351 @@
+{
+  "language": "python",
+  "sourceRoots": [
+    "."
+  ],
+  "elements": [
+    {
+      "id": "pkg",
+      "kind": "package",
+      "name": "pkg",
+      "location": {
+        "file": "pkg/__init__.py",
+        "range": {
+          "startLine": 0,
+          "startCol": 0,
+          "endLine": 1,
+          "endCol": 0
+        },
+        "nameRange": {
+          "startLine": 0,
+          "startCol": 0,
+          "endLine": 0,
+          "endCol": 0
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "status": "none",
+      "progress": {
+        "implemented": 0,
+        "total": 0
+      }
+    },
+    {
+      "id": "pkg.core",
+      "kind": "module",
+      "name": "core",
+      "parent": "pkg",
+      "location": {
+        "file": "pkg/core.py",
+        "range": {
+          "startLine": 0,
+          "startCol": 0,
+          "endLine": 2,
+          "endCol": 0
+        },
+        "nameRange": {
+          "startLine": 0,
+          "startCol": 0,
+          "endLine": 0,
+          "endCol": 0
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "status": "none",
+      "progress": {
+        "implemented": 0,
+        "total": 0
+      }
+    },
+    {
+      "id": "pkg.core.Engine",
+      "kind": "class",
+      "name": "Engine",
+      "parent": "pkg.core",
+      "location": {
+        "file": "pkg/core.py",
+        "range": {
+          "startLine": 0,
+          "startCol": 0,
+          "endLine": 1,
+          "endCol": 8
+        },
+        "nameRange": {
+          "startLine": 0,
+          "startCol": 6,
+          "endLine": 0,
+          "endCol": 12
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "status": "none",
+      "signatureHash": "bb07ad89757b6d3b",
+      "progress": {
+        "implemented": 0,
+        "total": 0
+      }
+    },
+    {
+      "id": "pkg.sub",
+      "kind": "package",
+      "name": "sub",
+      "parent": "pkg",
+      "location": {
+        "file": "pkg/sub/__init__.py",
+        "range": {
+          "startLine": 0,
+          "startCol": 0,
+          "endLine": 1,
+          "endCol": 0
+        },
+        "nameRange": {
+          "startLine": 0,
+          "startCol": 0,
+          "endLine": 0,
+          "endCol": 0
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "status": "none",
+      "progress": {
+        "implemented": 0,
+        "total": 0
+      }
+    },
+    {
+      "id": "pkg.sub.helpers",
+      "kind": "module",
+      "name": "helpers",
+      "parent": "pkg.sub",
+      "location": {
+        "file": "pkg/sub/helpers.py",
+        "range": {
+          "startLine": 0,
+          "startCol": 0,
+          "endLine": 5,
+          "endCol": 0
+        },
+        "nameRange": {
+          "startLine": 0,
+          "startCol": 0,
+          "endLine": 0,
+          "endCol": 0
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "status": "none",
+      "progress": {
+        "implemented": 0,
+        "total": 0
+      }
+    },
+    {
+      "id": "pkg.sub.helpers.Helper",
+      "kind": "class",
+      "name": "Helper",
+      "parent": "pkg.sub.helpers",
+      "location": {
+        "file": "pkg/sub/helpers.py",
+        "range": {
+          "startLine": 3,
+          "startCol": 0,
+          "endLine": 4,
+          "endCol": 8
+        },
+        "nameRange": {
+          "startLine": 3,
+          "startCol": 6,
+          "endLine": 3,
+          "endCol": 12
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "status": "none",
+      "signatureHash": "3f42d0738b4d48a1",
+      "progress": {
+        "implemented": 0,
+        "total": 0
+      }
+    },
+    {
+      "id": "pkg.sub.tools",
+      "kind": "module",
+      "name": "tools",
+      "parent": "pkg.sub",
+      "location": {
+        "file": "pkg/sub/tools.py",
+        "range": {
+          "startLine": 0,
+          "startCol": 0,
+          "endLine": 11,
+          "endCol": 0
+        },
+        "nameRange": {
+          "startLine": 0,
+          "startCol": 0,
+          "endLine": 0,
+          "endCol": 0
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "status": "none",
+      "progress": {
+        "implemented": 0,
+        "total": 0
+      }
+    },
+    {
+      "id": "pkg.sub.tools.Tool",
+      "kind": "class",
+      "name": "Tool",
+      "parent": "pkg.sub.tools",
+      "location": {
+        "file": "pkg/sub/tools.py",
+        "range": {
+          "startLine": 5,
+          "startCol": 0,
+          "endLine": 6,
+          "endCol": 8
+        },
+        "nameRange": {
+          "startLine": 5,
+          "startCol": 6,
+          "endLine": 5,
+          "endCol": 10
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "status": "none",
+      "signatureHash": "6db3e791b6b1fb7a",
+      "progress": {
+        "implemented": 0,
+        "total": 0
+      }
+    },
+    {
+      "id": "pkg.sub.tools.Tool2",
+      "kind": "class",
+      "name": "Tool2",
+      "parent": "pkg.sub.tools",
+      "location": {
+        "file": "pkg/sub/tools.py",
+        "range": {
+          "startLine": 9,
+          "startCol": 0,
+          "endLine": 10,
+          "endCol": 8
+        },
+        "nameRange": {
+          "startLine": 9,
+          "startCol": 6,
+          "endLine": 9,
+          "endCol": 11
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "status": "none",
+      "signatureHash": "fac1cc763f1e7a0b",
+      "progress": {
+        "implemented": 0,
+        "total": 0
+      }
+    }
+  ],
+  "children": {
+    "": [
+      "pkg"
+    ],
+    "pkg": [
+      "pkg.core",
+      "pkg.sub"
+    ],
+    "pkg.core": [
+      "pkg.core.Engine"
+    ],
+    "pkg.sub": [
+      "pkg.sub.helpers",
+      "pkg.sub.tools"
+    ],
+    "pkg.sub.helpers": [
+      "pkg.sub.helpers.Helper"
+    ],
+    "pkg.sub.tools": [
+      "pkg.sub.tools.Tool",
+      "pkg.sub.tools.Tool2"
+    ]
+  },
+  "relations": [
+    {
+      "id": "import:pkg->pkg.core",
+      "kind": "import",
+      "from": "pkg",
+      "to": "pkg.core",
+      "count": 1
+    },
+    {
+      "id": "import:pkg.sub->pkg.core",
+      "kind": "import",
+      "from": "pkg.sub",
+      "to": "pkg.core",
+      "count": 1
+    },
+    {
+      "id": "import:pkg.sub.helpers->pkg.core",
+      "kind": "import",
+      "from": "pkg.sub.helpers",
+      "to": "pkg.core",
+      "count": 1
+    },
+    {
+      "id": "import:pkg.sub.tools->pkg.core",
+      "kind": "import",
+      "from": "pkg.sub.tools",
+      "to": "pkg.core",
+      "count": 1
+    },
+    {
+      "id": "import:pkg.sub.tools->pkg.sub.helpers",
+      "kind": "import",
+      "from": "pkg.sub.tools",
+      "to": "pkg.sub.helpers",
+      "count": 2
+    },
+    {
+      "id": "inheritance:pkg.sub.helpers.Helper->pkg.core.Engine",
+      "kind": "inheritance",
+      "from": "pkg.sub.helpers.Helper",
+      "to": "pkg.core.Engine"
+    },
+    {
+      "id": "inheritance:pkg.sub.tools.Tool->pkg.core.Engine",
+      "kind": "inheritance",
+      "from": "pkg.sub.tools.Tool",
+      "to": "pkg.core.Engine"
+    },
+    {
+      "id": "inheritance:pkg.sub.tools.Tool2->pkg.sub.helpers.Helper",
+      "kind": "inheritance",
+      "from": "pkg.sub.tools.Tool2",
+      "to": "pkg.sub.helpers.Helper"
+    }
+  ],
+  "diagnostics": []
+}

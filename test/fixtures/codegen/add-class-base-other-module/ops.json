@@ -1,0 +1,13 @@
+{
+  "ops": [
+    {
+      "op": "addClass",
+      "id": "op-c",
+      "module": "m",
+      "name": "Child",
+      "bases": [
+        "other.Base"
+      ]
+    }
+  ]
+}

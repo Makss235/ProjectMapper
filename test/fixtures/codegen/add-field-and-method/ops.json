@@ -1,0 +1,19 @@
+{
+  "ops": [
+    {
+      "op": "addField",
+      "id": "op-f-y",
+      "owner": "m.A",
+      "name": "y",
+      "type": "int"
+    },
+    {
+      "op": "addMethod",
+      "id": "op-run",
+      "owner": "m.A",
+      "name": "run",
+      "params": [],
+      "kind": "instance"
+    }
+  ]
+}

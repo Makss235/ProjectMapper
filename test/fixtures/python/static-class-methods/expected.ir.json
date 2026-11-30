@@ -1,0 +1,267 @@
+{
+  "language": "python",
+  "sourceRoots": [
+    "."
+  ],
+  "elements": [
+    {
+      "id": "factory",
+      "kind": "module",
+      "name": "factory",
+      "location": {
+        "file": "factory.py",
+        "range": {
+          "startLine": 0,
+          "startCol": 0,
+          "endLine": 15,
+          "endCol": 0
+        },
+        "nameRange": {
+          "startLine": 0,
+          "startCol": 0,
+          "endLine": 0,
+          "endCol": 0
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "status": "partial",
+      "progress": {
+        "implemented": 3,
+        "total": 4
+      }
+    },
+    {
+      "id": "factory.Color",
+      "kind": "class",
+      "name": "Color",
+      "parent": "factory",
+      "location": {
+        "file": "factory.py",
+        "range": {
+          "startLine": 0,
+          "startCol": 0,
+          "endLine": 14,
+          "endCol": 12
+        },
+        "nameRange": {
+          "startLine": 0,
+          "startCol": 6,
+          "endLine": 0,
+          "endCol": 11
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "status": "partial",
+      "signatureHash": "2631e021fa6c2b9b",
+      "progress": {
+        "implemented": 3,
+        "total": 4
+      }
+    },
+    {
+      "id": "factory.Color.__init__",
+      "kind": "method",
+      "name": "__init__",
+      "parent": "factory.Color",
+      "location": {
+        "file": "factory.py",
+        "range": {
+          "startLine": 1,
+          "startCol": 4,
+          "endLine": 2,
+          "endCol": 28
+        },
+        "nameRange": {
+          "startLine": 1,
+          "startCol": 8,
+          "endLine": 1,
+          "endCol": 16
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "params": [
+        {
+          "name": "r",
+          "kind": "positional",
+          "type": "int"
+        },
+        {
+          "name": "g",
+          "kind": "positional",
+          "type": "int"
+        },
+        {
+          "name": "b",
+          "kind": "positional",
+          "type": "int"
+        }
+      ],
+      "status": "implemented",
+      "signatureHash": "24e203274a2946b9",
+      "bodyHash": "22d143cf9ad78eb9",
+      "returnType": "None"
+    },
+    {
+      "id": "factory.Color.rgb",
+      "kind": "field",
+      "name": "rgb",
+      "parent": "factory.Color",
+      "location": {
+        "file": "factory.py",
+        "range": {
+          "startLine": 2,
+          "startCol": 8,
+          "endLine": 2,
+          "endCol": 28
+        },
+        "nameRange": {
+          "startLine": 2,
+          "startCol": 13,
+          "endLine": 2,
+          "endCol": 16
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "fieldScope": "instance",
+      "status": "none",
+      "type": "tuple",
+      "typeInferred": true,
+      "signatureHash": "946b2998e2ca41ff"
+    },
+    {
+      "id": "factory.Color.clamp",
+      "kind": "method",
+      "name": "clamp",
+      "parent": "factory.Color",
+      "location": {
+        "file": "factory.py",
+        "range": {
+          "startLine": 4,
+          "startCol": 4,
+          "endLine": 6,
+          "endCol": 34
+        },
+        "nameRange": {
+          "startLine": 5,
+          "startCol": 8,
+          "endLine": 5,
+          "endCol": 13
+        }
+      },
+      "visibility": "public",
+      "modifiers": {
+        "static": true
+      },
+      "decorators": [
+        "staticmethod"
+      ],
+      "params": [
+        {
+          "name": "v",
+          "kind": "positional",
+          "type": "int"
+        }
+      ],
+      "status": "implemented",
+      "signatureHash": "dc21145f7e4b9b37",
+      "bodyHash": "b4589a19aca18d24",
+      "returnType": "int"
+    },
+    {
+      "id": "factory.Color.gray",
+      "kind": "method",
+      "name": "gray",
+      "parent": "factory.Color",
+      "location": {
+        "file": "factory.py",
+        "range": {
+          "startLine": 8,
+          "startCol": 4,
+          "endLine": 10,
+          "endCol": 39
+        },
+        "nameRange": {
+          "startLine": 9,
+          "startCol": 8,
+          "endLine": 9,
+          "endCol": 12
+        }
+      },
+      "visibility": "public",
+      "modifiers": {
+        "classMethod": true
+      },
+      "decorators": [
+        "classmethod"
+      ],
+      "params": [
+        {
+          "name": "level",
+          "kind": "positional",
+          "type": "int"
+        }
+      ],
+      "status": "implemented",
+      "signatureHash": "2801b29b2f3d0f49",
+      "bodyHash": "6c8a93f6ace035c7",
+      "returnType": "\"Color\""
+    },
+    {
+      "id": "factory.Color.nothing",
+      "kind": "method",
+      "name": "nothing",
+      "parent": "factory.Color",
+      "location": {
+        "file": "factory.py",
+        "range": {
+          "startLine": 12,
+          "startCol": 4,
+          "endLine": 14,
+          "endCol": 12
+        },
+        "nameRange": {
+          "startLine": 13,
+          "startCol": 8,
+          "endLine": 13,
+          "endCol": 15
+        }
+      },
+      "visibility": "public",
+      "modifiers": {
+        "static": true
+      },
+      "decorators": [
+        "staticmethod"
+      ],
+      "params": [],
+      "status": "stub",
+      "signatureHash": "f218462cf9146070",
+      "bodyHash": "9d4e1e23bd5b7270"
+    }
+  ],
+  "children": {
+    "": [
+      "factory"
+    ],
+    "factory": [
+      "factory.Color"
+    ],
+    "factory.Color": [
+      "factory.Color.__init__",
+      "factory.Color.rgb",
+      "factory.Color.clamp",
+      "factory.Color.gray",
+      "factory.Color.nothing"
+    ]
+  },
+  "relations": [],
+  "diagnostics": []
+}

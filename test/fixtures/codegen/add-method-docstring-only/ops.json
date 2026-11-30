@@ -1,0 +1,12 @@
+{
+  "ops": [
+    {
+      "op": "addMethod",
+      "id": "op-run",
+      "owner": "m.A",
+      "name": "run",
+      "params": [],
+      "kind": "instance"
+    }
+  ]
+}

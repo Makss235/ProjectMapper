@@ -1,0 +1,30 @@
+{
+  // Build tasks run `node esbuild.mjs` directly (type "process": no shell, no npm). This way F5 works
+  // even when PowerShell blocks npm.ps1 ("running scripts is disabled on this system").
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "build",
+      "type": "process",
+      "command": "node",
+      "args": ["esbuild.mjs"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "group": { "kind": "build", "isDefault": true },
+      "presentation": { "reveal": "silent", "clear": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "watch",
+      "type": "process",
+      "command": "node",
+      "args": ["esbuild.mjs", "--watch"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "isBackground": true,
+      "problemMatcher": {
+        "owner": "esbuild",
+        "pattern": { "regexp": "^✘ \\[ERROR\\] (.*) \\((.*):(\\d+):(\\d+)\\)$", "message": 1, "file": 2, "line": 3, "column": 4 },
+        "background": { "activesBegin": "^\\[watch\\] build", "beginsPattern": "^\\[watch\\]", "endsPattern": "^\\[watch\\] (build finished|watching)" }
+      }
+    }
+  ]
+}

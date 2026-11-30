@@ -1,0 +1,15 @@
+{
+  "ops": [
+    {
+      "op": "changeSignature",
+      "id": "op-s",
+      "target": "m.run",
+      "params": [
+        {
+          "name": "a",
+          "kind": "positional"
+        }
+      ]
+    }
+  ]
+}

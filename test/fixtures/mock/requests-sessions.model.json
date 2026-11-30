@@ -1,0 +1,375 @@
+{
+  "breadcrumbs": [
+    {
+      "label": "requests",
+      "scope": {
+        "fqn": "requests",
+        "kind": "package"
+      }
+    },
+    {
+      "label": "sessions.py",
+      "scope": {
+        "fqn": "requests.sessions",
+        "kind": "module"
+      }
+    }
+  ],
+  "diagramType": "uml-class",
+  "edges": [
+    {
+      "id": "inheritance:requests.sessions.Session->requests.sessions.SessionRedirectMixin",
+      "kind": "inheritance",
+      "source": "requests.sessions.Session",
+      "target": "requests.sessions.SessionRedirectMixin"
+    },
+    {
+      "id": "association:requests.sessions.Session->requests.adapters.HTTPAdapter#adapters",
+      "kind": "association",
+      "label": "adapters",
+      "multiplicity": "*",
+      "source": "requests.sessions.Session",
+      "target": "requests.adapters.HTTPAdapter"
+    }
+  ],
+  "editable": true,
+  "irVersion": 1,
+  "level": "module",
+  "nodes": [
+    {
+      "fqn": "requests.sessions.SessionRedirectMixin",
+      "id": "requests.sessions.SessionRedirectMixin",
+      "kind": "class",
+      "label": "SessionRedirectMixin",
+      "members": [
+        {
+          "id": "requests.sessions.SessionRedirectMixin.get_redirect_target",
+          "section": "method",
+          "status": "implemented",
+          "text": "get_redirect_target(resp)",
+          "visibility": "+"
+        },
+        {
+          "id": "requests.sessions.SessionRedirectMixin.should_strip_auth",
+          "section": "method",
+          "status": "implemented",
+          "text": "should_strip_auth(old_url, new_url)",
+          "visibility": "+"
+        },
+        {
+          "id": "requests.sessions.SessionRedirectMixin.resolve_redirects",
+          "section": "method",
+          "status": "implemented",
+          "text": "resolve_redirects(resp, req, stream=False, timeout=None, verify=True, cert=None, proxies=None, yield_requests=False, **adapter_kwargs)",
+          "visibility": "+"
+        },
+        {
+          "id": "requests.sessions.SessionRedirectMixin.rebuild_auth",
+          "section": "method",
+          "status": "implemented",
+          "text": "rebuild_auth(prepared_request, response)",
+          "visibility": "+"
+        },
+        {
+          "id": "requests.sessions.SessionRedirectMixin.rebuild_proxies",
+          "section": "method",
+          "status": "implemented",
+          "text": "rebuild_proxies(prepared_request, proxies)",
+          "visibility": "+"
+        },
+        {
+          "id": "requests.sessions.SessionRedirectMixin.rebuild_method",
+          "section": "method",
+          "status": "implemented",
+          "text": "rebuild_method(prepared_request, response)",
+          "visibility": "+"
+        }
+      ],
+      "navigable": true,
+      "progress": {
+        "implemented": 6,
+        "total": 6
+      },
+      "status": "implemented",
+      "tooltip": "SessionRedirectMixin"
+    },
+    {
+      "fqn": "requests.sessions.Session",
+      "git": "modified",
+      "hasNote": true,
+      "id": "requests.sessions.Session",
+      "kind": "class",
+      "label": "Session",
+      "members": [
+        {
+          "id": "requests.sessions.Session.__attrs__",
+          "section": "field",
+          "status": "none",
+          "text": "__attrs__",
+          "visibility": "+"
+        },
+        {
+          "id": "requests.sessions.Session.headers",
+          "section": "field",
+          "status": "none",
+          "text": "headers",
+          "visibility": "+"
+        },
+        {
+          "id": "requests.sessions.Session.auth",
+          "section": "field",
+          "status": "none",
+          "text": "auth",
+          "visibility": "+"
+        },
+        {
+          "id": "requests.sessions.Session.proxies",
+          "section": "field",
+          "status": "none",
+          "text": "proxies: dict",
+          "typeInferred": true,
+          "visibility": "+"
+        },
+        {
+          "id": "requests.sessions.Session.hooks",
+          "section": "field",
+          "status": "none",
+          "text": "hooks",
+          "visibility": "+"
+        },
+        {
+          "id": "requests.sessions.Session.params",
+          "section": "field",
+          "status": "none",
+          "text": "params: dict",
+          "typeInferred": true,
+          "visibility": "+"
+        },
+        {
+          "id": "requests.sessions.Session.stream",
+          "section": "field",
+          "status": "none",
+          "text": "stream: bool",
+          "typeInferred": true,
+          "visibility": "+"
+        },
+        {
+          "id": "requests.sessions.Session.verify",
+          "section": "field",
+          "status": "none",
+          "text": "verify: bool",
+          "typeInferred": true,
+          "visibility": "+"
+        },
+        {
+          "id": "requests.sessions.Session.cert",
+          "section": "field",
+          "status": "none",
+          "text": "cert",
+          "visibility": "+"
+        },
+        {
+          "id": "requests.sessions.Session.max_redirects",
+          "section": "field",
+          "status": "none",
+          "text": "max_redirects",
+          "visibility": "+"
+        },
+        {
+          "id": "requests.sessions.Session.trust_env",
+          "section": "field",
+          "status": "none",
+          "text": "trust_env: bool",
+          "typeInferred": true,
+          "visibility": "+"
+        },
+        {
+          "id": "requests.sessions.Session.cookies",
+          "section": "field",
+          "status": "none",
+          "text": "cookies",
+          "visibility": "+"
+        },
+        {
+          "id": "requests.sessions.Session.adapters",
+          "section": "field",
+          "status": "none",
+          "text": "adapters: dict[str, HTTPAdapter]",
+          "visibility": "+"
+        },
+        {
+          "id": "requests.sessions.Session.__init__",
+          "section": "method",
+          "status": "implemented",
+          "text": "__init__()",
+          "visibility": "+"
+        },
+        {
+          "id": "requests.sessions.Session.prepare_request",
+          "section": "method",
+          "status": "implemented",
+          "text": "prepare_request(request)",
+          "visibility": "+"
+        },
+        {
+          "hasNote": true,
+          "id": "requests.sessions.Session.request",
+          "section": "method",
+          "status": "implemented",
+          "text": "request(method, url, params=None, data=None, headers=None, cookies=None, files=None, auth=None, timeout=None, allow_redirects=True, proxies=None, hooks=None, stream=None, verify=None, cert=None, json=None)",
+          "visibility": "+"
+        },
+        {
+          "id": "requests.sessions.Session.get",
+          "section": "method",
+          "status": "implemented",
+          "text": "get(url, **kwargs)",
+          "visibility": "+"
+        },
+        {
+          "id": "requests.sessions.Session.options",
+          "section": "method",
+          "status": "implemented",
+          "text": "options(url, **kwargs)",
+          "visibility": "+"
+        },
+        {
+          "id": "requests.sessions.Session.head",
+          "section": "method",
+          "status": "implemented",
+          "text": "head(url, **kwargs)",
+          "visibility": "+"
+        },
+        {
+          "id": "requests.sessions.Session.post",
+          "section": "method",
+          "status": "implemented",
+          "text": "post(url, data=None, json=None, **kwargs)",
+          "visibility": "+"
+        },
+        {
+          "id": "requests.sessions.Session.put",
+          "section": "method",
+          "status": "implemented",
+          "text": "put(url, data=None, **kwargs)",
+          "visibility": "+"
+        },
+        {
+          "id": "requests.sessions.Session.patch",
+          "section": "method",
+          "status": "implemented",
+          "text": "patch(url, data=None, **kwargs)",
+          "visibility": "+"
+        },
+        {
+          "id": "requests.sessions.Session.delete",
+          "section": "method",
+          "status": "implemented",
+          "text": "delete(url, **kwargs)",
+          "visibility": "+"
+        },
+        {
+          "git": "modified",
+          "id": "requests.sessions.Session.send",
+          "section": "method",
+          "status": "implemented",
+          "text": "send(request, **kwargs)",
+          "visibility": "+"
+        },
+        {
+          "id": "requests.sessions.Session.merge_environment_settings",
+          "section": "method",
+          "status": "implemented",
+          "text": "merge_environment_settings(url, proxies, stream, verify, cert)",
+          "visibility": "+"
+        },
+        {
+          "id": "requests.sessions.Session.get_adapter",
+          "section": "method",
+          "status": "implemented",
+          "text": "get_adapter(url)",
+          "visibility": "+"
+        },
+        {
+          "id": "requests.sessions.Session.close",
+          "section": "method",
+          "status": "implemented",
+          "text": "close()",
+          "visibility": "+"
+        },
+        {
+          "id": "requests.sessions.Session.mount",
+          "section": "method",
+          "status": "implemented",
+          "text": "mount(prefix, adapter)",
+          "visibility": "+"
+        },
+        {
+          "draft": "added",
+          "id": "requests.sessions.Session.retry_later",
+          "section": "method",
+          "status": "stub",
+          "text": "retry_later(delay: float) → None",
+          "visibility": "+"
+        }
+      ],
+      "navigable": true,
+      "progress": {
+        "implemented": 15,
+        "total": 16
+      },
+      "status": "partial",
+      "tooltip": "A Requests session.\nProvides cookie persistence, connection-pooling, and configuration."
+    },
+    {
+      "id": "requests.sessions#functions",
+      "kind": "module-functions",
+      "label": "sessions",
+      "members": [
+        {
+          "id": "requests.sessions.merge_setting",
+          "section": "method",
+          "status": "implemented",
+          "text": "merge_setting(request_setting, session_setting, dict_class=OrderedDict)",
+          "visibility": "+"
+        },
+        {
+          "id": "requests.sessions.merge_hooks",
+          "section": "method",
+          "status": "implemented",
+          "text": "merge_hooks(request_hooks, session_hooks, dict_class=OrderedDict)",
+          "visibility": "+"
+        },
+        {
+          "id": "requests.sessions.session",
+          "section": "method",
+          "status": "implemented",
+          "text": "session() → Session",
+          "visibility": "+"
+        }
+      ],
+      "navigable": false,
+      "progress": {
+        "implemented": 3,
+        "total": 3
+      },
+      "status": "implemented",
+      "stereotype": "module"
+    },
+    {
+      "fqn": "requests.adapters.HTTPAdapter",
+      "id": "requests.adapters.HTTPAdapter",
+      "kind": "external",
+      "label": "HTTPAdapter",
+      "navigable": true,
+      "status": "implemented",
+      "subtitle": "requests.adapters"
+    }
+  ],
+  "scope": {
+    "fqn": "requests.sessions",
+    "kind": "module"
+  },
+  "scopeKey": "module:requests.sessions",
+  "title": "sessions.py"
+}

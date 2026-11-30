@@ -1,0 +1,339 @@
+{
+  "language": "python",
+  "sourceRoots": [
+    "."
+  ],
+  "elements": [
+    {
+      "id": "proto",
+      "kind": "module",
+      "name": "proto",
+      "location": {
+        "file": "proto.py",
+        "range": {
+          "startLine": 0,
+          "startCol": 0,
+          "endLine": 23,
+          "endCol": 0
+        },
+        "nameRange": {
+          "startLine": 0,
+          "startCol": 0,
+          "endLine": 0,
+          "endCol": 0
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "status": "implemented",
+      "progress": {
+        "implemented": 1,
+        "total": 1
+      }
+    },
+    {
+      "id": "proto.Closeable",
+      "kind": "interface",
+      "name": "Closeable",
+      "parent": "proto",
+      "location": {
+        "file": "proto.py",
+        "range": {
+          "startLine": 4,
+          "startCol": 0,
+          "endLine": 6,
+          "endCol": 11
+        },
+        "nameRange": {
+          "startLine": 4,
+          "startCol": 6,
+          "endLine": 4,
+          "endCol": 15
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "status": "abstract",
+      "signatureHash": "70ebce3bc83dcc95",
+      "progress": {
+        "implemented": 0,
+        "total": 0
+      }
+    },
+    {
+      "id": "proto.Closeable.close",
+      "kind": "method",
+      "name": "close",
+      "parent": "proto.Closeable",
+      "location": {
+        "file": "proto.py",
+        "range": {
+          "startLine": 5,
+          "startCol": 4,
+          "endLine": 6,
+          "endCol": 11
+        },
+        "nameRange": {
+          "startLine": 5,
+          "startCol": 8,
+          "endLine": 5,
+          "endCol": 13
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "params": [],
+      "status": "abstract",
+      "signatureHash": "56cf4496bdb0b71d",
+      "bodyHash": "6eae3a5b062c6d0d",
+      "returnType": "None"
+    },
+    {
+      "id": "proto.Readable",
+      "kind": "interface",
+      "name": "Readable",
+      "parent": "proto",
+      "location": {
+        "file": "proto.py",
+        "range": {
+          "startLine": 9,
+          "startCol": 0,
+          "endLine": 13,
+          "endCol": 18
+        },
+        "nameRange": {
+          "startLine": 9,
+          "startCol": 6,
+          "endLine": 9,
+          "endCol": 14
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "status": "abstract",
+      "signatureHash": "da1b619cdcd6b565",
+      "progress": {
+        "implemented": 0,
+        "total": 0
+      }
+    },
+    {
+      "id": "proto.Readable.name",
+      "kind": "field",
+      "name": "name",
+      "parent": "proto.Readable",
+      "location": {
+        "file": "proto.py",
+        "range": {
+          "startLine": 10,
+          "startCol": 4,
+          "endLine": 10,
+          "endCol": 13
+        },
+        "nameRange": {
+          "startLine": 10,
+          "startCol": 4,
+          "endLine": 10,
+          "endCol": 8
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "fieldScope": "class",
+      "status": "none",
+      "type": "str",
+      "signatureHash": "be48421dea80b1c1"
+    },
+    {
+      "id": "proto.Readable.read",
+      "kind": "method",
+      "name": "read",
+      "parent": "proto.Readable",
+      "location": {
+        "file": "proto.py",
+        "range": {
+          "startLine": 12,
+          "startCol": 4,
+          "endLine": 13,
+          "endCol": 18
+        },
+        "nameRange": {
+          "startLine": 12,
+          "startCol": 8,
+          "endLine": 12,
+          "endCol": 12
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "params": [
+        {
+          "name": "n",
+          "kind": "positional",
+          "type": "int",
+          "default": "-1"
+        }
+      ],
+      "status": "abstract",
+      "signatureHash": "76fa9c749b9f4e4b",
+      "bodyHash": "76484bcf9b3af843",
+      "returnType": "bytes"
+    },
+    {
+      "id": "proto.OnlyFields",
+      "kind": "class",
+      "name": "OnlyFields",
+      "parent": "proto",
+      "location": {
+        "file": "proto.py",
+        "range": {
+          "startLine": 16,
+          "startCol": 0,
+          "endLine": 17,
+          "endCol": 13
+        },
+        "nameRange": {
+          "startLine": 16,
+          "startCol": 6,
+          "endLine": 16,
+          "endCol": 16
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "status": "none",
+      "signatureHash": "d73990574ddcc6c1",
+      "progress": {
+        "implemented": 0,
+        "total": 0
+      }
+    },
+    {
+      "id": "proto.OnlyFields.size",
+      "kind": "field",
+      "name": "size",
+      "parent": "proto.OnlyFields",
+      "location": {
+        "file": "proto.py",
+        "range": {
+          "startLine": 17,
+          "startCol": 4,
+          "endLine": 17,
+          "endCol": 13
+        },
+        "nameRange": {
+          "startLine": 17,
+          "startCol": 4,
+          "endLine": 17,
+          "endCol": 8
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "fieldScope": "class",
+      "status": "none",
+      "type": "int",
+      "signatureHash": "aa59ccfe10f1f494"
+    },
+    {
+      "id": "proto.File",
+      "kind": "class",
+      "name": "File",
+      "parent": "proto",
+      "location": {
+        "file": "proto.py",
+        "range": {
+          "startLine": 20,
+          "startCol": 0,
+          "endLine": 22,
+          "endCol": 23
+        },
+        "nameRange": {
+          "startLine": 20,
+          "startCol": 6,
+          "endLine": 20,
+          "endCol": 10
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "status": "implemented",
+      "signatureHash": "946b347652e6d36f",
+      "progress": {
+        "implemented": 1,
+        "total": 1
+      }
+    },
+    {
+      "id": "proto.File.close",
+      "kind": "method",
+      "name": "close",
+      "parent": "proto.File",
+      "location": {
+        "file": "proto.py",
+        "range": {
+          "startLine": 21,
+          "startCol": 4,
+          "endLine": 22,
+          "endCol": 23
+        },
+        "nameRange": {
+          "startLine": 21,
+          "startCol": 8,
+          "endLine": 21,
+          "endCol": 13
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "params": [],
+      "status": "implemented",
+      "signatureHash": "56cf4496bdb0b71d",
+      "bodyHash": "745a4fd1cb21962c",
+      "returnType": "None"
+    }
+  ],
+  "children": {
+    "": [
+      "proto"
+    ],
+    "proto": [
+      "proto.Closeable",
+      "proto.Readable",
+      "proto.OnlyFields",
+      "proto.File"
+    ],
+    "proto.Closeable": [
+      "proto.Closeable.close"
+    ],
+    "proto.File": [
+      "proto.File.close"
+    ],
+    "proto.OnlyFields": [
+      "proto.OnlyFields.size"
+    ],
+    "proto.Readable": [
+      "proto.Readable.name",
+      "proto.Readable.read"
+    ]
+  },
+  "relations": [
+    {
+      "id": "realization:proto.File->proto.Closeable",
+      "kind": "realization",
+      "from": "proto.File",
+      "to": "proto.Closeable"
+    }
+  ],
+  "diagnostics": []
+}

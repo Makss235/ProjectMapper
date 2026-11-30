@@ -1,0 +1,42 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "ProjectMapper manifest (.diagrams/manifest.json)",
+  "type": "object",
+  "required": ["version", "language", "diagrams"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "version": {
+      "const": 1
+    },
+    "language": {
+      "const": "python"
+    },
+    "sourceRoots": {
+      "description": "Source roots relative to the workspace root; overrides auto-detection.",
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "exclude": {
+      "description": "Glob patterns added to projectMapper.exclude.",
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "diagrams": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "type", "title", "file"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+          "type": { "const": "uml-class" },
+          "title": { "type": "string", "minLength": 1 },
+          "file": { "type": "string", "pattern": "^diagrams/[^/\\\\]+\\.json$" }
+        }
+      }
+    }
+  }
+}

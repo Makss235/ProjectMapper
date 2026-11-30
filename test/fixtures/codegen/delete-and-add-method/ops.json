@@ -1,0 +1,17 @@
+{
+  "ops": [
+    {
+      "op": "delete",
+      "id": "op-d",
+      "target": "m.Session.send"
+    },
+    {
+      "op": "addMethod",
+      "id": "op-ping",
+      "owner": "m.Session",
+      "name": "ping",
+      "params": [],
+      "kind": "instance"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+classDiagram
+  class Priced {
+    <<interface>>
+    +price() float*
+  }
+  class Product {
+    +sku: str
+    +title: str
+    +base_price: float
+    +#95;#95;init#95;#95;(sku: str, base_price: float) None
+    +price() float
+  }
+  class Order {
+    +product: Optional~Product~
+    +items: list~Product~
+    +#95;#95;init#95;#95;(product: Optional~Product~=None) None
+    +total() float
+    +cancel() None
+  }
+  class OrderService
+  Order --> "*" Product : items
+  Order --> "0..1" Product : product
+  OrderService --> "*" Order : orders
+  Priced <|.. Product

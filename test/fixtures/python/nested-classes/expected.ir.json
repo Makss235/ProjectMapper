@@ -1,0 +1,299 @@
+{
+  "language": "python",
+  "sourceRoots": [
+    "."
+  ],
+  "elements": [
+    {
+      "id": "outer",
+      "kind": "module",
+      "name": "outer",
+      "location": {
+        "file": "outer.py",
+        "range": {
+          "startLine": 0,
+          "startCol": 0,
+          "endLine": 24,
+          "endCol": 0
+        },
+        "nameRange": {
+          "startLine": 0,
+          "startCol": 0,
+          "endLine": 0,
+          "endCol": 0
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "status": "partial",
+      "progress": {
+        "implemented": 4,
+        "total": 5
+      }
+    },
+    {
+      "id": "outer.Outer",
+      "kind": "class",
+      "name": "Outer",
+      "parent": "outer",
+      "location": {
+        "file": "outer.py",
+        "range": {
+          "startLine": 0,
+          "startCol": 0,
+          "endLine": 17,
+          "endCol": 20
+        },
+        "nameRange": {
+          "startLine": 0,
+          "startCol": 6,
+          "endLine": 0,
+          "endCol": 11
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "status": "partial",
+      "signatureHash": "b6327a861372681b",
+      "description": "Outer class.",
+      "descriptionSource": "docstring",
+      "progress": {
+        "implemented": 3,
+        "total": 4
+      }
+    },
+    {
+      "id": "outer.Outer.Inner",
+      "kind": "class",
+      "name": "Inner",
+      "parent": "outer.Outer",
+      "location": {
+        "file": "outer.py",
+        "range": {
+          "startLine": 3,
+          "startCol": 4,
+          "endLine": 9,
+          "endCol": 20
+        },
+        "nameRange": {
+          "startLine": 3,
+          "startCol": 10,
+          "endLine": 3,
+          "endCol": 15
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "status": "partial",
+      "signatureHash": "9a0280c9c4e9921a",
+      "progress": {
+        "implemented": 1,
+        "total": 2
+      }
+    },
+    {
+      "id": "outer.Outer.Inner.work",
+      "kind": "method",
+      "name": "work",
+      "parent": "outer.Outer.Inner",
+      "location": {
+        "file": "outer.py",
+        "range": {
+          "startLine": 4,
+          "startCol": 8,
+          "endLine": 5,
+          "endCol": 20
+        },
+        "nameRange": {
+          "startLine": 4,
+          "startCol": 12,
+          "endLine": 4,
+          "endCol": 16
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "params": [],
+      "status": "implemented",
+      "signatureHash": "61963705410f051d",
+      "bodyHash": "e0e1f9fabfc9d480"
+    },
+    {
+      "id": "outer.Outer.Inner.Deepest",
+      "kind": "class",
+      "name": "Deepest",
+      "parent": "outer.Outer.Inner",
+      "location": {
+        "file": "outer.py",
+        "range": {
+          "startLine": 7,
+          "startCol": 8,
+          "endLine": 9,
+          "endCol": 20
+        },
+        "nameRange": {
+          "startLine": 7,
+          "startCol": 14,
+          "endLine": 7,
+          "endCol": 21
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "status": "stub",
+      "signatureHash": "f69f6ef739b88d15",
+      "progress": {
+        "implemented": 0,
+        "total": 1
+      }
+    },
+    {
+      "id": "outer.Outer.Inner.Deepest.todo",
+      "kind": "method",
+      "name": "todo",
+      "parent": "outer.Outer.Inner.Deepest",
+      "location": {
+        "file": "outer.py",
+        "range": {
+          "startLine": 8,
+          "startCol": 12,
+          "endLine": 9,
+          "endCol": 20
+        },
+        "nameRange": {
+          "startLine": 8,
+          "startCol": 16,
+          "endLine": 8,
+          "endCol": 20
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "params": [],
+      "status": "stub",
+      "signatureHash": "cef0f7f7aa2e4a61",
+      "bodyHash": "9d4e1e23bd5b7270"
+    },
+    {
+      "id": "outer.Outer.make",
+      "kind": "method",
+      "name": "make",
+      "parent": "outer.Outer",
+      "location": {
+        "file": "outer.py",
+        "range": {
+          "startLine": 11,
+          "startCol": 4,
+          "endLine": 12,
+          "endCol": 28
+        },
+        "nameRange": {
+          "startLine": 11,
+          "startCol": 8,
+          "endLine": 11,
+          "endCol": 12
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "params": [],
+      "status": "implemented",
+      "signatureHash": "aed633b49cb9a345",
+      "bodyHash": "1c000747e814367d",
+      "returnType": "\"Outer.Inner\""
+    },
+    {
+      "id": "outer.Outer.build",
+      "kind": "method",
+      "name": "build",
+      "parent": "outer.Outer",
+      "location": {
+        "file": "outer.py",
+        "range": {
+          "startLine": 14,
+          "startCol": 4,
+          "endLine": 17,
+          "endCol": 20
+        },
+        "nameRange": {
+          "startLine": 14,
+          "startCol": 8,
+          "endLine": 14,
+          "endCol": 13
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "params": [],
+      "status": "implemented",
+      "signatureHash": "09f43437d3b6a544",
+      "bodyHash": "96eee0c23d05fd62"
+    },
+    {
+      "id": "outer.factory",
+      "kind": "function",
+      "name": "factory",
+      "parent": "outer",
+      "location": {
+        "file": "outer.py",
+        "range": {
+          "startLine": 20,
+          "startCol": 0,
+          "endLine": 23,
+          "endCol": 17
+        },
+        "nameRange": {
+          "startLine": 20,
+          "startCol": 4,
+          "endLine": 20,
+          "endCol": 11
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "params": [],
+      "status": "implemented",
+      "signatureHash": "7c541fa8d9a11f67",
+      "bodyHash": "e9777176fe9103f1"
+    }
+  ],
+  "children": {
+    "": [
+      "outer"
+    ],
+    "outer": [
+      "outer.Outer",
+      "outer.factory"
+    ],
+    "outer.Outer": [
+      "outer.Outer.Inner",
+      "outer.Outer.make",
+      "outer.Outer.build"
+    ],
+    "outer.Outer.Inner": [
+      "outer.Outer.Inner.work",
+      "outer.Outer.Inner.Deepest"
+    ],
+    "outer.Outer.Inner.Deepest": [
+      "outer.Outer.Inner.Deepest.todo"
+    ]
+  },
+  "relations": [
+    {
+      "id": "dependency:outer.Outer->outer.Outer.Inner",
+      "kind": "dependency",
+      "from": "outer.Outer",
+      "to": "outer.Outer.Inner"
+    }
+  ],
+  "diagnostics": []
+}

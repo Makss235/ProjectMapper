@@ -1,0 +1,291 @@
+{
+  "language": "python",
+  "sourceRoots": [
+    "."
+  ],
+  "elements": [
+    {
+      "id": "config",
+      "kind": "module",
+      "name": "config",
+      "location": {
+        "file": "config.py",
+        "range": {
+          "startLine": 0,
+          "startCol": 0,
+          "endLine": 12,
+          "endCol": 0
+        },
+        "nameRange": {
+          "startLine": 0,
+          "startCol": 0,
+          "endLine": 0,
+          "endCol": 0
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "status": "none",
+      "progress": {
+        "implemented": 0,
+        "total": 0
+      }
+    },
+    {
+      "id": "config.Config",
+      "kind": "class",
+      "name": "Config",
+      "parent": "config",
+      "location": {
+        "file": "config.py",
+        "range": {
+          "startLine": 3,
+          "startCol": 0,
+          "endLine": 11,
+          "endCol": 21
+        },
+        "nameRange": {
+          "startLine": 3,
+          "startCol": 6,
+          "endLine": 3,
+          "endCol": 12
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "status": "none",
+      "signatureHash": "03095cbbe8717db6",
+      "progress": {
+        "implemented": 0,
+        "total": 0
+      }
+    },
+    {
+      "id": "config.Config.debug",
+      "kind": "field",
+      "name": "debug",
+      "parent": "config.Config",
+      "location": {
+        "file": "config.py",
+        "range": {
+          "startLine": 4,
+          "startCol": 4,
+          "endLine": 4,
+          "endCol": 17
+        },
+        "nameRange": {
+          "startLine": 4,
+          "startCol": 4,
+          "endLine": 4,
+          "endCol": 9
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "fieldScope": "class",
+      "status": "none",
+      "type": "bool",
+      "typeInferred": true,
+      "defaultValue": "False",
+      "signatureHash": "2fed4f57bcbf5171"
+    },
+    {
+      "id": "config.Config.name",
+      "kind": "field",
+      "name": "name",
+      "parent": "config.Config",
+      "location": {
+        "file": "config.py",
+        "range": {
+          "startLine": 5,
+          "startCol": 4,
+          "endLine": 5,
+          "endCol": 21
+        },
+        "nameRange": {
+          "startLine": 5,
+          "startCol": 4,
+          "endLine": 5,
+          "endCol": 8
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "fieldScope": "class",
+      "status": "none",
+      "type": "str",
+      "defaultValue": "\"app\"",
+      "signatureHash": "063d2b53c2b0c579"
+    },
+    {
+      "id": "config.Config.timeout",
+      "kind": "field",
+      "name": "timeout",
+      "parent": "config.Config",
+      "location": {
+        "file": "config.py",
+        "range": {
+          "startLine": 6,
+          "startCol": 4,
+          "endLine": 6,
+          "endCol": 18
+        },
+        "nameRange": {
+          "startLine": 6,
+          "startCol": 4,
+          "endLine": 6,
+          "endCol": 11
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "fieldScope": "class",
+      "status": "none",
+      "type": "float",
+      "signatureHash": "5eca5c81be11062b"
+    },
+    {
+      "id": "config.Config.retries",
+      "kind": "field",
+      "name": "retries",
+      "parent": "config.Config",
+      "location": {
+        "file": "config.py",
+        "range": {
+          "startLine": 7,
+          "startCol": 4,
+          "endLine": 7,
+          "endCol": 30
+        },
+        "nameRange": {
+          "startLine": 7,
+          "startCol": 4,
+          "endLine": 7,
+          "endCol": 11
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "fieldScope": "class",
+      "status": "none",
+      "type": "ClassVar[int]",
+      "defaultValue": "3",
+      "signatureHash": "11dcc79e9da8a6e6"
+    },
+    {
+      "id": "config.Config.a",
+      "kind": "field",
+      "name": "a",
+      "parent": "config.Config",
+      "location": {
+        "file": "config.py",
+        "range": {
+          "startLine": 8,
+          "startCol": 4,
+          "endLine": 8,
+          "endCol": 13
+        },
+        "nameRange": {
+          "startLine": 8,
+          "startCol": 4,
+          "endLine": 8,
+          "endCol": 5
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "fieldScope": "class",
+      "status": "none",
+      "type": "int",
+      "typeInferred": true,
+      "defaultValue": "0",
+      "signatureHash": "8cdb48edf774d095"
+    },
+    {
+      "id": "config.Config.b",
+      "kind": "field",
+      "name": "b",
+      "parent": "config.Config",
+      "location": {
+        "file": "config.py",
+        "range": {
+          "startLine": 8,
+          "startCol": 4,
+          "endLine": 8,
+          "endCol": 13
+        },
+        "nameRange": {
+          "startLine": 8,
+          "startCol": 8,
+          "endLine": 8,
+          "endCol": 9
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "fieldScope": "class",
+      "status": "none",
+      "type": "int",
+      "typeInferred": true,
+      "defaultValue": "0",
+      "signatureHash": "02d543b85e2ba312"
+    },
+    {
+      "id": "config.Config.values",
+      "kind": "field",
+      "name": "values",
+      "parent": "config.Config",
+      "location": {
+        "file": "config.py",
+        "range": {
+          "startLine": 10,
+          "startCol": 4,
+          "endLine": 11,
+          "endCol": 21
+        },
+        "nameRange": {
+          "startLine": 10,
+          "startCol": 4,
+          "endLine": 10,
+          "endCol": 10
+        }
+      },
+      "visibility": "public",
+      "modifiers": {},
+      "decorators": [],
+      "fieldScope": "class",
+      "status": "none",
+      "type": "dict",
+      "typeInferred": true,
+      "defaultValue": "{\"k\": 1, \"j\": 2}",
+      "signatureHash": "94d775eb3e0c0e50"
+    }
+  ],
+  "children": {
+    "": [
+      "config"
+    ],
+    "config": [
+      "config.Config"
+    ],
+    "config.Config": [
+      "config.Config.debug",
+      "config.Config.name",
+      "config.Config.timeout",
+      "config.Config.retries",
+      "config.Config.a",
+      "config.Config.b",
+      "config.Config.values"
+    ]
+  },
+  "relations": [],
+  "diagnostics": []
+}

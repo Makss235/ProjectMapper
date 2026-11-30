@@ -1,0 +1,16 @@
+{
+  "ops": [
+    {
+      "op": "changeFieldType",
+      "id": "op-t1",
+      "target": "m.A.x",
+      "type": "float"
+    },
+    {
+      "op": "changeFieldType",
+      "id": "op-t2",
+      "target": "m.A.y",
+      "type": "Optional[str]"
+    }
+  ]
+}
