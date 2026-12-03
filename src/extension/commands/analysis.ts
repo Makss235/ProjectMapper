@@ -9,7 +9,7 @@ export const UI_STATE_KEY = 'ui';
 
 export async function showIR(indexer: Indexer | undefined): Promise<void> {
   if (!indexer) {
-    void vscode.window.showInformationMessage(t('Project Mapper: open a folder with a Python project first.'));
+    void vscode.window.showInformationMessage(t('Project Mapper: open a project folder first.'));
     return;
   }
   await indexer.whenReady();

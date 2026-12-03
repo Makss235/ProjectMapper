@@ -29,13 +29,17 @@ const logPlugin = {
   },
 };
 
-/** Copies wasm runtime and Python grammar into dist/wasm (they must end up in the .vsix). */
+/** Copies the runtime and language grammars into dist/wasm for the extension and VSIX. */
 function copyWasm() {
   const out = join(root, 'dist', 'wasm');
   mkdirSync(out, { recursive: true });
   const pairs = [
     ['node_modules/web-tree-sitter/web-tree-sitter.wasm', 'tree-sitter.wasm'],
     ['node_modules/tree-sitter-python/tree-sitter-python.wasm', 'tree-sitter-python.wasm'],
+    ['node_modules/tree-sitter-c/tree-sitter-c.wasm', 'tree-sitter-c.wasm'],
+    ['node_modules/tree-sitter-cpp/tree-sitter-cpp.wasm', 'tree-sitter-cpp.wasm'],
+    ['node_modules/tree-sitter-c/LICENSE', 'tree-sitter-c.LICENSE'],
+    ['node_modules/tree-sitter-cpp/LICENSE', 'tree-sitter-cpp.LICENSE'],
   ];
   for (const [from, to] of pairs) {
     const src = join(root, from);
@@ -109,8 +113,7 @@ function findTests(dir) {
 
 /** @returns {import('esbuild').BuildOptions | undefined} */
 function testOptions() {
-  // test/integration (sample project) and test/integration-requests (demo scenario on psf/requests).
-  const entries = [...findTests(join(root, 'test/integration')), ...findTests(join(root, 'test/integration-requests'))];
+  const entries = ['integration', 'integration-requests', 'integration-native'].flatMap((dir) => findTests(join(root, 'test', dir)));
   if (entries.length === 0) return undefined;
   return {
     entryPoints: entries,

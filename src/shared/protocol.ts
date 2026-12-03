@@ -65,6 +65,7 @@ export interface ElementDetails {
   subclasses?: FQN[];
   members?: { fqn: FQN; label: string; status: ImplStatus; section: 'field' | 'method' }[];
   imports?: FQN[]; importedBy?: FQN[];               // module
+  relatedLabels?: Partial<Record<FQN, string>>;
   git?: { mark: GitMark; what?: ('signature' | 'body')[]; removedChildren?: string[] };
   draft?: DraftMark;
 }

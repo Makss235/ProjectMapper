@@ -12,7 +12,7 @@
       "const": 1
     },
     "language": {
-      "const": "python"
+      "enum": ["python", "c", "cpp", "mixed"]
     },
     "sourceRoots": {
       "description": "Source roots relative to the workspace root; overrides auto-detection.",

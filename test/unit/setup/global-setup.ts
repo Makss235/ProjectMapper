@@ -27,6 +27,8 @@ export default function setup(): void {
   const pairs: Array<[string, string]> = [
     ['node_modules/web-tree-sitter/web-tree-sitter.wasm', 'tree-sitter.wasm'],
     ['node_modules/tree-sitter-python/tree-sitter-python.wasm', 'tree-sitter-python.wasm'],
+    ['node_modules/tree-sitter-c/tree-sitter-c.wasm', 'tree-sitter-c.wasm'],
+    ['node_modules/tree-sitter-cpp/tree-sitter-cpp.wasm', 'tree-sitter-cpp.wasm'],
   ];
   for (const [from, to] of pairs) {
     const src = join(root, from);

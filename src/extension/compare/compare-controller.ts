@@ -6,6 +6,7 @@ import { buildDetails } from '../../core/diagrams/details';
 import { createDiagramTypes } from '../../core/diagrams/registry';
 import { normalizeScope, projectScope, scopeExists } from '../../core/diagrams/uml-class/levels';
 import { irDiff, marksForA, marksForB, summarize, type IrDiff } from '../../core/git/ir-diff';
+import { sourceLanguage } from '../../core/languages/files';
 import { SearchIndex } from '../../core/search/search-index';
 import type { DiagramModel, Scope } from '../../shared/diagram-model';
 import type { FQN, ProjectIR } from '../../shared/ir';
@@ -211,7 +212,7 @@ export class CompareController implements vscode.Disposable {
     const b = this.b;
     if (!git || !ix || !a || !b) return;
     const el = b.ir.elements.get(fqn) ?? a.ir.elements.get(fqn);
-    if (!el || !el.location.file.endsWith('.py')) return;
+    if (!el || !sourceLanguage(el.location.file)) return;
     const uri = ix.uriOf(el.location.file);
     const left = git.toGitUri(uri, a.sha);
     const right = b.sha === '' ? uri : git.toGitUri(uri, b.sha);

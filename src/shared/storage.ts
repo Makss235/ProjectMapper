@@ -1,12 +1,12 @@
 // §5.6 — Storage formats: `.diagrams/` in the repository and workspace storage.
 import type { Positions, Scope } from './diagram-model';
 import type { Draft } from './draft';
-import type { Diagnostic, FQN } from './ir';
+import type { Diagnostic, FQN, ProjectIR } from './ir';
 
 // ── §5.6.1 `.diagrams/` (versioned, in the repository) ─────────────────────
 
 export interface Manifest {
-  version: 1; language: 'python'; sourceRoots?: string[]; exclude?: string[];
+  version: 1; language: ProjectIR['language']; sourceRoots?: string[]; exclude?: string[];
   diagrams: { id: string; type: 'uml-class'; title: string; file: string }[];
 }
 export interface CustomDiagram { version: 1; id: string; type: 'uml-class'; title: string; elements: FQN[] }

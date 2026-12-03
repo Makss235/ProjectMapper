@@ -5,6 +5,7 @@ import * as vscode from 'vscode';
 import { irDiff, type ElementDiff, type IrDiff } from '../../core/git/ir-diff';
 import { createProjectIndex } from '../../core/ir/project-index';
 import type { FileIR } from '../../core/languages/adapter';
+import { sourceLanguage } from '../../core/languages/files';
 import type { GitMark } from '../../shared/diagram-model';
 import type { FQN, ProjectIR } from '../../shared/ir';
 import { setContextKey } from '../context-keys';
@@ -16,7 +17,7 @@ import { catFileBatch, gitTopLevel, lsTree, revParse } from './git-cli';
 import type { API, Commit, GitExtension, Ref, Repository } from './git';
 
 const STATUS_DEBOUNCE_MS = 500;
-const GIT_IR_FORMAT = 1;
+const GIT_IR_FORMAT = 2;
 
 export interface RevisionInfo {
   sha: string;
@@ -168,7 +169,7 @@ export class GitAdapter implements vscode.Disposable {
       }
     }
     const cwd = this.top ?? this.ix.rootFolder.uri.fsPath;
-    const repoPaths = (await lsTree(cwd, sha)).filter((p) => p.endsWith('.py'));
+    const repoPaths = (await lsTree(cwd, sha)).filter((p) => sourceLanguage(p) !== undefined);
     const wanted = repoPaths
       .map((p) => ({ repo: p, ws: this.toWorkspacePath(p) }))
       .filter((x): x is { repo: string; ws: string } => x.ws !== undefined && this.ix.exclusionReason(x.ws) === undefined);

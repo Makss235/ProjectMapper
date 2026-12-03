@@ -2,6 +2,7 @@
 import type { FQN, IRElement, ProjectIR } from '../../shared/ir';
 import type { ElementDetails } from '../../shared/protocol';
 import type { Localizer } from '../l10n';
+import { moduleFileName, sourceLanguage } from '../languages/files';
 import { fieldText, signatureText } from './uml-class/member-text';
 
 type IR = Readonly<ProjectIR>;
@@ -10,7 +11,11 @@ export function kindLabel(el: IRElement, l10n: Localizer): string {
   switch (el.kind) {
     case 'package': return l10n.t('package');
     case 'module': return l10n.t('module');
-    case 'class': return el.modifiers.abstract ? l10n.t('abstract class') : el.modifiers.dataclass ? l10n.t('dataclass') : l10n.t('class');
+    case 'class':
+      if (el.nativeKind === 'struct') return l10n.t('struct');
+      if (el.nativeKind === 'union') return l10n.t('union');
+      if (el.nativeKind === 'enum') return l10n.t('enum');
+      return el.modifiers.abstract ? l10n.t('abstract class') : el.modifiers.dataclass ? l10n.t('dataclass') : l10n.t('class');
     case 'interface': return l10n.t('interface');
     case 'function': return l10n.t('function');
     case 'method': return l10n.t('method');
@@ -36,11 +41,11 @@ export interface DetailsContext {
 export function buildDetails(ir: IR, fqn: FQN, l10n: Localizer, ctx: DetailsContext = {}): ElementDetails | null {
   const el = ir.elements.get(fqn);
   if (!el) return null;
-  const isFile = el.location.file.endsWith('.py');
+  const isFile = sourceLanguage(el.location.file) !== undefined;
   const d: ElementDetails = {
     fqn,
     kind: el.kind,
-    name: el.kind === 'module' ? `${el.name}.py` : el.name,
+    name: el.kind === 'module' ? moduleFileName(el) : el.name,
     location: { file: el.location.file, line: isFile ? el.location.nameRange.startLine + 1 : 0 },
     kindLabel: kindLabel(el, l10n),
     status: el.status,
@@ -97,6 +102,11 @@ export function buildDetails(ir: IR, fqn: FQN, l10n: Localizer, ctx: DetailsCont
       if (importedBy.length > 0) d.importedBy = importedBy.sort();
       break;
     }
+  }
+  for (const id of [...(d.imports ?? []), ...(d.importedBy ?? []), ...(d.subclasses ?? [])]) {
+    const target = ir.elements.get(id);
+    if (!target || sourceLanguage(target.location.file) === 'python') continue;
+    (d.relatedLabels ??= {})[id] = target.kind === 'module' ? target.location.file : target.name;
   }
   return d;
 }

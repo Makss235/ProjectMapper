@@ -544,7 +544,7 @@ export function App({ panel }: { panel: 'main' | 'compare' }): JSX.Element {
               />
               {isRootEmpty && (
                 <div className="pm-center-state pm-overlay">
-                  <div>{t('No Python files found. Check the projectMapper.sourceRoots and projectMapper.exclude settings.')}</div>
+                  <div>{t('No Python, C or C++ files found. Check the projectMapper.sourceRoots and projectMapper.exclude settings.')}</div>
                   <a className="pm-button" href="command:workbench.action.openSettings?%5B%22projectMapper%22%5D">{t('Open Settings')}</a>
                 </div>
               )}

@@ -3,6 +3,7 @@
 import type { ChipView, DiagramEdge, DiagramModel, DiagramNode, MemberRow, Scope } from '../../../shared/diagram-model';
 import { ROOT_FQN, type FQN, type IRElement, type IRRelation, type ProjectIR, type RelationKind } from '../../../shared/ir';
 import type { Localizer } from '../../l10n';
+import { moduleFileName, sourceLanguage } from '../../languages/files';
 import type { BuildContext, ViewOptions } from '../diagram-type';
 import { moduleOf, projectScope, scopeKey } from './levels';
 import { fieldText, firstLine, isDunder, signatureText, visibilitySymbol } from './member-text';
@@ -24,7 +25,7 @@ function byName(a: IRElement, b: IRElement): number {
 }
 
 export function nodeLabel(el: IRElement): string {
-  return el.kind === 'module' ? `${el.name}.py` : el.name;
+  return el.kind === 'module' ? moduleFileName(el) : el.name;
 }
 
 /** Classes of a module incl. nested ones (Outer.Inner), in file order. */
@@ -57,24 +58,28 @@ export class UmlModelBuilder {
 
   build(scope: Scope): DiagramModel {
     const base = { diagramType: 'uml-class' as const, scope, scopeKey: scopeKey(scope), irVersion: this.ir.version };
+    const editable = (ids: readonly FQN[]): boolean => this.ir.language === 'python' || this.ir.language === 'mixed' && ids.length > 0 && ids.every((id) => {
+      const el = this.ir.elements.get(id);
+      return !!el && sourceLanguage(el.location.file) === 'python';
+    });
     switch (scope.kind) {
       case 'package':
         return { ...base, level: 'package', ...this.packageLevel(scope.fqn), breadcrumbs: this.breadcrumbs(scope), editable: false };
       case 'module':
-        return { ...base, level: 'module', ...this.moduleLevel(scope.fqn), breadcrumbs: this.breadcrumbs(scope), editable: true };
+        return { ...base, level: 'module', ...this.moduleLevel(scope.fqn), breadcrumbs: this.breadcrumbs(scope), editable: editable([scope.fqn]) };
       case 'class':
-        return { ...base, level: 'class', ...this.classLevel(scope.fqn), breadcrumbs: this.breadcrumbs(scope), editable: true };
+        return { ...base, level: 'class', ...this.classLevel(scope.fqn), breadcrumbs: this.breadcrumbs(scope), editable: editable([scope.fqn]) };
       case 'custom': {
         const d = this.ctx.customDiagram;
         const title = d?.title ?? scope.diagramId;
         return {
-          ...base, level: 'custom', title, ...this.elementsLevel(d?.elements ?? []), editable: true,
+          ...base, level: 'custom', title, ...this.elementsLevel(d?.elements ?? []), editable: editable(d?.elements ?? []),
           breadcrumbs: [{ label: this.l10n.t('Diagrams'), scope }, { label: title, scope }],
         };
       }
       case 'selection': {
         const title = this.l10n.t('Selected elements');
-        return { ...base, level: 'selection', title, ...this.elementsLevel(scope.fqns), editable: true, breadcrumbs: [{ label: title, scope }] };
+        return { ...base, level: 'selection', title, ...this.elementsLevel(scope.fqns), editable: editable(scope.fqns), breadcrumbs: [{ label: title, scope }] };
       }
     }
   }
@@ -299,15 +304,17 @@ export class UmlModelBuilder {
   private classNode(cls: IRElement, withMembers: boolean): DiagramNode {
     const n = this.nodeBase(cls, cls.kind === 'interface' ? 'interface' : 'class');
     n.navigable = true;
-    if (cls.parent !== undefined && isClassLike(this.ir.elements.get(cls.parent))) {
-      n.label = cls.id.slice((moduleOf(this.ir, cls.id) ?? '').length + 1);
+    const python = sourceLanguage(cls.location.file) === 'python';
+    const mod = moduleOf(this.ir, cls.id);
+    if (python && cls.parent !== undefined && isClassLike(this.ir.elements.get(cls.parent))) {
+      n.label = cls.id.slice((mod ?? '').length + 1);
     }
     if (cls.kind === 'interface') n.stereotype = 'interface';
     else if (cls.modifiers.abstract) n.stereotype = 'abstract';
     else if (cls.modifiers.dataclass) n.stereotype = 'dataclass';
+    else if (cls.nativeKind) n.stereotype = cls.nativeKind;
     if (cls.externalBases && cls.externalBases.length > 0) n.externalBases = [...cls.externalBases];
-    const mod = moduleOf(this.ir, cls.id);
-    if (mod !== undefined) n.subtitle = mod;
+    if (mod !== undefined) n.subtitle = python ? mod : cls.location.file;
     if (withMembers) n.members = this.members(cls);
     return n;
   }
@@ -316,8 +323,9 @@ export class UmlModelBuilder {
     const n = this.nodeBase(cls, 'external');
     n.navigable = true;
     const mod = moduleOf(this.ir, cls.id);
-    if (mod !== undefined) n.subtitle = mod;
+    if (mod !== undefined) n.subtitle = sourceLanguage(cls.location.file) === 'python' ? mod : cls.location.file;
     if (cls.kind === 'interface') n.stereotype = 'interface';
+    else if (cls.nativeKind) n.stereotype = cls.nativeKind;
     return n;
   }
 

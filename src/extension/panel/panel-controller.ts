@@ -318,7 +318,7 @@ avigate call. */
   private async addDraftOp(op: DraftOp): Promise<ValidationResult> {
     const draft = this.analysis.draft;
     const ix = this.analysis.indexer;
-    if (!draft || !ix) return { errors: [t('Project Mapper: open a folder with a Python project first.')], warnings: [] };
+    if (!draft || !ix) return { errors: [t('Project Mapper: open a project folder first.')], warnings: [] };
     if (op.op === 'addClass' && op.module === '') {
       // FR-C1.2: on custom / selection diagrams the module is chosen with a QuickPick.
       const module = await this.pickModule();
@@ -343,7 +343,7 @@ avigate call. */
     const ix = this.analysis.indexer;
     const draft = this.analysis.draft;
     if (!ix || !draft) return undefined;
-    const modules = [...ix.index.ir.elements.values()].filter((e) => e.kind === 'module' || (e.kind === 'package' && e.location.file.endsWith('.py')));
+    const modules = [...ix.index.ir.elements.values()].filter((e) => (e.kind === 'module' || e.kind === 'package') && e.location.file.endsWith('.py'));
     const items = modules.map((m) => ({ label: m.kind === 'module' ? `${m.name}.py` : `${m.name}/__init__.py`, description: m.id, fqn: m.id })).sort((a, b) => a.description.localeCompare(b.description));
     const newItem = { label: `$(add) ${t('New module…')}`, description: '', fqn: '' };
     const picked = await vscode.window.showQuickPick([newItem, ...items], { title: t('Module for the new class'), matchOnDescription: true });

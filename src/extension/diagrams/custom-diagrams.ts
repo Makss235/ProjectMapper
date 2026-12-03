@@ -24,7 +24,7 @@ export class CustomDiagrams {
   constructor(private readonly ix: Indexer) {}
 
   private manifest(): Manifest {
-    return this.ix.currentManifest ?? { version: 1, language: 'python', diagrams: [] };
+    return this.ix.currentManifest ?? { version: 1, language: this.ix.index.ir.language, diagrams: [] };
   }
 
   private async writeManifest(m: Manifest): Promise<void> {

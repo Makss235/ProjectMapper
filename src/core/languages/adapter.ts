@@ -2,7 +2,7 @@
 // The interfaces below are copied from the ТЗ verbatim; auxiliary types (ImportBinding, RawRef,
 // RawTypeRef, ResolveResult, ResolvesExternalBases) are not defined by the ТЗ and are specified here.
 import type { Draft, DraftOp, ValidationResult } from '../../shared/draft';
-import type { Diagnostic, FQN, IRElement, IRRelation, ProjectIR, Range } from '../../shared/ir';
+import type { Diagnostic, FQN, IRElement, IRRelation, ProjectIR, Range, SourceLanguage } from '../../shared/ir';
 
 export interface ParseContext {
   sourceRoots: string[];       // относительные пути
@@ -17,6 +17,15 @@ export interface FileIR {
   rawTypeRefs: Map<FQN, RawTypeRef[]>;    // поле/метод → имена типов
   parseOk: boolean;            // false, если ошибка задела объявления (FR-A1.8)
   diagnostics: Diagnostic[];
+  native?: NativeFile;
+}
+
+export interface NativeFile {
+  language: 'c' | 'cpp';
+  includes: Array<{ path: string; quoted: boolean }>;
+  scopes: Record<FQN, string>;
+  aliases: Record<string, string>;
+  definitions: Array<{ name: string; signature: string; bodyHash: string }>;
 }
 export interface TextEdit { file: string; range: Range; newText: string; label: string; opId: string }
 export interface FileCreate { file: string; contents: string; label: string; opId: string }
@@ -24,8 +33,8 @@ export interface TextEditPlan { edits: TextEdit[]; creates: FileCreate[] }
 export interface FileTextProvider { getText(file: string): Promise<string>; eol(file: string): '\n' | '\r\n' }
 
 export interface LanguageAdapter {
-  readonly id: 'python';
-  readonly fileGlobs: string[];                    // ['**/*.py']
+  readonly id: SourceLanguage | 'mixed';
+  readonly fileGlobs: string[];
   init(wasmDir: string): Promise<void>;
   parseFile(path: string, text: string, ctx: ParseContext): FileIR;
   resolve(files: ReadonlyMap<string, FileIR>, ctx: ParseContext): IRRelation[];
@@ -110,6 +119,7 @@ export interface ResolveResult {
   /** class FQN → texts of bases that did not resolve to project classes (FR-A1.4 `externalBases`),
    *  excluding `object`, `ABC`, `Protocol`, `Generic[...]`. */
   externalBases: Map<FQN, string[]>;
+  implementations?: Map<FQN, string>;
 }
 
 /** Optional adapter capability used by ProjectIndex to fill `IRElement.externalBases`. */

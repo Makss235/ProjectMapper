@@ -11,6 +11,7 @@ export interface SerializedFileIR {
   rawTypeRefs: Array<[FQN, RawTypeRef[]]>;
   parseOk: boolean;
   diagnostics: FileIR['diagnostics'];
+  native?: FileIR['native'];
 }
 
 export function serializeFileIR(f: FileIR): SerializedFileIR {
@@ -23,6 +24,7 @@ export function serializeFileIR(f: FileIR): SerializedFileIR {
     rawTypeRefs: [...f.rawTypeRefs],
     parseOk: f.parseOk,
     diagnostics: f.diagnostics,
+    ...(f.native ? { native: f.native } : {}),
   };
 }
 
@@ -39,6 +41,7 @@ export function deserializeFileIR(s: SerializedFileIR): FileIR {
     rawTypeRefs: new Map(Array.isArray(s.rawTypeRefs) ? s.rawTypeRefs : []),
     parseOk: s.parseOk !== false,
     diagnostics: Array.isArray(s.diagnostics) ? s.diagnostics : [],
+    ...(s.native ? { native: s.native } : {}),
   };
 }
 

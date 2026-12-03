@@ -2,6 +2,7 @@
 // Contract: fields must not be changed without explicit approval (ТЗ §0.3 п.3).
 
 export type FQN = string; // "requests.sessions.Session.request"
+export type SourceLanguage = 'python' | 'c' | 'cpp';
 
 /** FQN of the virtual project root (scope `package:` when there is no single root package). */
 export const ROOT_FQN: FQN = '';
@@ -53,6 +54,8 @@ export interface IRElement {
   signatureHash?: string;                     // FR-A1.9
   bodyHash?: string;
   hasSyntaxError?: boolean;                   // module: показан по последней успешной версии
+  nativeKind?: 'struct' | 'union' | 'enum';
+  nativeQualifiers?: string;
 }
 
 export type RelationKind = 'inheritance' | 'realization' | 'association' | 'dependency' | 'import';
@@ -71,7 +74,7 @@ export interface Diagnostic { file: string; message: string; range?: Range; seve
 
 export interface ProjectIR {
   version: number;             // монотонно растёт при каждом изменении
-  language: 'python';
+  language: SourceLanguage | 'mixed';
   sourceRoots: string[];
   elements: Map<FQN, IRElement>;
   children: Map<FQN, FQN[]>;   // индекс детей, упорядочен по позиции в файле

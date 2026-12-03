@@ -4,7 +4,8 @@ import * as vscode from 'vscode';
 import { createProjectIndex, deserializeIndexedFile, serializeIndexedFile, type IndexedFile, type ProjectIndexImpl } from '../core/ir/project-index';
 import type { SerializedIndexedFile } from '../core/ir/project-index';
 import type { FileIR, ParseContext } from '../core/languages/adapter';
-import { PythonAdapter } from '../core/languages/python';
+import { SOURCE_GLOB, sourceLanguage } from '../core/languages/files';
+import { WorkspaceAdapter } from '../core/languages/workspace';
 import { PYTHON_TEST_GLOBS } from '../core/languages/python/defaults';
 import { createParseContext, detectSourceRoots } from '../core/languages/python/modules';
 import { createGlobSet, type GlobSet } from '../core/util/glob';
@@ -18,7 +19,7 @@ import { decodeText } from './storage/storage-fs';
 import { createVscodeFs } from './storage/vscode-fs';
 import { IR_CACHE_FILE, IR_CACHE_FORMAT, WorkspaceStorage } from './storage/workspace-storage';
 import { relativeUriPath } from './uri-path';
-import { PythonFileWatcher, type FileEventBatch } from './watcher';
+import { SourceFileWatcher, type FileEventBatch } from './watcher';
 
 export const PARSE_BATCH = 50;
 /** NFR-01: yield to the extension host at least every 50 ms while parsing. */
@@ -52,7 +53,7 @@ function filesExclude(scope: vscode.Uri): string[] {
 
 export class Indexer implements vscode.Disposable {
   readonly index: ProjectIndexImpl;
-  private readonly pyAdapter = new PythonAdapter(localizer());
+  private readonly workspaceAdapter = new WorkspaceAdapter(localizer());
   private readonly workspaceStorage: WorkspaceStorage;
   private readonly repo: RepoStorage;
   private readonly disposables: vscode.Disposable[] = [];
@@ -80,7 +81,7 @@ export class Indexer implements vscode.Disposable {
       log.warn(`${f.path} is invalid and is ignored: ${f.errors.join('; ')}`);
       void vscode.window.showWarningMessage(t('Project Mapper: {0} is invalid and is ignored. See the log for details.', f.path));
     });
-    this.index = createProjectIndex(this.pyAdapter, createParseContext(['.']), localizer());
+    this.index = createProjectIndex(this.workspaceAdapter, createParseContext(['.']), localizer());
     this.index.onDidChange(() => this.scheduleCacheWrite());
   }
 
@@ -93,8 +94,8 @@ export class Indexer implements vscode.Disposable {
     this.setManifest(await this.repo.readManifest());
   }
 
-  get adapter(): PythonAdapter {
-    return this.pyAdapter;
+  get adapter(): WorkspaceAdapter {
+    return this.workspaceAdapter;
   }
 
   /** Re-parses files from their current document text right away (after applying a draft). */
@@ -143,8 +144,8 @@ export class Indexer implements vscode.Disposable {
   }
 
   /** Why a workspace-relative file is not analysed (undefined if it is). */
-  exclusionReason(path: string): 'notPython' | 'excluded' | undefined {
-    if (!path.endsWith('.py')) return 'notPython';
+  exclusionReason(path: string): 'unsupported' | 'excluded' | undefined {
+    if (!sourceLanguage(path)) return 'unsupported';
     if (this.config?.excluded.matches(path)) return 'excluded';
     return undefined;
   }
@@ -166,7 +167,7 @@ export class Indexer implements vscode.Disposable {
   /** Starts watching and runs the initial load. `dropCache`: ignore and delete `ir-cache.json`. */
   start(opts: { dropCache?: boolean } = {}): Promise<void> {
     this.disposables.push(
-      new PythonFileWatcher((batch) => void this.enqueue('watcher', () => this.applyEvents(batch))),
+      new SourceFileWatcher((batch) => void this.enqueue('watcher', () => this.applyEvents(batch))),
       vscode.workspace.onDidSaveTextDocument((doc) => void this.enqueue('save', () => this.onSaved(doc))),
       vscode.workspace.onDidChangeConfiguration((e) => {
         const keys = ['projectMapper.sourceRoots', 'projectMapper.exclude', 'projectMapper.includeTests', 'files.exclude'];
@@ -207,7 +208,8 @@ export class Indexer implements vscode.Disposable {
 
   private async initialLoad(dropCache: boolean): Promise<void> {
     const started = Date.now();
-    await this.pyAdapter.init(vscode.Uri.joinPath(this.context.extensionUri, 'dist', 'wasm').fsPath);
+    await this.workspaceAdapter.init(vscode.Uri.joinPath(this.context.extensionUri, 'dist', 'wasm').fsPath);
+    if (this.disposed) { this.workspaceAdapter.dispose(); return; }
     this.setManifest(await this.repo.readManifest());
     if (dropCache) await this.workspaceStorage.delete(IR_CACHE_FILE);
     const cache = dropCache ? undefined : await this.workspaceStorage.readIrCache(this.extensionVersion);
@@ -247,10 +249,10 @@ export class Indexer implements vscode.Disposable {
     return relativeUriPath(this.root.uri, uri, process.platform === 'win32');
   }
 
-  private async findPythonFiles(excludePatterns: readonly string[]): Promise<Map<string, vscode.Uri>> {
+  private async findSourceFiles(excludePatterns: readonly string[]): Promise<Map<string, vscode.Uri>> {
     const simple = excludePatterns.filter((p) => !/[{}]/.test(p));
     const exclude = simple.length > 0 ? `{${simple.join(',')}}` : null;
-    const uris = await vscode.workspace.findFiles(new vscode.RelativePattern(this.root, '**/*.py'), exclude);
+    const uris = await vscode.workspace.findFiles(new vscode.RelativePattern(this.root, SOURCE_GLOB), exclude);
     const out = new Map<string, vscode.Uri>();
     for (const u of uris) {
       const p = this.relPath(u);
@@ -267,7 +269,7 @@ export class Indexer implements vscode.Disposable {
     const started = Date.now();
     if (opts.rereadManifest) this.setManifest(await this.repo.readManifest());
     const pre = this.computeConfig(undefined);
-    const found = await this.findPythonFiles(pre.excludePatterns);
+    const found = await this.findSourceFiles(pre.excludePatterns);
     const config = this.computeConfig([...found.keys()]);
     for (const p of [...found.keys()]) if (config.excluded.matches(p)) found.delete(p);
     const rootsChanged = !sameList(this.index.parseContext.sourceRoots, config.sourceRoots) || this.config === undefined && this.index.ir.elements.size === 0;
@@ -344,7 +346,7 @@ export class Indexer implements vscode.Disposable {
   /** NFR-09: an error in one file does not stop the analysis of the others. */
   private parseSafe(path: string, text: string, ctx: ParseContext): FileIR | undefined {
     try {
-      return this.pyAdapter.parseFile(path, text, ctx);
+      return this.workspaceAdapter.parseFile(path, text, ctx);
     } catch (err) {
       log.error(`failed to parse ${path}`, err);
       return undefined;
@@ -354,7 +356,7 @@ export class Indexer implements vscode.Disposable {
   // ── incremental updates ──────────────────────────────────────────────────
 
   private inScope(path: string | undefined): path is string {
-    return path !== undefined && path.endsWith('.py') && !!this.config && !this.config.excluded.matches(path);
+    return path !== undefined && sourceLanguage(path) !== undefined && !!this.config && !this.config.excluded.matches(path);
   }
 
   private async onSaved(doc: vscode.TextDocument): Promise<void> {
@@ -447,6 +449,6 @@ export class Indexer implements vscode.Disposable {
     this.disposed = true;
     for (const d of this.disposables) d.dispose();
     this.manifestEmitter.dispose();
-    this.pyAdapter.dispose();
+    this.workspaceAdapter.dispose();
   }
 }

@@ -107,9 +107,9 @@ export function Inspector({ details, model, actions, readOnly = false }: { detai
           {d.decorators.length > 0 && <><dt>{t('Decorators')}</dt><dd>{d.decorators.map((x) => <code key={x} className="pm-deco">@{x}</code>)}</dd></>}
           {d.kind !== 'module' && d.kind !== 'package' && <><dt>{t('Visibility')}</dt><dd>{d.visibility === 'public' ? t('public') : d.visibility === 'protected' ? t('protected') : t('private')}</dd></>}
           {d.bases && <><dt>{t('Bases')}</dt><dd>{d.bases.map((b) => (b.fqn ? <button key={b.label} type="button" className="pm-link" onClick={() => b.fqn && actions.onShowElement(b.fqn)} aria-label={b.label} title={b.fqn}>{b.label}</button> : <span key={b.label} className="pm-muted">{b.label} </span>))}</dd></>}
-          {d.subclasses && <><dt>{t('Subclasses')}</dt><dd>{d.subclasses.map((s) => <button key={s} type="button" className="pm-link" onClick={() => actions.onShowElement(s)} aria-label={s} title={s}>{short(s)}</button>)}</dd></>}
-          {d.imports && <><dt>{t('Imports')}</dt><dd>{d.imports.map((s) => <button key={s} type="button" className="pm-link" onClick={() => actions.onShowElement(s)} aria-label={s} title={s}>{s}</button>)}</dd></>}
-          {d.importedBy && <><dt>{t('Imported by')}</dt><dd>{d.importedBy.map((s) => <button key={s} type="button" className="pm-link" onClick={() => actions.onShowElement(s)} aria-label={s} title={s}>{s}</button>)}</dd></>}
+          {d.subclasses && <><dt>{t('Subclasses')}</dt><dd>{d.subclasses.map((s) => <button key={s} type="button" className="pm-link" onClick={() => actions.onShowElement(s)} aria-label={d.relatedLabels?.[s] ?? s} title={d.relatedLabels?.[s] ?? s}>{d.relatedLabels?.[s] ?? short(s)}</button>)}</dd></>}
+          {d.imports && <><dt>{t('Imports')}</dt><dd>{d.imports.map((s) => <button key={s} type="button" className="pm-link" onClick={() => actions.onShowElement(s)} aria-label={d.relatedLabels?.[s] ?? s} title={d.relatedLabels?.[s] ?? s}>{d.relatedLabels?.[s] ?? s}</button>)}</dd></>}
+          {d.importedBy && <><dt>{t('Imported by')}</dt><dd>{d.importedBy.map((s) => <button key={s} type="button" className="pm-link" onClick={() => actions.onShowElement(s)} aria-label={d.relatedLabels?.[s] ?? s} title={d.relatedLabels?.[s] ?? s}>{d.relatedLabels?.[s] ?? s}</button>)}</dd></>}
           {d.location.file && <><dt>{t('File')}</dt><dd><code>{d.location.file}{d.location.line > 0 ? `:${d.location.line}` : ''}</code></dd></>}
         </dl>
         {isCallable && d.params && d.params.length > 0 && (

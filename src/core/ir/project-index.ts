@@ -255,6 +255,9 @@ export class ProjectIndexImpl implements ProjectIndex {
       }
     }
 
+    const languages = new Set([...effective.values()].map((f) => f.native?.language ?? 'python'));
+    ir.language = languages.size > 1 ? 'mixed' : [...languages][0] ?? 'python';
+
     // Relations and external bases.
     if (hasResolveWithDetails(this.adapter)) {
       const res = this.adapter.resolveWithDetails(effective, this.ctx);
@@ -262,6 +265,13 @@ export class ProjectIndexImpl implements ProjectIndex {
       for (const [cls, bases] of res.externalBases) {
         const el = elements.get(cls);
         if (el && bases.length > 0) el.externalBases = [...bases];
+      }
+      for (const [id, bodyHash] of res.implementations ?? []) {
+        const member = elements.get(id);
+        if (member?.status === 'stub') {
+          member.status = 'implemented';
+          member.bodyHash = bodyHash;
+        }
       }
     } else {
       ir.relations = this.adapter.resolve(effective, this.ctx);
@@ -326,7 +336,7 @@ export class ProjectIndexImpl implements ProjectIndex {
 
 /** Compares the fields of an element that depend on other files (resolution, aggregates, syntax). */
 function sameDerived(a: IRElement, b: IRElement): boolean {
-  if (a.status !== b.status || a.hasSyntaxError !== b.hasSyntaxError || a.parent !== b.parent || a.location.file !== b.location.file) return false;
+  if (a.status !== b.status || a.bodyHash !== b.bodyHash || a.hasSyntaxError !== b.hasSyntaxError || a.parent !== b.parent || a.location.file !== b.location.file) return false;
   if ((a.progress?.implemented ?? -1) !== (b.progress?.implemented ?? -1) || (a.progress?.total ?? -1) !== (b.progress?.total ?? -1)) return false;
   const ea = a.externalBases;
   const eb = b.externalBases;

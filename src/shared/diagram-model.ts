@@ -51,7 +51,7 @@ export interface DiagramNode {
   kind: NodeKind;
   label: string;
   subtitle?: string;           // локализованная строка ("4 класса", "«abstract»", "requests.adapters")
-  stereotype?: 'interface' | 'abstract' | 'dataclass' | 'module';
+  stereotype?: 'interface' | 'abstract' | 'dataclass' | 'module' | 'struct' | 'union' | 'enum';
   status: ImplStatus;
   progress?: { implemented: number; total: number };
   chips?: ChipView[];          // module/package-карточки

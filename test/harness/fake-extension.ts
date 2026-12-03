@@ -26,7 +26,7 @@ declare global {
 
 const json = window.PM_IR;
 const ir: ProjectIR = {
-  version: 1, language: 'python', sourceRoots: json.sourceRoots,
+  version: 1, language: json.language, sourceRoots: json.sourceRoots,
   elements: new Map(json.elements.map((e) => [e.id, e])),
   children: new Map(Object.entries(json.children)),
   relations: json.relations, diagnostics: json.diagnostics,

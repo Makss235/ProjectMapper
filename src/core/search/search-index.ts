@@ -2,6 +2,7 @@
 import MiniSearch from 'minisearch';
 import type { ElementKind, FQN, ImplStatus, IRChange, IRElement, ProjectIR } from '../../shared/ir';
 import type { SearchHit } from '../../shared/protocol';
+import { moduleFileName } from '../languages/files';
 
 export const SEARCH_LIMIT = 50;
 
@@ -17,9 +18,9 @@ interface SearchDoc {
   detail: string;
 }
 
-/** Display label of an element: modules get `.py`, `__init__.py` packages — the package name. */
+/** Display label of an element: modules use their file names, `__init__.py` packages — the package name. */
 export function elementLabel(el: IRElement): string {
-  return el.kind === 'module' ? `${el.name}.py` : el.name;
+  return el.kind === 'module' ? moduleFileName(el) : el.name;
 }
 
 /** Splits identifiers so that `HTTPAdapter` is found by `adapter` and `get_redirect` by `redirect`. */

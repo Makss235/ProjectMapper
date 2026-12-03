@@ -38,13 +38,13 @@
   "cmd.toggleTests": "Показать / скрыть тесты",
   "container.changes": "Изменения диаграмм",
   "container.structure": "Project Mapper",
-  "description": "UML-диаграммы классов для Python-проектов в обе стороны: живые диаграммы по коду и заготовки кода по диаграммам.",
+  "description": "UML-диаграммы для проектов на Python, C и C++. Генерация заготовок Python-кода по диаграмме.",
   "displayName": "Project Mapper",
   "view.diagrams": "Диаграммы",
   "view.draft": "Черновик",
   "view.modules": "Модули",
   "welcome.emptyDraft": "Изменений нет. Включите режим редактирования на диаграмме, чтобы проектировать классы.\n[Открыть карту проекта](command:projectMapper.openMap)",
   "welcome.noDiagrams": "Пользовательских диаграмм пока нет.\n[Новая диаграмма](command:projectMapper.newDiagram)",
-  "welcome.noFolder": "Откройте папку с Python-проектом.\n[Открыть папку](command:vscode.openFolder)",
-  "welcome.noPython": "Python-файлы не найдены. Проверьте настройки projectMapper.sourceRoots и projectMapper.exclude.\n[Открыть настройки](command:workbench.action.openSettings?%5B%22projectMapper%22%5D)"
+  "welcome.noFolder": "Откройте папку с проектом на Python, C или C++.\n[Открыть папку](command:vscode.openFolder)",
+  "welcome.noPython": "Файлы Python, C или C++ не найдены. Проверьте настройки projectMapper.sourceRoots и projectMapper.exclude.\n[Открыть настройки](command:workbench.action.openSettings?%5B%22projectMapper%22%5D)"
 }

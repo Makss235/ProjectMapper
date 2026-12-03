@@ -18,6 +18,10 @@ const REQUIRED = [
   'extension/media/icon-light.svg',
   'extension/dist/wasm/tree-sitter.wasm',
   'extension/dist/wasm/tree-sitter-python.wasm',
+  'extension/dist/wasm/tree-sitter-c.wasm',
+  'extension/dist/wasm/tree-sitter-cpp.wasm',
+  'extension/dist/wasm/tree-sitter-c.LICENSE',
+  'extension/dist/wasm/tree-sitter-cpp.LICENSE',
   'extension/schemas/manifest.schema.json',
   'extension/l10n/bundle.l10n.ru.json',
 ];
@@ -60,16 +64,27 @@ if (missing.length > 0) {
 
 const dir = mkdtempSync(join(tmpdir(), 'pm-vsix-'));
 try {
-  for (const name of ['tree-sitter.wasm', 'tree-sitter-python.wasm']) writeFileSync(join(dir, name), entries.get(`extension/dist/wasm/${name}`)());
+  const examples = {
+    python: ['class A(B):\n    def f(self) -> None:\n        pass\n', 'class_definition'],
+    c: ['struct A { int x; };\n', 'struct_specifier'],
+    cpp: ['namespace demo { class A : public B { int f() const; }; }\n', 'namespace_definition'],
+  };
+  for (const name of ['tree-sitter.wasm', ...Object.keys(examples).map((lang) => `tree-sitter-${lang}.wasm`)]) {
+    writeFileSync(join(dir, name), entries.get(`extension/dist/wasm/${name}`)());
+  }
   const require = createRequire(join(root, 'package.json'));
   const { Parser, Language } = require('web-tree-sitter');
   await Parser.init({ locateFile: () => join(dir, 'tree-sitter.wasm') });
   const parser = new Parser();
-  parser.setLanguage(await Language.load(join(dir, 'tree-sitter-python.wasm')));
-  const tree = parser.parse('class A(B):\n    def f(self) -> None:\n        pass\n');
-  const ok = tree.rootNode.firstNamedChild?.type === 'class_definition' && !tree.rootNode.hasError;
-  if (!ok) throw new Error(`unexpected parse result: ${tree.rootNode.toString()}`);
-  console.log(`✔ ${vsix}: ${entries.size} files, tree-sitter wasm from the package parses Python`);
+  for (const [lang, [source, expected]] of Object.entries(examples)) {
+    parser.setLanguage(await Language.load(join(dir, `tree-sitter-${lang}.wasm`)));
+    const tree = parser.parse(source);
+    const ok = tree?.rootNode.firstNamedChild?.type === expected && !tree.rootNode.hasError;
+    if (!ok) throw new Error(`unexpected ${lang} parse result: ${tree?.rootNode.toString()}`);
+    tree.delete();
+  }
+  parser.delete();
+  console.log(`✔ ${vsix}: ${entries.size} files, packaged grammars parse Python, C and C++`);
 } catch (err) {
   console.error(`✘ ${vsix}: packaged tree-sitter does not work:`, err);
   process.exitCode = 1;

@@ -1,30 +1,31 @@
-// FR-A1.10 — file events: `FileSystemWatcher('**/*.py')` create/change/delete are collected for
+// FR-A1.10 — source-file create/change/delete events are collected for
 // 300 ms (debounce) and handed over as one batch. Folder deletions are caught by a second watcher.
 import * as vscode from 'vscode';
+import { SOURCE_GLOB } from '../core/languages/files';
 
 export const WATCH_DEBOUNCE_MS = 300;
 
 export interface FileEventBatch {
-  /** Created or changed `.py` files. */
+  /** Created or changed source files. */
   changed: vscode.Uri[];
   /** Deleted files or folders (a folder removes everything under it). */
   deleted: vscode.Uri[];
 }
 
-export class PythonFileWatcher implements vscode.Disposable {
+export class SourceFileWatcher implements vscode.Disposable {
   private readonly disposables: vscode.Disposable[] = [];
   private changed = new Map<string, vscode.Uri>();
   private deleted = new Map<string, vscode.Uri>();
   private timer: ReturnType<typeof setTimeout> | undefined;
 
   constructor(private readonly onBatch: (batch: FileEventBatch) => void, private readonly delayMs = WATCH_DEBOUNCE_MS) {
-    const py = vscode.workspace.createFileSystemWatcher('**/*.py');
+    const source = vscode.workspace.createFileSystemWatcher(SOURCE_GLOB);
     const any = vscode.workspace.createFileSystemWatcher('**/*', true, true, false);
     this.disposables.push(
-      py, any,
-      py.onDidCreate((u) => this.add(u, false)),
-      py.onDidChange((u) => this.add(u, false)),
-      py.onDidDelete((u) => this.add(u, true)),
+      source, any,
+      source.onDidCreate((u) => this.add(u, false)),
+      source.onDidChange((u) => this.add(u, false)),
+      source.onDidDelete((u) => this.add(u, true)),
       any.onDidDelete((u) => this.add(u, true)),
     );
   }

@@ -5,7 +5,7 @@ export const MAX_DEFAULT_LENGTH = 12;
 
 function paramText(p: Param, shortDefaults: boolean): string {
   const prefix = p.kind === 'varargs' ? '*' : p.kind === 'kwargs' ? '**' : '';
-  const type = p.type !== undefined ? `: ${p.type}` : '';
+  const type = p.type !== undefined ? p.name ? `: ${p.type}` : p.type : '';
   let def = '';
   if (p.default !== undefined) def = `=${shortDefaults && p.default.length > MAX_DEFAULT_LENGTH ? '…' : p.default}`;
   return `${prefix}${p.name}${type}${def}`;
@@ -30,7 +30,7 @@ export function paramsText(params: readonly Param[], shortDefaults = true): stri
 /** `name(p1, p2: T, p3=…) → R` */
 export function signatureText(el: IRElement, shortDefaults = true): string {
   const ret = el.returnType !== undefined ? ` → ${el.returnType}` : '';
-  return `${el.name}(${paramsText(el.params ?? [], shortDefaults)})${ret}`;
+  return `${el.name}(${paramsText(el.params ?? [], shortDefaults)})${el.nativeQualifiers ? ` ${el.nativeQualifiers}` : ''}${ret}`;
 }
 
 /** `name: T` (no type → just the name). */

@@ -17,6 +17,7 @@ const common = {
 
 const configs = [
   { ...common, label: 'integration', files: 'out/test/integration/**/*.test.js', workspaceFolder: './test/fixtures/sample-project' },
+  { ...common, label: 'native', files: 'out/test/integration-native/**/*.test.js', workspaceFolder: './test/fixtures/native-project' },
 ];
 if (existsSync('./.cache/requests/src/requests/sessions.py')) {
   configs.push({ ...common, label: 'requests', files: 'out/test/integration-requests/**/*.test.js', workspaceFolder: './.cache/requests' });

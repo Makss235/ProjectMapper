@@ -38,13 +38,13 @@
   "cmd.toggleTests": "Show / Hide Tests",
   "container.changes": "Diagram Changes",
   "container.structure": "Project Mapper",
-  "description": "Round-trip UML class diagrams for Python projects: live diagrams from code and code skeletons from diagrams.",
+  "description": "UML diagrams for Python, C and C++ projects. Generate Python code skeletons from diagrams.",
   "displayName": "Project Mapper",
   "view.diagrams": "Diagrams",
   "view.draft": "Draft",
   "view.modules": "Modules",
   "welcome.emptyDraft": "No changes. Turn on edit mode on the diagram to design classes.\n[Open Project Map](command:projectMapper.openMap)",
   "welcome.noDiagrams": "No custom diagrams yet.\n[New Diagram](command:projectMapper.newDiagram)",
-  "welcome.noFolder": "Open a folder with a Python project.\n[Open Folder](command:vscode.openFolder)",
-  "welcome.noPython": "No Python files found. Check the projectMapper.sourceRoots and projectMapper.exclude settings.\n[Open Settings](command:workbench.action.openSettings?%5B%22projectMapper%22%5D)"
+  "welcome.noFolder": "Open a folder with a Python, C or C++ project.\n[Open Folder](command:vscode.openFolder)",
+  "welcome.noPython": "No Python, C or C++ files found. Check the projectMapper.sourceRoots and projectMapper.exclude settings.\n[Open Settings](command:workbench.action.openSettings?%5B%22projectMapper%22%5D)"
 }

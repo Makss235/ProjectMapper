@@ -1,14 +1,17 @@
 # Project Mapper
 
-Round-trip UML class diagrams for Python projects in VS Code.
+Interactive UML diagrams for Python, C and C++ projects in VS Code.
 
 - **Code → Diagram.** The project is parsed with tree-sitter into an intermediate model (IR); the
   Panel shows an interactive class diagram with the levels *project → module → class*. The diagram
   is updated when files are saved and shows the implementation status of every method
   (implemented / stub / abstract) and the progress of classes, modules and packages.
-- **Diagram → Code.** Design classes on the diagram: changes are collected in a *draft* and, after
+- **Diagram → Code (Python).** Design classes on the diagram: changes are collected in a *draft* and, after
   confirmation in Refactor Preview, only the headers (classes, methods, fields, bases) are inserted
   into the code with a stub body (`# TODO: Not implemented` + `pass`).
+- **C and C++.** Source and header files can share a workspace with Python files. Native diagrams
+  show functions, classes, structs, unions and enums, with members, project-local includes,
+  C++ inheritance and relationships inferred from declared types.
 
 Screenshots: `docs/SCREENSHOTS.md` in the repository.
 
@@ -84,8 +87,10 @@ takes ≈ 0.37 s in the webview.
 
 ## Limitations
 
-- Python only (3.x syntax up to 3.12); UML class diagrams only (other diagram types are shown as
+- Python (3.x syntax up to 3.12), C and C++; UML class diagrams only (other diagram types are shown as
   “soon”). Analysis is static: code is never executed.
+- C and C++ diagrams are read-only. Native resolution uses declarations and workspace includes
+  without running a compiler, expanding macros or applying compilation database flags.
 - One workspace folder is analysed at a time (*Select Project Folder…* switches it).
 - Identity of elements is the FQN: a rename or a move is shown as a removal plus an addition.
 - Renaming code elements needs a rename provider for Python (e.g. Pylance); signatures can only be

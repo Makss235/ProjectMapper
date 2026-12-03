@@ -5,6 +5,7 @@ import type { SearchHit } from '../../shared/protocol';
 import type { Analysis } from '../analysis';
 import { t } from '../l10n';
 import { iconId } from '../tree/modules-tree';
+import { sourceLanguage } from '../../core/languages/files';
 
 const SEARCH_DEBOUNCE_MS = 150;
 
@@ -25,7 +26,7 @@ export async function goToCode(analysis: Analysis, fqn: FQN | undefined, panelCo
     return;
   }
   const uri = ix.uriOf(el.location.file);
-  if (!el.location.file.endsWith('.py')) {
+  if (!sourceLanguage(el.location.file)) {
     await vscode.commands.executeCommand('revealInExplorer', uri);
     return;
   }
@@ -49,7 +50,7 @@ function hitItem(hit: SearchHit, el: IRElement | undefined): HitItem {
 export async function findElement(analysis: Analysis, open: (fqn: FQN) => Promise<void>): Promise<void> {
   const ix = analysis.indexer;
   if (!ix) {
-    void vscode.window.showInformationMessage(t('Project Mapper: open a folder with a Python project first.'));
+    void vscode.window.showInformationMessage(t('Project Mapper: open a project folder first.'));
     return;
   }
   await ix.whenReady();
@@ -93,7 +94,7 @@ export async function revealInDiagram(analysis: Analysis, open: (fqn: FQN) => Pr
   const path = ix.relativePath(editor.document.uri);
   const reason = path === undefined ? 'outside' : ix.exclusionReason(path);
   if (path === undefined || reason !== undefined) {
-    const why = reason === 'excluded' ? t('it matches the exclusions (projectMapper.exclude, files.exclude or test patterns)') : reason === 'notPython' ? t('it is not a Python file') : t('it is outside the analysed folder');
+    const why = reason === 'excluded' ? t('it matches the exclusions (projectMapper.exclude, files.exclude or test patterns)') : reason === 'unsupported' ? t('it is not a supported source file') : t('it is outside the analysed folder');
     void vscode.window.showInformationMessage(t('File is not analysed: {0}', why));
     return;
   }
