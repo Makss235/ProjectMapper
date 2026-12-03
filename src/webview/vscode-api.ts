@@ -6,6 +6,7 @@ export interface WebviewState {
   scopeKey?: string;
   viewport?: { x: number; y: number; zoom: number };
   selected?: string | null;
+  toolbarExpanded?: boolean;
 }
 
 interface VsCodeApi {

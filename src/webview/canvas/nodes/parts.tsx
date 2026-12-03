@@ -1,6 +1,7 @@
 // Small building blocks of nodes: status dot (FR-B5.3), git badge, progress bar.
 import type { GitMark } from '../../../shared/diagram-model';
 import type { ImplStatus } from '../../../shared/ir';
+import { Icon } from '../../icons/Icon';
 import { t } from '../../l10n';
 
 export function statusText(status: ImplStatus): string {
@@ -20,8 +21,8 @@ export function StatusDot({ status }: { status: ImplStatus }): JSX.Element | nul
 
 export function GitBadge({ mark }: { mark?: GitMark }): JSX.Element | null {
   if (!mark) return null;
-  const letter = mark === 'added' ? 'A' : mark === 'modified' ? 'M' : 'D';
-  return <span className={`pm-git pm-git-${mark}`}>{letter}</span>;
+  const label = mark === 'added' ? t('Added') : mark === 'modified' ? t('Modified') : t('Removed');
+  return <Icon name={`diff-${mark}`} className={`pm-git pm-git-${mark}`} label={label} />;
 }
 
 export function ProgressBar({ progress }: { progress?: { implemented: number; total: number } }): JSX.Element | null {

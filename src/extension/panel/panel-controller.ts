@@ -24,7 +24,7 @@ import type { Indexer } from '../indexer';
 import { locale, localizer, t, webviewStrings } from '../l10n';
 import { log } from '../log';
 import { readSettings, toViewSettings } from '../settings';
-import { buildHtml, localResourceRoots } from './html';
+import { buildHtml, localResourceRoots, panelIconPath } from './html';
 import { PositionsStore } from './positions-store';
 import { isScope, parseToExtension } from './protocol-guards';
 
@@ -213,7 +213,7 @@ avigate call. */
     this.panel = panel;
     this.ready = false;
     this.queue = [];
-    panel.iconPath = vscode.Uri.joinPath(this.context.extensionUri, 'media', 'icon.svg');
+    panel.iconPath = panelIconPath(this.context.extensionUri);
     panel.webview.html = buildHtml(panel.webview, this.context.extensionUri, { panel: 'main', title: t('Project Mapper'), lang: locale() });
     this.panelDisposables.push(
       panel.webview.onDidReceiveMessage((raw: unknown) => this.onMessage(raw)),

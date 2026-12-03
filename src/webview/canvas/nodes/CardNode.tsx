@@ -1,5 +1,6 @@
 // §7.3 PackageNode / ModuleNode: card with name, subtitle, chips (2 columns, max 8), progress bar.
 import type { NodeProps } from '@xyflow/react';
+import { Icon, kindIcons } from '../../icons/Icon';
 import { t } from '../../l10n';
 import { useCanvas, type NodeData } from '../context';
 import { HiddenHandles } from './handles';
@@ -23,10 +24,10 @@ export function CardNode({ data }: NodeProps & { data: NodeData }): JSX.Element 
     >
       <HiddenHandles />
       <div className="pm-card-header">
-        <span className={`codicon-like pm-kind-icon pm-kind-${node.kind}`} aria-hidden="true" />
+        <Icon name={node.kind === 'package' ? kindIcons.package : kindIcons.module} className="pm-kind-icon" />
         <span className="pm-card-title">{node.label}</span>
-        {node.hasSyntaxError && <span className="pm-warn" title={t('Syntax error: the last successfully parsed version is shown')}>⚠</span>}
-        {node.hasNote && <span className="pm-note-mark" title={t('Has a note')}>📝</span>}
+        {node.hasSyntaxError && <Icon name="warning" className="pm-warn" label={t('Syntax error: the last successfully parsed version is shown')} />}
+        {node.hasNote && <Icon name="note" className="pm-note-mark" label={t('Has a note')} />}
         <GitBadge mark={node.git} />
       </div>
       {node.subtitle && <div className="pm-card-subtitle">{node.subtitle}</div>}

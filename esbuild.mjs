@@ -74,7 +74,7 @@ const webviewOptions = {
   sourcemap: production ? false : 'inline',
   minify: production,
   define: { 'process.env.NODE_ENV': production ? '"production"' : '"development"' },
-  loader: { '.svg': 'text' },
+  loader: { '.svg': 'dataurl' },
   logLevel: 'warning',
   plugins: [logPlugin],
 };

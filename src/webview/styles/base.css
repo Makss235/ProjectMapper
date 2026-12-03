@@ -3,6 +3,16 @@
   color-scheme: light dark;
 }
 
+body.vscode-light,
+body.vscode-high-contrast-light {
+  color-scheme: light;
+}
+
+body.vscode-dark,
+body.vscode-high-contrast {
+  color-scheme: dark;
+}
+
 html,
 body,
 #root {
@@ -39,14 +49,6 @@ body {
   border-bottom: 1px solid var(--vscode-panel-border);
   box-sizing: border-box;
   flex: none;
-}
-
-.pm-logo {
-  width: 24px;
-  height: 24px;
-  border-radius: 6px;
-  background: var(--vscode-editorWidget-background);
-  border: 1px solid var(--vscode-panel-border);
 }
 
 .pm-title {

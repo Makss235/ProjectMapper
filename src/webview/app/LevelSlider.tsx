@@ -3,6 +3,7 @@
 // changes the level (down → descend target, up → parent). Custom / selection: zoom only.
 import { useRef } from 'react';
 import type { Level } from '../../shared/diagram-model';
+import { Icon } from '../icons/Icon';
 import { t } from '../l10n';
 
 const LEVELS: Array<{ level: Level; label: () => string }> = [
@@ -56,7 +57,7 @@ export function LevelSlider(p: LevelSliderProps): JSX.Element {
 
   return (
     <div className="pm-slider" role="group" aria-label={t('Level and zoom')}>
-      <button type="button" className="pm-icon-btn" onClick={p.onZoomOut} aria-label={t('Zoom out')} title={t('Zoom out')}>−</button>
+      <button type="button" className="pm-icon-btn" onClick={p.onZoomOut} aria-label={t('Zoom out')} title={t('Zoom out')}><Icon name="zoom-out" /></button>
       <div className="pm-slider-body">
         <div
           ref={track}
@@ -105,8 +106,8 @@ export function LevelSlider(p: LevelSliderProps): JSX.Element {
           </div>
         )}
       </div>
-      <button type="button" className="pm-icon-btn" onClick={p.onZoomIn} aria-label={t('Zoom in')} title={t('Zoom in')}>+</button>
-      <button type="button" className="pm-icon-btn" onClick={p.onFit} aria-label={t('Fit to view')} title={t('Fit to view')}>⤢</button>
+      <button type="button" className="pm-icon-btn" onClick={p.onZoomIn} aria-label={t('Zoom in')} title={t('Zoom in')}><Icon name="zoom-in" /></button>
+      <button type="button" className="pm-icon-btn" onClick={p.onFit} aria-label={t('Fit to view')} title={t('Fit to view')}><Icon name="screen-full" /></button>
     </div>
   );
 }

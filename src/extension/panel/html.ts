@@ -11,6 +11,13 @@ export function localResourceRoots(extensionUri: vscode.Uri): vscode.Uri[] {
   return [vscode.Uri.joinPath(extensionUri, 'dist', 'webview'), vscode.Uri.joinPath(extensionUri, 'assets')];
 }
 
+export function panelIconPath(extensionUri: vscode.Uri): { light: vscode.Uri; dark: vscode.Uri } {
+  return {
+    light: vscode.Uri.joinPath(extensionUri, 'media', 'icon-light.svg'),
+    dark: vscode.Uri.joinPath(extensionUri, 'media', 'icon-dark.svg'),
+  };
+}
+
 export function contentSecurityPolicy(webview: vscode.Webview, nonce: string): string {
   const src = webview.cspSource;
   return [

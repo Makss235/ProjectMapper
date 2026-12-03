@@ -8,6 +8,7 @@ import { PROTOCOL_VERSION, type ElementDetails, type SearchHit, type ToWebview, 
 import { Canvas, MAX_ZOOM, MIN_ZOOM, type CanvasHandle } from '../canvas/Canvas';
 import type { CanvasActions, MenuTarget } from '../canvas/context';
 import { Inspector } from '../inspector/Inspector';
+import { Icon } from '../icons/Icon';
 import { setStrings, t } from '../l10n';
 import { getState, onMessage, post, setState } from '../vscode-api';
 import { ContextMenu, type MenuItem } from './ContextMenu';
@@ -501,7 +502,7 @@ export function App({ panel }: { panel: 'main' | 'compare' }): JSX.Element {
       {editing.message && (
         <div className={`pm-banner${editing.message.error ? ' pm-warning' : ''}`} role={editing.message.error ? 'alert' : 'status'}>
           {editing.message.text}
-          <button type="button" className="pm-icon-btn" onClick={editing.clearMessage} aria-label={t('Close')} title={t('Close')}>×</button>
+          <button type="button" className="pm-icon-btn" onClick={editing.clearMessage} aria-label={t('Close')} title={t('Close')}><Icon name="close" /></button>
         </div>
       )}
       {layoutError !== null && (
@@ -602,8 +603,8 @@ export function App({ panel }: { panel: 'main' | 'compare' }): JSX.Element {
               }}
             />
             <div className="pm-inspector-head">
-              <span>{t('Details')}</span>
-              <button type="button" className="pm-icon-btn" onClick={() => setInspectorOpen(false)} aria-label={t('Collapse the inspector')} title={t('Collapse the inspector')}>⇥</button>
+              <h2>{t('Details')}</h2>
+              <button type="button" className="pm-icon-btn" onClick={() => setInspectorOpen(false)} aria-label={t('Collapse the inspector')} title={t('Collapse the inspector')}><Icon name="layout-sidebar-right-off" /></button>
             </div>
             <Inspector
               details={details}
@@ -622,7 +623,7 @@ export function App({ panel }: { panel: 'main' | 'compare' }): JSX.Element {
             />
           </aside>
         ) : (
-          <button type="button" className="pm-inspector-collapsed" onClick={() => setInspectorOpen(true)} aria-label={t('Show the inspector')} title={t('Show the inspector')}>⇤</button>
+          <button type="button" className="pm-icon-btn pm-inspector-collapsed" onClick={() => setInspectorOpen(true)} aria-label={t('Show the inspector')} title={t('Show the inspector')}><Icon name="layout-sidebar-right" /></button>
         )}
       </div>
       {editing.form && <FormDialog spec={editing.form} onClose={editing.closeForm} />}

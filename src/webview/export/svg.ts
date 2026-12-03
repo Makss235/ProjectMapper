@@ -91,7 +91,7 @@ function textColor(el: Element, p: Palette): string {
 
 const TEXT_SELECTOR = [
   '.pm-card-title', '.pm-card-subtitle', '.pm-chip-label', '.pm-chip-more', '.pm-stereotype', '.pm-class-name', '.pm-count', '.pm-extends',
-  '.pm-vis', '.pm-row-text', '.pm-more', '.pm-external-name > span', '.pm-external-module', '.pm-missing-name', '.pm-missing-note', '.pm-warn', '.pm-git',
+  '.pm-vis', '.pm-row-text', '.pm-more', '.pm-external-name > span', '.pm-external-module', '.pm-missing-name', '.pm-missing-note',
 ].join(',');
 
 /**
@@ -174,6 +174,22 @@ export function buildSvg(nodes: readonly ExportNode[], edgeElements: readonly SV
       const color = statusColor(cls, p);
       parts.push(color ? `<circle cx="${cx}" cy="${cy}" r="4" fill="${color}"/>` : `<circle cx="${cx}" cy="${cy}" r="3.25" fill="none" stroke="${p.abstract}" stroke-width="1.5"/>`);
     }
+    // Keep the node glyphs alongside the measured text in standalone SVG and PNG exports.
+    for (const icon of el.querySelectorAll('svg.pm-icon')) {
+      const b = rel(icon);
+      let color = p.text;
+      if (icon.classList.contains('pm-git')) color = statusGit(icon, p);
+      else if (icon.matches('.pm-warn, .pm-draft-conflict')) color = p.stub;
+      else if (icon.classList.contains('pm-note-mark')) color = p.link;
+      const transform = `translate(${b.x} ${b.y}) scale(${b.width / 16} ${b.height / 16})`;
+      for (const path of icon.querySelectorAll('path')) {
+        const d = path.getAttribute('d');
+        if (!d) continue;
+        const fillRule = path.getAttribute('fill-rule') === 'evenodd' ? ' fill-rule="evenodd"' : '';
+        parts.push(`<path d="${escapeXml(d)}" transform="${transform}" fill="${color}"${fillRule}/>`);
+      }
+    }
+
     // Texts.
     for (const t of el.querySelectorAll(TEXT_SELECTOR)) {
       const text = t.textContent ?? '';
@@ -195,7 +211,7 @@ export function buildSvg(nodes: readonly ExportNode[], edgeElements: readonly SV
       const x = centered ? n.x + n.width / 2 : b.x;
       const y = b.y + b.height / 2 + size * 0.35;
       const underline = t.closest('.pm-static') && t.classList.contains('pm-row-text');
-      const color = t.classList.contains('pm-git') ? statusGit(t, p) : t.classList.contains('pm-missing-note') ? p.stub : textColor(t, p);
+      const color = t.classList.contains('pm-missing-note') ? p.stub : textColor(t, p);
       parts.push(`<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" font-size="${size}" font-weight="${weight}"${italic ? ' font-style="italic"' : ''}${mono ? ' font-family="Consolas, Menlo, monospace"' : ''}${centered ? ' text-anchor="middle"' : ''}${underline ? ' text-decoration="underline"' : ''}${t.classList.contains('pm-missing-name') ? ' text-decoration="line-through"' : ''} fill="${color}">${escapeXml(shown)}</text>`);
     }
   }

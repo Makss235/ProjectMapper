@@ -14,7 +14,7 @@ import type { Analysis } from '../analysis';
 import type { GitAdapter } from '../git/git-adapter';
 import { locale, localizer, t, webviewStrings } from '../l10n';
 import { log } from '../log';
-import { buildHtml, localResourceRoots } from '../panel/html';
+import { buildHtml, localResourceRoots, panelIconPath } from '../panel/html';
 import { parseToExtension } from '../panel/protocol-guards';
 import { readSettings, toViewSettings } from '../settings';
 
@@ -108,7 +108,7 @@ export class CompareController implements vscode.Disposable {
     const panel = vscode.window.createWebviewPanel(COMPARE_VIEW_TYPE, title, vscode.ViewColumn.Active, { enableScripts: true, retainContextWhenHidden: false, localResourceRoots: localResourceRoots(this.context.extensionUri) });
     this.panel = panel;
     this.ready = false;
-    panel.iconPath = vscode.Uri.joinPath(this.context.extensionUri, 'media', 'icon.svg');
+    panel.iconPath = panelIconPath(this.context.extensionUri);
     panel.webview.html = buildHtml(panel.webview, this.context.extensionUri, { panel: 'compare', title, lang: locale() });
     this.disposables.push(
       panel.webview.onDidReceiveMessage((raw: unknown) => {

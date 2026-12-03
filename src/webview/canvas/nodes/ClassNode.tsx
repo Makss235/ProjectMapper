@@ -3,6 +3,7 @@
 import type { NodeProps } from '@xyflow/react';
 import { useState } from 'react';
 import type { MemberRow } from '../../../shared/diagram-model';
+import { Icon, kindIcons } from '../../icons/Icon';
 import { t } from '../../l10n';
 import { useCanvas, type NodeData } from '../context';
 import { HiddenHandles } from './handles';
@@ -36,8 +37,8 @@ function Row({ row, nodeId }: { row: MemberRow; nodeId: string }): JSX.Element {
       <span className="pm-vis">{row.visibility}</span>
       <span className={`pm-row-text${row.typeInferred ? ' pm-inferred' : ''}`}>{row.text}</span>
       {row.draft === 'changed' && <span className="pm-draft-dot" title={t('Changed in the draft')}>●</span>}
-      {row.draft === 'conflict' && <span className="pm-draft-conflict" title={t('Conflict with the code')}>⚠</span>}
-      {row.hasNote && <span className="pm-note-mark">📝</span>}
+      {row.draft === 'conflict' && <Icon name="warning" className="pm-draft-conflict" label={t('Conflict with the code')} />}
+      {row.hasNote && <Icon name="note" className="pm-note-mark" label={t('Has a note')} />}
       <GitBadge mark={row.git} />
     </div>
   );
@@ -76,11 +77,12 @@ export function ClassNode({ data }: NodeProps & { data: NodeData }): JSX.Element
       >
         {node.stereotype && <div className="pm-stereotype">«{node.stereotype}»</div>}
         <div className="pm-class-title-row">
+          <Icon name={isFunctions ? kindIcons.function : node.kind === 'interface' ? kindIcons.interface : kindIcons.class} className="pm-kind-icon" />
           <span className={`pm-class-name${abstract ? ' pm-italic' : ''}`}>{node.label}</span>
-          {node.hasNote && <span className="pm-note-mark" title={t('Has a note')}>📝</span>}
+          {node.hasNote && <Icon name="note" className="pm-note-mark" label={t('Has a note')} />}
           <GitBadge mark={node.git} />
           {node.draft === 'changed' && <span className="pm-draft-dot" title={t('Changed in the draft')}>●</span>}
-          {node.draft === 'conflict' && <span className="pm-draft-conflict" title={t('Conflict with the code')}>⚠</span>}
+          {node.draft === 'conflict' && <Icon name="warning" className="pm-draft-conflict" label={t('Conflict with the code')} />}
           <span className="pm-spacer" />
           {node.status !== 'none' && <StatusDot status={node.status} />}
           {node.progress && node.progress.total > 0 && <span className="pm-count">{node.progress.implemented}/{node.progress.total}</span>}

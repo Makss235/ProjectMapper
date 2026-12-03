@@ -2,6 +2,7 @@
 // type), class (name, description), rename. Errors from `draft/validation` are shown in the form.
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import type { ValidationResult } from '../../shared/draft';
+import { Icon } from '../icons/Icon';
 import { t } from '../l10n';
 
 export type MethodKind = 'instance' | 'static' | 'class';
@@ -86,11 +87,14 @@ export function FormDialog({ spec, onClose }: { spec: FormSpec; onClose(): void 
             {!spec.signatureOnly && (
               <>
                 <Field label={t('Kind')}>
-                  <select className="pm-input" value={v.kind as string} onChange={(e) => set({ kind: e.target.value })} aria-label={t('Kind')}>
-                    <option value="instance">{t('instance method')}</option>
-                    <option value="static">{t('static method')}</option>
-                    <option value="class">{t('class method')}</option>
-                  </select>
+                  <span className="pm-select-wrap">
+                    <select className="pm-input" value={v.kind as string} onChange={(e) => set({ kind: e.target.value })} aria-label={t('Kind')}>
+                      <option value="instance">{t('instance method')}</option>
+                      <option value="static">{t('static method')}</option>
+                      <option value="class">{t('class method')}</option>
+                    </select>
+                    <Icon name="chevron-down" />
+                  </span>
                 </Field>
                 <label className="pm-form-check"><input type="checkbox" checked={v.async as boolean} onChange={(e) => set({ async: e.target.checked })} /> async</label>
                 <Field label={t('Description')}><textarea className="pm-input" rows={2} value={v.description as string} onChange={(e) => set({ description: e.target.value })} aria-label={t('Description')} /></Field>

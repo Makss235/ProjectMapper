@@ -1,4 +1,5 @@
 // FR-C1.7 — draft bar in the Panel header: "Draft: N changes, K conflicts", Apply, Discard all.
+import { Icon } from '../icons/Icon';
 import { plural, t } from '../l10n';
 import { post } from '../vscode-api';
 
@@ -9,7 +10,7 @@ export function DraftBar({ state }: { state: DraftState }): JSX.Element | null {
   return (
     <div className="pm-draftbar" role="status">
       <a className="pm-draftbar-text" href="command:workbench.view.extension.projectMapperChanges" title={t('Open the Changes view')}>
-        {state.conflicts > 0 ? '⚠ ' : ''}{t('Draft: {0}', plural(state.count, 'changes'))}
+        {state.conflicts > 0 && <Icon name="warning" className="pm-warning" />} {t('Draft: {0}', plural(state.count, 'changes'))}
         {state.conflicts > 0 && <span className="pm-warning">, {plural(state.conflicts, 'conflicts')}</span>}
       </a>
       <span className="pm-spacer" />

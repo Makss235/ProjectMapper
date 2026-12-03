@@ -8,6 +8,7 @@ import type { FQN } from '../../shared/ir';
 import { Canvas, type CanvasHandle } from '../canvas/Canvas';
 import type { CanvasActions } from '../canvas/context';
 import { Inspector } from '../inspector/Inspector';
+import { Icon } from '../icons/Icon';
 import { setStrings, t } from '../l10n';
 import { onMessage, post } from '../vscode-api';
 import { Breadcrumbs } from './Breadcrumbs';
@@ -117,7 +118,11 @@ export function CompareApp(): JSX.Element {
     <div className="pm-app pm-compare">
       <header className="pm-header">
         <span className="pm-logo" aria-hidden="true" />
-        <span className="pm-title">{state ? `${state.leftLabel} ↔ ${state.rightLabel}` : t('Comparing…')}</span>
+        <span className="pm-title">
+          {state ? (
+            <><span title={state.leftLabel}>{state.leftLabel}</span><Icon name="arrow-swap" /><span title={state.rightLabel}>{state.rightLabel}</span></>
+          ) : t('Comparing…')}
+        </span>
         {state && (
           <span className="pm-compare-summary" title={t('Added · removed · modified')}>
             <span className="pm-git-added">+{state.summary.added}</span> · <span className="pm-git-removed">−{state.summary.removed}</span> · <span className="pm-git-modified">~{state.summary.modified}</span>

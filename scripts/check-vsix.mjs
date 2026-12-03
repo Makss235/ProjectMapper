@@ -14,6 +14,8 @@ const REQUIRED = [
   'extension/package.json',
   'extension/dist/extension.js',
   'extension/dist/webview/webview.js',
+  'extension/media/icon-dark.svg',
+  'extension/media/icon-light.svg',
   'extension/dist/wasm/tree-sitter.wasm',
   'extension/dist/wasm/tree-sitter-python.wasm',
   'extension/schemas/manifest.schema.json',
