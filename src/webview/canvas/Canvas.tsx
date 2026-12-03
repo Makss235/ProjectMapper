@@ -4,18 +4,20 @@
 import {
   applyNodeChanges, MiniMap, ReactFlow, useReactFlow, type Edge, type Node, type NodeChange, type Viewport,
 } from '@xyflow/react';
-import { forwardRef, useCallback, useEffect, useImperativeHandle, useMemo, useRef, useState } from 'react';
+import { forwardRef, useCallback, useEffect, useImperativeHandle, useMemo, useRef, useState, type MouseEvent as ReactMouseEvent } from 'react';
 import type { DiagramModel, DiagramNode, Positions } from '../../shared/diagram-model';
 import type { FQN } from '../../shared/ir';
 import { t } from '../l10n';
-import { CanvasContext, type CanvasActions, type NodeData } from './context';
+import { CanvasContext, selectionKey, type CanvasActions, type NodeData } from './context';
+import { placeEdgeLabels } from './edges/edge-labels';
 import { RoutedEdge, type EdgeData } from './edges/RoutedEdge';
 import { runLayout } from './layout';
 import { MarkerDefs } from './markers';
 import { CardNode } from './nodes/CardNode';
 import { ClassNode } from './nodes/ClassNode';
 import { ExternalNode, MissingNode } from './nodes/SmallNodes';
-import { placeNewNodes, pushDownOverlaps, type Point, type Size } from './placement';
+import { gridPositions, placeNewNodes, pushDownOverlaps, type LayoutResult, type Point, type Rect, type Size } from './placement';
+import { routeEdges } from './routing';
 import { logToExtension } from '../vscode-api';
 
 export const MIN_ZOOM = 0.1;
@@ -76,6 +78,7 @@ export interface CanvasProps {
   /** Changes on every `diagram/show` (a new scope or a re-show), not on `diagram/update`. */
   showToken: number;
   savedPositions: Positions;
+  savedRoutes?: LayoutResult['routes'];
   resetViewport: boolean;
   restoreViewport?: Viewport;
   focus?: FQN;
@@ -88,23 +91,24 @@ export interface CanvasProps {
   onLayoutError(message: string | null): void;
   onFocusDone(fqn: FQN): void;
   /** Called with the positions of a full ELK layout (compare mode lays out the union once). */
-  onLayout?: (positions: Positions) => void;
+  onLayout?: (layout: LayoutResult) => void;
   editMode: boolean;
   /** Edit mode: a connection from a subclass handle to a base class (FR-C1.2 addBase). */
   onConnect(source: string, target: string): void;
 }
 
 function nodeOfMember(model: DiagramModel, fqn: FQN): DiagramNode | undefined {
-  return model.nodes.find((n) => n.fqn === fqn && n.kind !== 'module-functions') ?? model.nodes.find((n) => n.members?.some((m) => m.id === fqn) || n.chips?.some((c) => c.id === fqn));
+  return model.nodes.find((n) => selectionKey(n) === fqn) ?? model.nodes.find((n) => n.members?.some((m) => m.id === fqn) || n.chips?.some((c) => c.id === fqn));
 }
 
 export const Canvas = forwardRef<CanvasHandle, CanvasProps>(function Canvas(props, ref) {
   const rf = useReactFlow<FlowNode, Edge<EdgeData>>();
   const [nodes, setNodes] = useState<FlowNode[]>([]);
-  const [routes, setRoutes] = useState<Record<string, Point[]>>({});
-  const layoutPos = useRef<Record<string, Point>>({});
+  const [layoutRoutes, setLayoutRoutes] = useState<Record<string, Point[]>>({});
+  const [hoveredEdgeId, setHoveredEdgeId] = useState<string>();
+  const previousRoutes = useRef<Record<string, Point[]>>({});
   const pending = useRef<Pending | undefined>(undefined);
-  const layoutRunning = useRef(false);
+  const activeLayout = useRef<Pending | undefined>(undefined);
   const sizes = useRef(new Map<string, Size>());
   const fitZoom = useRef(1);
   const lockUntil = useRef(0);
@@ -137,8 +141,10 @@ export const Canvas = forwardRef<CanvasHandle, CanvasProps>(function Canvas(prop
     lastToken.current = showToken;
     if (isShow) {
       removing.current.clear();
-      layoutPos.current = {};
-      setRoutes({});
+      activeLayout.current = undefined;
+      previousRoutes.current = {};
+      setLayoutRoutes(props.savedRoutes ?? {});
+      setHoveredEdgeId(undefined);
       const missing = model.nodes.filter((n) => !savedPositions[n.id]).map((n) => n.id);
       const full = missing.length === model.nodes.length;
       pending.current = { full, newIds: missing, reset: resetViewport, restore: restoreViewport, focus };
@@ -188,7 +194,7 @@ export const Canvas = forwardRef<CanvasHandle, CanvasProps>(function Canvas(prop
   // ── layout once every node is measured ───────────────────────────────────
   useEffect(() => {
     const p = pending.current;
-    if (!p || layoutRunning.current) return;
+    if (!p || activeLayout.current) return;
     if (propsRef.current.model.nodes.length === 0) {
       pending.current = undefined;
       propsRef.current.onLayoutError(null);
@@ -198,13 +204,14 @@ export const Canvas = forwardRef<CanvasHandle, CanvasProps>(function Canvas(prop
     if (!nodes.every((n) => (n.measured?.width ?? 0) > 0)) return;
     pending.current = undefined;
     for (const n of nodes) sizes.current.set(n.id, { width: n.measured?.width ?? 0, height: n.measured?.height ?? 0 });
-    const model = propsRef.current.model;
+    const { model, showToken, savedRoutes } = propsRef.current;
     const finish = (positions: Positions | undefined, newRoutes: Record<string, Point[]> | undefined): void => {
       if (positions) {
         setNodes((cur) => cur.map((n) => (positions[n.id] ? { ...n, position: positions[n.id], className: n.className === 'pm-pending' ? undefined : n.className } : n.className === 'pm-pending' ? { ...n, className: undefined } : n)));
       }
-      if (newRoutes) setRoutes(newRoutes);
+      if (newRoutes) setLayoutRoutes(newRoutes);
       requestAnimationFrame(() => {
+        if (propsRef.current.showToken !== showToken) return;
         if (p.restore) {
           void rf.setViewport(p.restore);
         } else if (p.reset) {
@@ -214,44 +221,53 @@ export const Canvas = forwardRef<CanvasHandle, CanvasProps>(function Canvas(prop
         savePositionsSoon();
       });
     };
+    const visibleSizes = new Map(nodes.filter((n) => !removing.current.has(n.id)).map((n) => [n.id, sizes.current.get(n.id)!]));
     const needLayout = p.full || p.newIds.length > 0;
     if (!needLayout) {
       finish(undefined, undefined);
+      if (!savedRoutes && model.edges.length > 0) {
+        // Recreate the preferred channels on reopen. Only routes that still fit the saved
+        // card positions are used; manual positions never change here.
+        void runLayout(visibleSizes, model.edges).then(({ routes: preferred }) => {
+          if (propsRef.current.showToken === showToken && !activeLayout.current && !pending.current) setLayoutRoutes(preferred);
+        }, () => { /* The obstacle router has already drawn the saved positions. */ });
+      }
       return;
     }
-    layoutRunning.current = true;
-    const visibleSizes = new Map([...sizes.current].filter(([id]) => nodes.some((n) => n.id === id && !removing.current.has(id))));
+    activeLayout.current = p;
+    const place = (layout: Positions): Positions => {
+      if (p.full) return layout;
+      const saved = Object.fromEntries(rf.getNodes()
+        .filter((n) => !p.newIds.includes(n.id) && !removing.current.has(n.id))
+        .map((n) => [n.id, n.position]));
+      return placeNewNodes(p.newIds, saved, layout, sizes.current, model.edges);
+    };
     const layoutStarted = performance.now();
     runLayout(visibleSizes, model.edges)
       .then((res) => {
+        if (activeLayout.current !== p) return;
         propsRef.current.onLayoutError(null);
         // NFR-04: timing in the webview, visible in the "ProjectMapper" output channel.
         logToExtension('info', `layout ${model.scopeKey}: ${visibleSizes.size} nodes in ${Math.round(performance.now() - layoutStarted)} ms`);
         if (p.full) {
-          layoutPos.current = { ...res.positions };
           finish(res.positions, res.routes);
-          propsRef.current.onLayout?.(res.positions);
+          propsRef.current.onLayout?.(res);
           return;
         }
-        const saved: Positions = {};
-        for (const n of rf.getNodes()) if (!p.newIds.includes(n.id) && !removing.current.has(n.id)) saved[n.id] = n.position;
-        finish(placeNewNodes(p.newIds, saved, res.positions, sizes.current, model.edges), undefined);
+        finish(place(res.positions), undefined);
       })
       .catch((err: unknown) => {
-        // §7.6: nodes in a grid without edges + message.
+        if (activeLayout.current !== p) return;
+        // Keep a usable diagram if automatic placement is unavailable.
         const message = err instanceof Error ? err.message : String(err);
         logToExtension('warn', `layout ${model.scopeKey} failed: ${message}`);
         propsRef.current.onLayoutError(message);
-        const grid: Positions = {};
-        const cols = Math.max(1, Math.ceil(Math.sqrt(nodes.length)));
-        nodes.forEach((n, i) => {
-          grid[n.id] = { x: (i % cols) * 320, y: Math.floor(i / cols) * 260 };
-        });
-        layoutPos.current = {};
-        finish(grid, {});
+        const grid = gridPositions(visibleSizes);
+        finish(place(grid), {});
+        if (p.full) propsRef.current.onLayout?.({ positions: grid, routes: {} });
       })
       .finally(() => {
-        layoutRunning.current = false;
+        if (activeLayout.current === p) activeLayout.current = undefined;
       });
   }, [nodes]);
 
@@ -309,29 +325,54 @@ export const Canvas = forwardRef<CanvasHandle, CanvasProps>(function Canvas(prop
     return nodeOfMember(props.model, sel)?.id;
   }, [props.actions.selected, props.model]);
 
+  const { routes, labels } = useMemo(() => {
+    const boxes = new Map<string, Rect>();
+    for (const n of nodes) {
+      const { width, height } = n.measured ?? {};
+      if (n.className === 'pm-pending' || !width || !height) continue;
+      boxes.set(n.id, { ...n.position, width, height });
+    }
+    const next = routeEdges(boxes, props.model.edges, layoutRoutes, previousRoutes.current);
+    return { routes: next, labels: placeEdgeLabels(boxes, props.model.edges, next) };
+  }, [nodes, props.model.edges, layoutRoutes]);
+  useEffect(() => { previousRoutes.current = routes; }, [routes]);
+
   const edges = useMemo<Edge<EdgeData>[]>(() => {
-    const pos = new Map(nodes.map((n) => [n.id, n.position]));
-    const routeValid = (id: string): boolean => {
-      const a = pos.get(id);
-      const b = layoutPos.current[id];
-      return !!a && !!b && Math.abs(a.x - b.x) < 0.5 && Math.abs(a.y - b.y) < 0.5;
-    };
-    const present = new Set(nodes.filter((n) => n.className !== 'pm-pending').map((n) => n.id));
-    return props.model.edges
-      .filter((e) => present.has(e.source) && present.has(e.target) && e.source !== e.target)
-      .map((e) => ({
+    const hovered = selectedNodeId === undefined && hoveredEdgeId && routes[hoveredEdgeId];
+    return props.model.edges.flatMap((e) => {
+      const route = routes[e.id];
+      if (!route) return [];
+      const highlighted = hovered ? e.id === hoveredEdgeId : e.source === selectedNodeId || e.target === selectedNodeId;
+      return [{
         id: e.id,
         source: e.source,
         target: e.target,
         type: 'routed',
         selectable: false,
+        zIndex: highlighted ? 1 : 0,
         data: {
           edge: e,
-          route: routeValid(e.source) && routeValid(e.target) ? routes[e.id] : undefined,
-          highlighted: selectedNodeId !== undefined && (e.source === selectedNodeId || e.target === selectedNodeId),
+          route,
+          label: labels[e.id],
+          highlighted,
+          muted: !highlighted && (!!hovered || selectedNodeId !== undefined),
         },
-      }));
-  }, [nodes, routes, props.model.edges, selectedNodeId]);
+      }];
+    });
+  }, [routes, labels, props.model.edges, selectedNodeId, hoveredEdgeId]);
+
+  const selectWithModifier = (event: ReactMouseEvent): void => {
+    if ((!event.ctrlKey && !event.metaKey) || !(event.target instanceof Element)) return;
+    const card = event.target.closest<HTMLElement>('.react-flow__node');
+    const node = card?.dataset.id && rf.getNode(card.dataset.id)?.data.node;
+    if (!node) return;
+    event.preventDefault();
+    event.stopPropagation();
+    if (event.type === 'click' && event.detail <= 1) {
+      const key = selectionKey(node);
+      props.actions.onSelect(props.actions.selected === key ? null : key);
+    }
+  };
 
   // ── imperative API ───────────────────────────────────────────────────────
   useImperativeHandle(ref, () => ({
@@ -350,7 +391,8 @@ export const Canvas = forwardRef<CanvasHandle, CanvasProps>(function Canvas(prop
       void rf.setViewport({ zoom, x: w / 2 - cx * zoom, y: h / 2 - cy * zoom });
     },
     relayout: () => {
-      layoutPos.current = {};
+      activeLayout.current = undefined;
+      previousRoutes.current = {};
       pending.current = { full: true, newIds: nodes.map((n) => n.id), reset: true };
       setNodes((cur) => cur.map((n) => ({ ...n })));
     },
@@ -382,9 +424,9 @@ export const Canvas = forwardRef<CanvasHandle, CanvasProps>(function Canvas(prop
     },
     geometry: () => ({
       nodes: rf.getNodes().filter((n) => !removing.current.has(n.id) && n.className !== 'pm-pending').map((n) => ({ node: n.data.node, x: n.position.x, y: n.position.y, width: n.measured?.width ?? 0, height: n.measured?.height ?? 0 })),
-      routes: Object.fromEntries(edges.filter((e) => e.data?.route).map((e) => [e.id, e.data?.route ?? []])),
+      routes,
     }),
-  }), [rf, fit, nodes, edges]);
+  }), [rf, fit, nodes, routes]);
 
   // ── semantic zoom (FR-B1.3) ──────────────────────────────────────────────
   const onMove = useCallback((event: MouseEvent | TouchEvent | null, vp: Viewport) => {
@@ -418,6 +460,8 @@ export const Canvas = forwardRef<CanvasHandle, CanvasProps>(function Canvas(prop
         nodeTypes={nodeTypes}
         edgeTypes={edgeTypes}
         onNodesChange={onNodesChange}
+        onClickCapture={selectWithModifier}
+        onDoubleClickCapture={selectWithModifier}
         onNodeDragStop={() => savePositionsSoon()}
         onPaneClick={() => props.actions.onPaneClick()}
         onPaneContextMenu={(e) => {
@@ -438,6 +482,8 @@ export const Canvas = forwardRef<CanvasHandle, CanvasProps>(function Canvas(prop
           const d = (edge.data)?.edge;
           if (d) props.actions.onContextMenu(e, { kind: 'edge', edge: d });
         }}
+        onEdgeMouseEnter={(_event, edge) => setHoveredEdgeId(edge.id)}
+        onEdgeMouseLeave={() => setHoveredEdgeId(undefined)}
         elementsSelectable={false}
         zoomOnDoubleClick={false}
         attributionPosition="bottom-left"

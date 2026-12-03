@@ -5,7 +5,7 @@ import { useState } from 'react';
 import type { MemberRow } from '../../../shared/diagram-model';
 import { Icon, kindIcons } from '../../icons/Icon';
 import { t } from '../../l10n';
-import { useCanvas, type NodeData } from '../context';
+import { selectionKey, useCanvas, type NodeData } from '../context';
 import { HiddenHandles } from './handles';
 import { GitBadge, StatusDot } from './parts';
 
@@ -30,7 +30,7 @@ function Row({ row, nodeId }: { row: MemberRow; nodeId: string }): JSX.Element {
       tabIndex={-1}
       title={row.text}
       aria-label={row.text}
-      onClick={(e) => { e.stopPropagation(); c.onMemberClick(row.id); }}
+      onClick={(e) => { e.stopPropagation(); c.onSelect(row.id); }}
       onDoubleClick={(e) => { e.stopPropagation(); c.onMemberDoubleClick(row.id); }}
     >
       <StatusDot status={row.status} />
@@ -61,7 +61,7 @@ export function ClassNode({ data }: NodeProps & { data: NodeData }): JSX.Element
   const isFunctions = node.kind === 'module-functions';
   return (
     <div
-      className={`pm-node pm-class pm-class-${node.kind}${c.selected === node.fqn && !isFunctions ? ' pm-selected' : ''}${c.highlighted === node.fqn ? ' pm-highlight' : ''}${node.draft ? ` pm-draft-${node.draft}` : ''}${node.git ? ` pm-gitbg-${node.git}` : ''}`}
+      className={`pm-node pm-class pm-class-${node.kind}${c.selected === selectionKey(node) ? ' pm-selected' : ''}${c.highlighted === node.fqn ? ' pm-highlight' : ''}${node.draft ? ` pm-draft-${node.draft}` : ''}${node.git ? ` pm-gitbg-${node.git}` : ''}`}
       title={node.tooltip}
       onContextMenu={(e) => {
         const memberEl = (e.target as HTMLElement).closest<HTMLElement>('[data-member]');

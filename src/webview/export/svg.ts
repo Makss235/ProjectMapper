@@ -2,7 +2,8 @@
 // node boxes from their flow positions, texts / dots / separators from their measured boxes,
 // edges from the rendered paths. Only rect, text, path, line, circle, defs/marker, style; no
 // foreignObject, no external resources. Long texts are cut with an ellipsis by measured width.
-import type { DiagramNode } from '../../shared/diagram-model';
+import type { DiagramEdge, DiagramNode } from '../../shared/diagram-model';
+import { ARROW, isTriangle, RELATION_KINDS, TRIANGLE } from '../canvas/edges/edge-style';
 
 export const SVG_FONT = '"Segoe UI", -apple-system, "Helvetica Neue", Arial, sans-serif';
 const PADDING = 20;
@@ -14,7 +15,7 @@ export interface Palette {
   border: string;
   cardBackground: string;
   chipBackground: string;
-  edge: string;
+  edges: Record<DiagramEdge['kind'], string>;
   implemented: string;
   partial: string;
   stub: string;
@@ -25,7 +26,8 @@ export interface Palette {
 export function lightPalette(stubColor: 'orange' | 'red'): Palette {
   return {
     background: '#ffffff', text: '#1f2328', muted: '#59636e', border: '#d0d7de', cardBackground: '#f6f8fa', chipBackground: '#eaeef2',
-    edge: '#57606a', implemented: '#1a7f37', partial: '#9a6700', stub: stubColor === 'red' ? '#cf222e' : '#bc4c00', abstract: '#59636e', link: '#0969da',
+    edges: { inheritance: '#1768b5', realization: '#7856a1', dependency: '#7856a1', association: '#475569', import: '#637383' },
+    implemented: '#1a7f37', partial: '#9a6700', stub: stubColor === 'red' ? '#cf222e' : '#bc4c00', abstract: '#59636e', link: '#0969da',
   };
 }
 
@@ -36,7 +38,13 @@ export function themePalette(stubColor: 'orange' | 'red'): Palette {
   return {
     background: v('--vscode-editor-background', '#1e1e1e'), text: v('--vscode-editorWidget-foreground', v('--vscode-foreground', '#cccccc')),
     muted: v('--vscode-descriptionForeground', '#9d9d9d'), border: v('--vscode-panel-border', '#3c3c3c'), cardBackground: v('--vscode-editorWidget-background', '#252526'),
-    chipBackground: v('--vscode-badge-background', '#4d4d4d'), edge: v('--vscode-editorWidget-foreground', '#cccccc'), implemented: v('--vscode-charts-green', '#89d185'),
+    chipBackground: v('--vscode-badge-background', '#4d4d4d'), implemented: v('--vscode-charts-green', '#89d185'),
+    edges: {
+      inheritance: v('--vscode-charts-blue', v('--vscode-textLink-foreground', '#3794ff')),
+      realization: v('--vscode-charts-purple', v('--vscode-symbolIcon-methodForeground', '#9767b7')),
+      dependency: v('--vscode-charts-purple', v('--vscode-symbolIcon-methodForeground', '#9767b7')),
+      association: v('--vscode-editorWidget-foreground', '#cccccc'), import: v('--vscode-descriptionForeground', '#9d9d9d'),
+    },
     partial: v('--vscode-charts-yellow', '#cca700'), stub: v(stubColor === 'red' ? '--vscode-charts-red' : '--vscode-charts-orange', '#d18616'),
     abstract: v('--vscode-descriptionForeground', '#9d9d9d'), link: v('--vscode-textLink-foreground', '#3794ff'),
   };
@@ -113,19 +121,29 @@ export function buildSvg(nodes: readonly ExportNode[], edgeElements: readonly SV
     const path = g.querySelector('path.react-flow__edge-path');
     const d = path?.getAttribute('d');
     if (!path || !d) continue;
-    const cls = path.getAttribute('class') ?? '';
-    const dash = (path as SVGPathElement).style.strokeDasharray;
-    const width = parseFloat((path as SVGPathElement).style.strokeWidth) || 1;
-    const triangle = cls.includes('pm-edge-inheritance') || cls.includes('pm-edge-realization');
-    parts.push(`<path d="${escapeXml(d)}" fill="none" stroke="${p.edge}" stroke-width="${width}"${dash && dash !== 'none' ? ` stroke-dasharray="${escapeXml(dash)}"` : ''} marker-end="url(#${triangle ? 'pm-tri' : 'pm-arrow'})"/>`);
+    const kind = RELATION_KINDS.find((k) => path.classList.contains(`pm-edge-${k}`)) ?? 'association';
+    const width = Number(path.parentElement?.getAttribute('data-edge-width')) || 1;
+    parts.push(`<path d="${escapeXml(d)}" fill="none" stroke="${p.edges[kind]}" stroke-width="${width}" stroke-linejoin="round" marker-end="url(#pm-${kind})"/>`);
     try {
       const bb = (path as SVGPathElement).getBBox();
       grow({ x: bb.x, y: bb.y, width: bb.width, height: bb.height });
     } catch {
       // getBBox is unavailable for detached elements
     }
-    for (const label of g.querySelectorAll('text.pm-edge-label')) {
-      parts.push(`<text x="${label.getAttribute('x') ?? 0}" y="${label.getAttribute('y') ?? 0}" font-size="10.5" fill="${p.muted}">${escapeXml(label.textContent ?? '')}</text>`);
+    for (const text of g.querySelectorAll<SVGTextElement>('text.pm-edge-caption')) {
+      const x = Number(text.getAttribute('x'));
+      const y = Number(text.getAttribute('y'));
+      const vertical = text.hasAttribute('transform');
+      try {
+        const bounds = text.getBBox();
+        const width = vertical ? bounds.height : bounds.width;
+        const height = vertical ? bounds.width : bounds.height;
+        grow({ x: x - width / 2, y: y - height / 2, width, height });
+      } catch {
+        // The route still contributes its bounds when detached SVG text cannot be measured.
+      }
+      const transform = vertical ? ` transform="rotate(-90 ${x} ${y})"` : '';
+      parts.push(`<text x="${x}" y="${y}"${transform} text-anchor="middle" font-size="11" style="font-family:Consolas,Menlo,monospace;dominant-baseline:central" fill="${p.text}" paint-order="stroke" stroke="${p.background}" stroke-width="2.5" stroke-linejoin="round">${escapeXml(text.textContent ?? '')}</text>`);
     }
   }
 
@@ -230,8 +248,8 @@ export function buildSvg(nodes: readonly ExportNode[], edgeElements: readonly SV
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vx} ${vy} ${vw} ${vh}" width="${vw}" height="${vh}">`,
     `<style>text{font-family:${SVG_FONT};dominant-baseline:auto}</style>`,
     '<defs>',
-    `<marker id="pm-tri" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L11,6 L1,11 Z" fill="${p.background}" stroke="${p.edge}" stroke-width="1.2"/></marker>`,
-    `<marker id="pm-arrow" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L11,6 L1,11" fill="none" stroke="${p.edge}" stroke-width="1.2"/></marker>`,
+    ...RELATION_KINDS.map((kind) =>
+      `<marker id="pm-${kind}" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="${isTriangle(kind) ? TRIANGLE : ARROW}" fill="${isTriangle(kind) ? p.background : 'none'}" stroke="${p.edges[kind]}" stroke-width="1.3"/></marker>`),
     '</defs>',
     `<rect x="${vx}" y="${vy}" width="${vw}" height="${vh}" fill="${p.background}"/>`,
     ...parts,

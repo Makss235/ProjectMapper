@@ -3,10 +3,11 @@
 import { ReactFlowProvider, type Viewport } from '@xyflow/react';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { CompareSummary, ElementDetails, SearchHit, ToWebview } from '../../shared/protocol';
-import type { DiagramModel, DiagramNode, Positions, Scope } from '../../shared/diagram-model';
+import type { DiagramModel, DiagramNode, Scope } from '../../shared/diagram-model';
 import type { FQN } from '../../shared/ir';
 import { Canvas, type CanvasHandle } from '../canvas/Canvas';
 import type { CanvasActions } from '../canvas/context';
+import type { LayoutResult } from '../canvas/placement';
 import { Inspector } from '../inspector/Inspector';
 import { Icon } from '../icons/Icon';
 import { setStrings, t } from '../l10n';
@@ -41,7 +42,7 @@ function intoScope(node: DiagramNode): Scope | undefined {
 
 export function CompareApp(): JSX.Element {
   const [state, setState] = useState<CompareState | null>(null);
-  const [layout, setLayout] = useState<{ token: number; positions: Positions } | null>(null);
+  const [layout, setLayout] = useState<(LayoutResult & { token: number }) | null>(null);
   const [selected, setSelected] = useState<FQN | null>(null);
   const [details, setDetails] = useState<ElementDetails | null>(null);
   const [hits, setHits] = useState<SearchHit[]>([]);
@@ -85,7 +86,7 @@ export function CompareApp(): JSX.Element {
     },
     onNodeDoubleClick: () => undefined,
     onChipClick: (node, chip) => navigate(node.kind === 'module' ? { kind: 'class', fqn: chip.id } : { kind: 'module', fqn: chip.id }),
-    onMemberClick: (fqn) => select(fqn),
+    onSelect: select,
     onMemberDoubleClick: (fqn) => post({ type: 'openInEditor', fqn }),
     onPaneClick: () => select(null),
     onContextMenu: (e) => e.preventDefault(),
@@ -146,7 +147,7 @@ export function CompareApp(): JSX.Element {
         {state && unionModel && !layout && (
           <div className="pm-compare-layout" aria-hidden="true">
             <ReactFlowProvider>
-              <Canvas {...common} model={unionModel} showToken={state.token} savedPositions={{}} onViewport={() => undefined} onLayout={(positions) => setLayout({ token: state.token, positions })} />
+              <Canvas {...common} model={unionModel} showToken={state.token} savedPositions={{}} onViewport={() => undefined} onLayout={(result) => setLayout({ ...result, token: state.token })} />
             </ReactFlowProvider>
           </div>
         )}
@@ -156,13 +157,13 @@ export function CompareApp(): JSX.Element {
               <section className="pm-compare-side" aria-label={state.leftLabel}>
                 <div className="pm-compare-label">{state.leftLabel}</div>
                 <ReactFlowProvider>
-                  <Canvas {...common} ref={left} model={state.left} showToken={state.token} savedPositions={layout.positions} onViewport={(v) => sync('left', v)} />
+                  <Canvas {...common} ref={left} model={state.left} showToken={state.token} savedPositions={layout.positions} savedRoutes={layout.routes} onViewport={(v) => sync('left', v)} />
                 </ReactFlowProvider>
               </section>
               <section className="pm-compare-side" aria-label={state.rightLabel}>
                 <div className="pm-compare-label">{state.rightLabel}</div>
                 <ReactFlowProvider>
-                  <Canvas {...common} ref={right} model={state.right} showToken={state.token} savedPositions={layout.positions} onViewport={(v) => sync('right', v)} />
+                  <Canvas {...common} ref={right} model={state.right} showToken={state.token} savedPositions={layout.positions} savedRoutes={layout.routes} onViewport={(v) => sync('right', v)} />
                 </ReactFlowProvider>
               </section>
             </>

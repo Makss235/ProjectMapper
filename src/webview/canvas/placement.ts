@@ -11,9 +11,13 @@ export const ELK_OPTIONS: Record<string, string> = {
   'elk.direction': 'DOWN',
   'elk.edgeRouting': 'ORTHOGONAL',
   'elk.spacing.nodeNode': '40',
+  'elk.spacing.edgeNode': '12',
+  'elk.spacing.edgeEdge': '7',
   'elk.layered.spacing.nodeNodeBetweenLayers': '60',
-  'elk.hierarchyHandling': 'INCLUDE_CHILDREN',
-  'elk.layered.considerModelOrder.strategy': 'NODES_AND_EDGES',
+  'elk.layered.spacing.edgeNodeBetweenLayers': '14',
+  'elk.layered.spacing.edgeEdgeBetweenLayers': '8',
+  'elk.layered.crossingMinimization.greedySwitch.type': 'TWO_SIDED',
+  'elk.layered.thoroughness': '12',
 };
 
 export interface ElkNode { id: string; width: number; height: number; x?: number; y?: number }
@@ -74,6 +78,31 @@ export function boundsOf(rects: readonly Rect[]): Rect | undefined {
 
 export const NEW_NODE_GAP = 60;
 export const OVERLAP_STEP = 20;
+
+/** A worker failure still leaves clearance between cards of different sizes. */
+export function gridPositions(sizes: ReadonlyMap<string, Size>): Positions {
+  const columns = Math.max(1, Math.ceil(Math.sqrt(sizes.size)));
+  const widths: number[] = [];
+  const heights: number[] = [];
+  const nodes = [...sizes];
+  nodes.forEach(([, size], i) => {
+    const col = i % columns;
+    const row = Math.floor(i / columns);
+    widths[col] = Math.max(widths[col] ?? 0, size.width);
+    heights[row] = Math.max(heights[row] ?? 0, size.height);
+  });
+  const offsets = (lengths: number[]): number[] => {
+    let next = 0;
+    return lengths.map((length) => {
+      const current = next;
+      next += length + NEW_NODE_GAP;
+      return current;
+    });
+  };
+  const xs = offsets(widths);
+  const ys = offsets(heights);
+  return Object.fromEntries(nodes.map(([id], i) => [id, { x: xs[i % columns], y: ys[Math.floor(i / columns)] }]));
+}
 
 /**
  * FR-B1.5: positions of new nodes. A new node N with a neighbour M that has a saved position gets

@@ -16,7 +16,7 @@ export interface CanvasActions {
   onNodeClick(node: DiagramNode): void;
   onNodeDoubleClick(node: DiagramNode): void;
   onChipClick(node: DiagramNode, chip: ChipView): void;
-  onMemberClick(fqn: FQN): void;
+  onSelect(fqn: FQN | null): void;
   onMemberDoubleClick(fqn: FQN): void;
   onPaneClick(): void;
   editMode: boolean;
@@ -24,6 +24,10 @@ export interface CanvasActions {
 }
 
 export const CanvasContext = createContext<CanvasActions | null>(null);
+
+export function selectionKey(node: DiagramNode): FQN {
+  return node.kind === 'module-functions' ? node.id : node.fqn ?? node.id;
+}
 
 export function useCanvas(): CanvasActions {
   const c = useContext(CanvasContext);

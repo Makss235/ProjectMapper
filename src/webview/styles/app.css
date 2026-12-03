@@ -8,6 +8,10 @@
   --pm-yellow: var(--vscode-charts-yellow);
   --pm-orange: var(--vscode-charts-orange);
   --pm-red: var(--vscode-charts-red);
+  --pm-inheritance-edge: var(--vscode-charts-blue, var(--vscode-textLink-foreground));
+  --pm-dependency-edge: var(--vscode-charts-purple, var(--vscode-symbolIcon-methodForeground, #9767b7));
+  --pm-association-edge: var(--pm-fg);
+  --pm-import-edge: var(--pm-muted, var(--pm-fg));
   --pm-focus: var(--vscode-focusBorder);
   --pm-control-motion: 100ms;
   --pm-popup-motion: 160ms;
@@ -152,13 +156,19 @@
 .pm-missing-note { color: var(--vscode-errorForeground); font-size: 11px; }
 
 /* edges (§7.4) */
-.pm-edge-color { stroke: color-mix(in srgb, var(--pm-fg) 70%, transparent); fill: none; }
-.pm-edge-color-hi { stroke: var(--pm-focus); fill: none; }
-.pm-marker-hollow { fill: var(--vscode-editor-background); stroke-width: 1.2; }
-.pm-marker-open { stroke-width: 1.2; }
-.react-flow__edge-path.pm-edge { stroke: color-mix(in srgb, var(--pm-fg) 70%, transparent); fill: none; }
-.react-flow__edge-path.pm-edge-hi { stroke: var(--pm-focus); }
-.pm-edge-label { fill: var(--pm-muted); font-size: 10.5px; }
+.pm-edge-inheritance { --pm-relation-color: var(--pm-inheritance-edge); }
+.pm-edge-realization, .pm-edge-dependency { --pm-relation-color: var(--pm-dependency-edge); }
+.pm-edge-association { --pm-relation-color: var(--pm-association-edge); }
+.pm-edge-import { --pm-relation-color: var(--pm-import-edge); }
+.pm-edge-hi { --pm-relation-color: var(--pm-focus); }
+.react-flow__edge-path.pm-edge, .pm-edge-marker, .pm-legend-sample line { stroke: var(--pm-relation-color, var(--pm-fg)); fill: none; stroke-linejoin: round; }
+.react-flow__edge-path.pm-edge { vector-effect: non-scaling-stroke; }
+.pm-edge-marker { stroke-width: 1.3; }
+.pm-edge-marker.pm-marker-hollow { fill: var(--vscode-editor-background); }
+.pm-legend-sample .pm-marker-hollow { fill: var(--vscode-editorWidget-background); }
+.pm-edge-muted { opacity: 0.28; }
+.pm-edge-halo { fill: none; stroke: var(--vscode-editor-background); stroke-linejoin: round; vector-effect: non-scaling-stroke; pointer-events: none; }
+.pm-edge-caption { pointer-events: none; fill: var(--pm-fg); font: 11px var(--vscode-editor-font-family, monospace); paint-order: stroke; stroke: var(--vscode-editor-background); stroke-width: 2.5; stroke-linejoin: round; }
 .pm-edge-git-added { stroke: var(--vscode-gitDecoration-addedResourceForeground) !important; }
 .pm-edge-git-removed { stroke: var(--vscode-gitDecoration-deletedResourceForeground) !important; }
 
@@ -264,7 +274,7 @@
 .pm-draft-conflict { outline: 1.5px dashed var(--vscode-editorWarning-foreground); }
 .pm-icon.pm-draft-conflict { --pm-icon-size: 13px; outline: none; color: var(--vscode-editorWarning-foreground); }
 .pm-draft-dot { color: var(--pm-focus); font-size: 9px; }
-.react-flow__edge-path.pm-edge-draft-added { stroke: var(--pm-focus); stroke-dasharray: 5 3; }
+.react-flow__edge-path.pm-edge-draft-added { stroke: var(--pm-focus); }
 .react-flow__edge-path.pm-edge-draft-deleted { opacity: 0.4; }
 .pm-draft-badge { font-size: 10px; border: 1px dashed var(--pm-focus); border-radius: 3px; padding: 0 4px; }
 .pm-draftbar { display: flex; align-items: center; gap: 8px; padding: 4px 12px; border-bottom: 1px solid var(--pm-border); background: var(--vscode-editorWidget-background); flex: none; }

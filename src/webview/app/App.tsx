@@ -356,7 +356,7 @@ export function App({ panel }: { panel: 'main' | 'compare' }): JSX.Element {
       // Module cards contain classes, package cards contain modules / subpackages.
       navigate(node.kind === 'module' ? { kind: 'class', fqn: chip.id } : { kind: 'module', fqn: chip.id });
     },
-    onMemberClick: (fqn) => select(fqn),
+    onSelect: select,
     onMemberDoubleClick: (fqn) => {
       if (editingRef.current.editMode) editingRef.current.editMember(fqn);
       else post({ type: 'openInEditor', fqn });
